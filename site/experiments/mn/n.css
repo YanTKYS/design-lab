@@ -1,0 +1,164 @@
+/* N「型と彩」— cream ground, colored impressions, and two rounded corners. */
+body.n {
+  --n-gold: #f7bf49;
+  --n-indigo: #234764;
+  --n-ink: #213b54;
+  --n-paper: #fff9e9;
+  --n-mint: #dcebe0;
+  --n-peach: #f4d7bd;
+  --n-cut: 16px 3px;
+  --n-panel: 36px 6px;
+  color: var(--n-ink);
+  background: var(--n-paper);
+}
+
+.n .app-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 68px;
+  padding: 0 clamp(16px, 3.75vw, 60px);
+  border-bottom: 1px solid #b2b6a5;
+  background: var(--n-paper);
+}
+
+.n .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--n-ink);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.n .brand::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 14px 2px;
+  background:
+    radial-gradient(ellipse 25% 45% at 32% 44%, var(--n-paper) 65%, transparent 76%),
+    radial-gradient(ellipse 20% 32% at 66% 69%, var(--n-paper) 65%, transparent 76%),
+    var(--n-indigo);
+  transform: rotate(3deg);
+}
+
+.n .system-name {
+  padding-inline-start: 16px;
+  border-inline-start: 1px solid #a4ad9c;
+  font-size: .85rem;
+}
+
+.n .app-nav {
+  display: flex;
+  align-self: stretch;
+  align-items: stretch;
+  gap: clamp(8px, 1.8vw, 30px);
+  margin-inline-start: auto;
+}
+
+.n .app-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px;
+  color: var(--n-ink);
+  font-size: .925rem;
+  text-decoration: none;
+}
+
+.n .app-nav a[aria-current="page"] {
+  font-weight: 750;
+  border-bottom-color: var(--n-indigo);
+}
+
+.n .app-nav a:hover,
+.n .brand:hover {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.n .user-name {
+  padding-inline-start: 18px;
+  border-inline-start: 1px solid #afb5a3;
+  font-size: .875rem;
+}
+
+.n :where(input:not([type="checkbox"]), textarea, select, button) {
+  color: var(--n-ink);
+  background-color: #fffdf5;
+  border: 1px solid #576976;
+  border-radius: var(--n-cut);
+}
+
+.n :where(button:not(:disabled), select, summary) {
+  cursor: pointer;
+}
+
+.n input[type="checkbox"] {
+  accent-color: var(--n-indigo);
+}
+
+.n :focus-visible {
+  outline: 3px solid #16529a;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fffdf5;
+}
+
+.n .trial-links {
+  padding: 16px clamp(16px, 3.75vw, 60px);
+  border-top: 1px solid #b2b6a5;
+  color: var(--n-ink);
+  background: #f3eedb;
+  font-size: .875rem;
+}
+
+.n .trial-links a {
+  color: var(--n-indigo);
+  font-weight: 650;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 720px) {
+  .n .app-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0 8px;
+    padding: 10px 16px 0;
+  }
+
+  .n .brand {
+    gap: 6px;
+    font-size: .95rem;
+  }
+
+  .n .brand::before {
+    width: 21px;
+    height: 21px;
+  }
+
+  .n .system-name {
+    padding-inline-start: 7px;
+    font-size: .72rem;
+  }
+
+  .n .user-name {
+    grid-area: 1 / 3;
+    padding-inline-start: 8px;
+    font-size: .75rem;
+  }
+
+  .n .app-nav {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    gap: 4px;
+    width: 100%;
+    margin: 4px 0 0;
+  }
+
+  .n .app-nav a {
+    justify-content: center;
+    min-height: 40px;
+    font-size: .88rem;
+  }
+}
