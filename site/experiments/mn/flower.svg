@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" fill="none">
+  <!-- Original cut shapes of the N study. The unprinted lines stay visible on both indigo and yellow. -->
+  <defs>
+    <linearGradient id="red" x2=".2" y2="1">
+      <stop stop-color="#f5694e"/><stop offset=".8" stop-color="#a62045"/>
+    </linearGradient>
+    <linearGradient id="amber" x2=".2" y2="1">
+      <stop stop-color="#f9b637"/><stop offset=".8" stop-color="#db532c"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".2" y2="1">
+      <stop stop-color="#567faf"/><stop offset=".8" stop-color="#243b70"/>
+    </linearGradient>
+    <g id="petal">
+      <path stroke="#fff2ce" stroke-width="1.3" d="M-1-4C-11-13-25-19-21-35-18-49-7-56-1-48 8-59 23-45 22-31 21-20 9-9-1-4Z"/>
+      <path fill="#fff2ce" d="M0-10Q-7-21-9-30-5-23 1-17Z"/>
+    </g>
+    <g id="bloom">
+      <use href="#petal"/><use href="#petal" transform="rotate(72)"/>
+      <use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/>
+      <use href="#petal" transform="rotate(288)"/>
+      <circle r="8" fill="#f8bf41"/>
+      <path stroke="#69354b" stroke-width="2" d="M0-5v3m4-1-2 2m1 4L1 1m-4 3 1-3m-3-2 3 1"/>
+    </g>
+    <g id="leaf">
+      <path fill="#126c6e" d="M0 0Q-8-39 53-57 54-16 0 0Z"/>
+      <path fill="#fff2ce" d="M2-2Q16-22 44-46 20-18 2-2ZM22-24Q24-33 28-39 26-30 26-26Z"/>
+    </g>
+  </defs>
+  <path stroke="#235869" stroke-width="4" stroke-linecap="round" d="M-12 368Q77 304 116 220T213 92Q251 50 247-6M108 232Q58 211 32 160M148 154Q191 166 234 120M58 309Q127 291 173 246"/>
+  <use href="#leaf" transform="translate(59 298) rotate(115) scale(.84)"/>
+  <use href="#leaf" transform="translate(91 261) rotate(-120) scale(.8)"/>
+  <use href="#leaf" transform="translate(122 203) rotate(25) scale(.63)"/>
+  <use href="#leaf" transform="translate(165 144) rotate(-109) scale(.9)"/>
+  <use href="#leaf" transform="translate(189 111) rotate(41) scale(.66)"/>
+  <use href="#leaf" transform="translate(218 83) rotate(-120) scale(.67)"/>
+  <use href="#leaf" transform="translate(239 42) rotate(23) scale(.6)"/>
+  <use href="#leaf" transform="translate(59 207) rotate(-109) scale(.57)"/>
+  <use href="#leaf" transform="translate(33 168) rotate(-69) scale(.56)"/>
+  <use href="#leaf" transform="translate(159 257) rotate(43) scale(.76)"/>
+  <use href="#leaf" transform="translate(190 156) rotate(34) scale(.55)"/>
+  <use href="#leaf" transform="translate(239 21) rotate(-100) scale(.5)"/>
+  <use href="#bloom" fill="url(#red)" transform="translate(53 275) rotate(7) scale(.87)"/>
+  <use href="#bloom" fill="url(#amber)" transform="translate(134 175) rotate(-21) scale(1.03)"/>
+  <use href="#bloom" fill="url(#red)" transform="translate(228 80) rotate(19) scale(.79)"/>
+  <use href="#bloom" fill="url(#blue)" transform="translate(34 156) rotate(23) scale(.61)"/>
+  <use href="#bloom" fill="url(#blue)" transform="translate(179 238) rotate(10) scale(.65)"/>
+  <use href="#bloom" fill="url(#amber)" transform="translate(237 119) rotate(-11) scale(.4)"/>
+  <use href="#bloom" fill="url(#blue)" transform="translate(251 10) rotate(6) scale(.52)"/>
+</svg>
