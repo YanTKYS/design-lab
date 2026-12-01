@@ -566,8 +566,13 @@ function handleAction(action, el, pane) {
       // 再描画では同じ位置のボタンが再利用され、属性が次の操作用に書き換わるため、移動先と文言は描画の前に取っておく
       const { thenFocus, announce: message } = el.dataset;
       panes[pane].ui[key] = value;
-      render();
-      if (thenFocus) applyFocus({ pane, selector: `[data-focus="${thenFocus}"]` });
+      const focus = thenFocus ? { pane, selector: `[data-focus="${thenFocus}"]` } : null;
+      if (el.hasAttribute('data-close-detail') && state.detail) {
+        update({ detail: null }, { focus });
+      } else {
+        render();
+        if (focus) applyFocus(focus);
+      }
       if (message) announce(message);
       break;
     }

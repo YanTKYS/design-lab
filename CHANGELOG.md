@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 「御庭」（`m-courtyard`）と「型と彩」（`n-stencil`）を申請一覧・新規申請・ダッシュボードに追加。比較対象は15デザイン。両案の[設計資料](docs/shuri-bingata/three-screens/README.md)と[独立試作](https://yantkys.github.io/design-lab/experiments/mn/)も参照できます。
+
 - ライセンスを整備：リポジトリ直下に標準の MIT License（`LICENSE`、Copyright (c) 2026 YanTKYS）を追加し、README に適用範囲（自作と確認できている実装・文書）と対象外（権利の確認がすんでいない `docs/`・`examples/` の画像、外部のデザインシステムそのもの・外部の資料・書体・開発用ライブラリ）を明記し、参照元が MIT の2つの CSS の通知を `THIRD_PARTY_NOTICES.md` に残した。公開サイトにも `LICENSE` と通知を置く（`pages.yml`）。コード・見た目・保存形式・依存の版は変更していない。
 - READMEを現行の比較サイトと利用ガイドの入口に整理し、独立試作・探索資料・固定適用見本の参照先を[研究資産の索引](docs/research-index.md)にまとめた。
 
