@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>市民講座の申込</title>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="ns-theme">
+  <header class="top">市民学習センター</header>
+  <main class="workspace">
+    <h1>市民講座の申込</h1>
+    <noscript><p>入力と確認の切り替えには JavaScript が必要です。</p></noscript>
+    <div class="layout">
+      <aside class="progress" aria-labelledby="progress-title">
+        <h2 id="progress-title">申込の流れ</h2>
+        <ol class="steps">
+          <li aria-current="step">入力<span class="current">（現在）</span></li>
+          <li>確認<span class="current" hidden>（現在）</span></li>
+          <li>完了<span class="current" hidden>（現在）</span></li>
+        </ol>
+        <div class="flower" aria-hidden="true"></div>
+      </aside>
+      <div class="stages">
+        <form id="registration" hidden>
+          <h2 id="input-heading" class="stage-heading" tabindex="-1">申込内容を入力</h2>
+          <section class="panel person" aria-labelledby="person-heading">
+            <h3 id="person-heading">申込者</h3>
+            <div class="fields">
+              <div class="field"><label for="person">氏名（必須）</label><input id="person" name="person" required maxlength="60" autocomplete="name" aria-describedby="person-error"><p id="person-error" class="error" hidden></p></div>
+              <div class="field"><label for="email">メールアドレス（必須）</label><input id="email" name="email" type="email" required maxlength="254" autocomplete="email" aria-describedby="email-hint email-error"><p id="email-hint" class="hint">講座の案内を受け取る連絡先です。</p><p id="email-error" class="error" hidden></p></div>
+            </div>
+          </section>
+          <section class="panel workshop" aria-labelledby="workshop-heading">
+            <h3 id="workshop-heading">参加する講座</h3>
+            <div class="field"><label for="workshop">講座を選択（必須）</label>
+              <select id="workshop" name="workshop" required aria-describedby="workshop-error">
+                <option value="">選択してください</option>
+                <option>冬の星空観察｜12月12日 18:00</option>
+                <option>身近な植物の観察｜12月19日 10:00</option>
+              </select>
+              <p id="workshop-error" class="error" hidden></p>
+            </div>
+          </section>
+          <section class="panel agreement" aria-labelledby="agreement-heading">
+            <h3 id="agreement-heading">参加条件</h3>
+            <p>講座開始の10分前までに受付へお越しください。</p>
+            <label class="check"><input id="agree" name="agree" type="checkbox" required aria-describedby="agree-error">参加条件を確認しました（必須）</label>
+            <p id="agree-error" class="error" hidden></p>
+          </section>
+          <div class="actions"><button type="submit" class="primary">確認へ進む</button></div>
+        </form>
+        <section id="review" class="panel review" aria-labelledby="review-heading" hidden>
+          <h2 id="review-heading" tabindex="-1">申込内容を確認</h2>
+          <dl class="summary">
+            <div><dt>氏名</dt><dd id="review-person"></dd></div>
+            <div><dt>メールアドレス</dt><dd id="review-email"></dd></div>
+            <div><dt>講座</dt><dd id="review-workshop"></dd></div>
+          </dl>
+          <div class="actions"><button id="back" type="button">入力に戻る</button><button id="finish" class="primary" type="button">見本の申込を完了する</button></div>
+        </section>
+        <section id="done" class="panel agreement" aria-labelledby="done-heading" hidden>
+          <h2 id="done-heading" tabindex="-1">申込の見本が完了しました</h2>
+          <p>入力内容は送信・保存されていません。</p>
+          <div class="actions"><button id="restart" type="button">新しく入力する</button></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="workspace">固定適用見本 · 講座は架空です。入力内容は送信・保存しません。</footer>
+</body>
+</html>

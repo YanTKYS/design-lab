@@ -1,0 +1,20 @@
+/* 型と彩（N案）。画面のルートにこのクラスを付けるか、対象アプリのテーマに移す。 */
+.ns-theme {
+  --ns-paper: #fff9e9;
+  --ns-field: #fffdf5;
+  --ns-ink: #213b54;
+  --ns-indigo: #234764;
+  --ns-dark: #18344d;
+  --ns-gold: #f7bf49;
+  --ns-mint: #dcebe0;
+  --ns-peach: #f4d7bd;
+  --ns-muted: #465b6b;
+  --ns-rule: #a8b4ab;
+  --ns-control: #576976;
+  --ns-error: #842a36;
+  --ns-focus: #16529a;
+  --ns-flower-line: #fff2ce;
+  --ns-cut: 16px 3px;
+  --ns-panel: 36px 6px;
+  --ns-sans: system-ui, "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+}

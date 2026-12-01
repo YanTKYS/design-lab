@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公用車点検台帳</title>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="mc-theme">
+  <header class="top"><span>庶務課 車両管理</span><a href="#fleet-heading">台帳へ移動</a></header>
+  <div class="hero">
+    <div class="hero-heading"><h1>公用車点検台帳</h1><p>次回点検の期限と車両ごとの整備記録を確認できます。</p></div>
+  </div>
+  <main class="workspace">
+    <form class="filters" role="search">
+      <div class="field"><label for="query">車両名・管理番号</label><input id="query" name="q" type="search"></div>
+      <div class="field"><label for="status">点検状況</label><select id="status" name="status"><option value="">すべて</option><option>日程未確定</option><option>予約済み</option></select></div>
+      <button class="primary" type="submit">絞り込む</button>
+    </form>
+    <section aria-labelledby="fleet-heading">
+      <div class="results-title"><h2 id="fleet-heading" tabindex="-1">点検予定</h2><p id="result-count" role="status"></p></div>
+      <ul id="fleet" class="ledger" aria-label="車両の点検予定"></ul>
+      <p id="empty" hidden>条件に合う車両がありません。車両名や点検状況を変えてください。</p>
+      <noscript><p>車両の絞り込みと詳細表示には JavaScript が必要です。</p></noscript>
+    </section>
+  </main>
+  <footer class="workspace">固定適用見本 · 車両と整備記録はすべて架空です。</footer>
+  <template id="vehicle-template">
+    <li class="vehicle">
+      <div class="vehicle-row">
+        <button class="vehicle-toggle" type="button" aria-expanded="false">
+          <span class="vehicle-name"></span><span class="toggle-label">詳細を開く</span>
+        </button>
+        <span class="vehicle-id"></span>
+        <span class="vehicle-status"><span class="marker" aria-hidden="true"></span><span class="status-label"></span></span>
+      </div>
+      <section class="record" hidden>
+        <div class="subject"><h3 tabindex="-1"></h3><p class="assignment"></p></div>
+        <dl class="reference number"><dt>管理番号</dt><dd></dd></dl>
+        <dl class="reference deadline"><dt>次回点検期限</dt><dd><time></time></dd></dl>
+        <dl class="facts">
+          <div><dt>前回の点検</dt><dd class="previous"></dd></div>
+          <div><dt>整備メモ</dt><dd class="note"></dd></div>
+        </dl>
+        <button type="button" class="close-record">詳細を閉じる</button>
+      </section>
+    </li>
+  </template>
+</body>
+</html>
