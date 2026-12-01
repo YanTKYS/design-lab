@@ -194,8 +194,8 @@ async function openDetailAndGoBack(page, id) {
   const p = pane(page);
   const open = p.locator('[data-action="open-detail"]').nth(DETAIL_ROW);
   const rowId = await open.getAttribute('data-id');
-  // 見開き送りのデザイン（折本）は、その行のある見開きまで送る
-  while (!(await open.isVisible())) await p.locator('[data-action="set-ui"][data-key="page"]').first().click();
+  // ページ送りのあるデザインは、目当ての行があるページまで進む。
+  while (!(await open.isVisible())) await p.getByRole('button', { name: /次の/ }).click();
   await open.scrollIntoViewIfNeeded();
   await open.click();
   await expect.poll(() => query(page).get('detail')).toBe(rowId);
@@ -306,11 +306,15 @@ test.describe('狭い幅：メニューから移動するとメニューが閉�
       await page.goto(`?design=${id}&width=375`);
       const p = pane(page);
       const toggle = p.locator(MENU).first();
+      const destination = p.locator('nav [data-action="nav"][data-target="dashboard"]').first();
+      await expect(destination).toBeHidden();
       await toggle.click();
       await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-      await p.locator('nav [data-action="nav"][data-target="dashboard"]').first().click();
+      await expect(destination).toBeVisible();
+      await destination.click();
       await expect(p.locator('[data-kpi="total"]')).toBeVisible();
       await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      await expect(destination).toBeHidden();
       const heading = p.locator('[data-focus="heading"]');
       await expect(heading).toBeFocused();
       await expect(heading).toBeInViewport();

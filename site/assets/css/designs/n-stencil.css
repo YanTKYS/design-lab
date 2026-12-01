@@ -34,8 +34,7 @@
 .ds-n-stencil .system-name { padding-inline-start: 16px;
   border-inline-start: 1px solid #a4ad9c;
   font-size: .85rem; }
-.ds-n-stencil .app-nav { display: flex;
-  align-self: stretch;
+.ds-n-stencil .app-nav { align-self: stretch;
   align-items: stretch;
   gap: clamp(8px, 1.8cqw, 30px);
   margin-inline-start: auto; }

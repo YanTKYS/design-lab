@@ -60,6 +60,12 @@
 .ds-m-courtyard input[type="checkbox"] { accent-color: #443629; }
 .ds-m-courtyard button:hover:enabled { background-color: #eee1ca; }
 .ds-m-courtyard button:disabled { color: #756b5e; border-color: var(--m-line); }
+.ds-m-courtyard .mn-header .mn-menu {
+  color: #fff5dd;
+  background: #4d392e;
+  border-color: #c5a46d;
+}
+.ds-m-courtyard .mn-header .mn-menu:hover { background: #624a3b; }
 .ds-m-courtyard :is(a, button, input, textarea, select, [tabindex]):focus-visible { outline: 3px solid #18587a;
   outline-offset: 2px;
   box-shadow: 0 0 0 2px #fff9e9; }

@@ -73,7 +73,7 @@ export function listPage(model, ctx, stencil, heading) {
   const { page, pages } = pageFor(model, ctx.ui);
   const detached = model.detail && !model.rows.some(r => r.id === model.detail.id);
   const go = (index, label) => html`<button type="button" data-action="set-ui" data-key="page" data-value="${index}"
-    data-then-focus="mn-results" data-announce="${index + 1}ページ目" ${attr('disabled', index < 0 || index >= pages)}>${label}</button>`;
+    data-close-detail data-then-focus="mn-results" data-announce="${index + 1}ページ目" ${attr('disabled', index < 0 || index >= pages)}>${label}</button>`;
   return html`<div class="mn-list">
     ${filters(model, ctx, stencil, heading)}
     <div class="mn-results">
@@ -94,7 +94,7 @@ export function listPage(model, ctx, stencil, heading) {
       </ol>`) : html`<p class="mn-empty">条件に一致する申請はありません。</p>`}
       ${pages > 1 ? html`<nav class="mn-pages" aria-label="ページ送り">
         <span>${page * PAGE_SIZE + 1}–${Math.min((page + 1) * PAGE_SIZE, model.shown)} / ${model.shown}件</span>
-        ${go(page + 1, '次のページ →')}${go(page - 1, '← 前のページ')}
+        ${go(page - 1, '← 前のページ')}${go(page + 1, '次のページ →')}
       </nav>` : ''}
     </div>
   </div>`;
