@@ -43,7 +43,7 @@ CI のテスト手順は [`.github/workflows/test.yml`](../.github/workflows/tes
 
 ```
 site/                          公開するファイル一式
-  index.html                   13デザイン・3画面の比較サイトの入口
+  index.html                   15デザイン・3画面の比較サイトの入口
   experiments/                 独立試作と4案の比較ハブ
   assets/css/site.css          比較サイトの枠（中立的なスタイル）
   assets/css/charts.css        ダッシュボードのグラフの構造（色・太さは各デザインが変数で指定）

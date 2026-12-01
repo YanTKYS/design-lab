@@ -6,7 +6,7 @@
 
 ## 比較できるもの
 
-架空の自治体向け「申請管理システム」の **3画面・13デザイン** を比較できます。
+架空の自治体向け「申請管理システム」の **3画面・15デザイン** を比較できます。
 
 | 画面 | 試せること |
 | --- | --- |
@@ -14,9 +14,9 @@
 | 入力フォーム | 入力補助・エラー表示・入力→確認→完了 |
 | ダッシュボード | 条件別の指標・グラフ・内訳と、対応する申請一覧への移動 |
 
-対応デザイン：デジタル庁デザインシステム、IBM Carbon、Microsoft Fluent 2、GOV.UK、U.S. Web Design System、Plain（HTML 標準）、Google Material Design 3、Meta Astryx、糸の交点（独自の沖縄テーマ）、折本（独自デザイン・H′案）、二色刷り（独自デザイン・J案）、汀線（独自デザイン・K案）、標示盤（独自デザイン・L案）。
+対応デザイン：デジタル庁デザインシステム、IBM Carbon、Microsoft Fluent 2、GOV.UK、U.S. Web Design System、Plain（HTML 標準）、Google Material Design 3、Meta Astryx、糸の交点（独自の沖縄テーマ）、折本（独自デザイン・H′案）、二色刷り（独自デザイン・J案）、汀線（独自デザイン・K案）、標示盤（独自デザイン・L案）、御庭（独自デザイン・M案）、型と彩（独自デザイン・N案）。
 
-公開ドキュメントを参照した8案（HTML標準のPlainを含む）は比較用の独自実装です。糸の交点・折本・二色刷り・汀線・標示盤はこのサイトの独自案で、名称は仮称です。比較は公式準拠や優劣を示すものではありません。自治体と申請データは架空で、フォームの入力内容は送信・保存されません。
+公開ドキュメントを参照した8案（HTML標準のPlainを含む）は比較用の独自実装です。糸の交点・折本・二色刷り・汀線・標示盤・御庭・型と彩の7案はこのサイトの独自案で、名称は仮称です。比較は公式準拠や優劣を示すものではありません。自治体と申請データは架空で、フォームの入力内容は送信・保存されません。
 
 ## 使い始める
 
@@ -30,9 +30,9 @@
 | 目的 | 参照先 |
 | --- | --- |
 | 画面を操作し、条件を共有する | [使い方・共有URL・集計仕様](docs/usage.md) |
-| 同じ画面で13案の違いを見る | [デザイン比較ガイド](docs/comparison-guide.md) |
+| 同じ画面で15案の違いを見る | [デザイン比較ガイド](docs/comparison-guide.md) |
 | 自分の業務に合う候補を絞り、操作を評価する | [デザイン選定ガイド](docs/design-selection.md)・[UI品質レビュー観点](docs/ui-quality-review.md) |
-| 独自デザインを別のアプリに適用する | [配布用Agent Skillと導入方法（design-skills）](https://github.com/YanTKYS/design-skills)・[旧skillsパスの案内](skills/README.md) |
+| 独自デザインを別のアプリに適用する | [配布中の5つのAgent Skillと導入方法（design-skills）](https://github.com/YanTKYS/design-skills)・[旧skillsパスの案内](skills/README.md) |
 | 原案・独立試作・固定の適用見本・検証記録を探す | [研究資産の索引](docs/research-index.md) |
 | 比較サイトを保守・拡張する | [開発・テスト・公開手順](docs/development.md)・[変更履歴](CHANGELOG.md) |
 | 利用・再配布の条件 | [ライセンス](#ライセンス)（[LICENSE](LICENSE)） |
@@ -52,7 +52,7 @@ npm test     # 別のターミナルでユニットテストを実行
 ## ライセンス
 
 - このリポジトリの**自作と確認できている部分**は [MIT License](LICENSE)（Copyright (c) 2026 YanTKYS）です。利用・改変・再配布・販売ができます。著作権表示と許諾文（`LICENSE` の全文）を残してください。無保証です。対象は次のとおりです。
-  - 比較サイトの実装（`site/`。自作の `site/assets/img/k-shore.svg` を含む）
+  - 比較サイトの実装（`site/`。自作の `site/assets/img/k-shore.svg` と `site/experiments/mn/` の `courtyard.svg`・`flower.svg` を含む）
   - 文書（`README.md`・`CHANGELOG.md`・`docs/` と `examples/` の Markdown）・テスト・設定、`examples/` の HTML・CSS・JavaScript
 - **今回の許諾の対象外**（権利の確認がすんでいないもの、または外部の権利者の条件のままのもの）：
   - `docs/` と `examples/` の**画像**（画面写真・図。`.png`・`.webp`・`.svg`、`k-shore.svg` と同じものを除く）。自作であることを個別に確認できていないため、確認がすむまで許諾の対象にしません。

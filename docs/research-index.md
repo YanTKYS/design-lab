@@ -1,6 +1,6 @@
 # 研究資産の索引
 
-13デザインを同じデータ・条件で比較するには[公開サイト](https://yantkys.github.io/design-lab/)を使います。登録済みの各デザインの操作と画面写真は[デザイン比較ガイド](comparison-guide.md)にあります。
+15デザインを同じデータ・条件で比較するには[公開サイト](https://yantkys.github.io/design-lab/)を使います。登録済みの各デザインの操作と画面写真は[デザイン比較ガイド](comparison-guide.md)にあります。
 
 GitHub Pages の公開対象は `site/` です。以下の「試作」はブラウザで操作でき、「設計資料」「画面写真」「検証記録」はGitHubで閲覧できます。資料中の「現行」「未登録」は、それぞれの作成時点での位置づけです。
 
@@ -14,7 +14,7 @@ GitHub Pages の公開対象は `site/` です。以下の「試作」はブラ�
 | E「仕次ぎ」・F「透かし」・G「座と裏座」 | 未登録。各案の代表画面とC〜Gの比較 | [E・F・Gの探索](design-exploration-2/README.md) |
 | H「縦組みの台帳」・I「色面」・J「二色刷り」 | Hの原案とIは未登録。Hを改良したH′「折本」と、J「二色刷り」を登録 | [H・I・Jの一覧原案](design-exploration-3/README.md)・[H′の設計](h-prime/README.md) |
 | K「汀線」・L「標示盤」 | 両案を登録。Lのフォームは手順表示と章の接続を見直した改良案を採用 | [K・Lの一覧原案](design-exploration-4/README.md)・[Lのフォーム再設計](l-form-study/README.md) |
-| M「御庭」・N「型と彩」 | 未登録。首里城と紅型を着想源に、複数件の一覧・新規申請・集計へ展開 | [1件表示の原案](shuri-bingata/README.md)・[発展案の3画面比較](shuri-bingata/three-screens/README.md)・[比較ハブ](https://yantkys.github.io/design-lab/experiments/mn/)・[実装画面と検証結果](shuri-bingata/prototype/README.md) |
+| M「御庭」・N「型と彩」 | 両案を登録。首里城と紅型を着想源に、一覧・新規申請・集計へ展開 | [1件表示の原案](shuri-bingata/README.md)・[発展案の3画面比較](shuri-bingata/three-screens/README.md)・[比較ハブ](https://yantkys.github.io/design-lab/experiments/mn/)・[実装画面と検証結果](shuri-bingata/prototype/README.md) |
 
 ## H′・J・K・Lの試作を見比べる
 
