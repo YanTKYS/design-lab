@@ -25,6 +25,6 @@ GitHub Pages の公開対象は `site/` です。以下の「試作」はブラ�
 
 ## Skill作成時の適用見本と検証記録
 
-[固定の適用見本](../examples/)には、5つの独自デザインを別の業務に適用した当時のHTML・素材・画面写真が残っています。各見本の `VERIFICATION.md` に確認手順と結果があります。[糸の交点の業務メモ](../examples/okinawa-thread-memo/VERIFICATION.md)・[折本の部屋予約](../examples/h-prime-room-booking/VERIFICATION.md)・[二色刷りの備品貸出](../examples/j-risograph-equipment-lending/VERIFICATION.md)・[汀線の照会進捗](../examples/k-shoreline-inquiry-tracker/VERIFICATION.md)・[標示盤の窓口呼び出し](../examples/l-signage-counter-queue/VERIFICATION.md)
+[固定の適用見本](../examples/)には、7つの独自デザインを別の業務に適用した当時のHTML・素材・画面写真が残っています。各見本の `VERIFICATION.md` に確認手順と結果があります。[糸の交点の業務メモ](../examples/okinawa-thread-memo/VERIFICATION.md)・[折本の部屋予約](../examples/h-prime-room-booking/VERIFICATION.md)・[二色刷りの備品貸出](../examples/j-risograph-equipment-lending/VERIFICATION.md)・[汀線の照会進捗](../examples/k-shoreline-inquiry-tracker/VERIFICATION.md)・[標示盤の窓口呼び出し](../examples/l-signage-counter-queue/VERIFICATION.md)・[御庭の公用車点検台帳](../examples/m-courtyard-fleet-inspection/VERIFICATION.md)・[型と彩の市民講座の申込](../examples/n-stencil-workshop-registration/VERIFICATION.md)
 
 現在配布しているSkillの正本・導入手順は [design-skills](https://github.com/YanTKYS/design-skills) にあります。個別の移転先は[旧skillsパスの案内](../skills/README.md)、design-labの変更履歴は[CHANGELOG](../CHANGELOG.md)を参照してください。

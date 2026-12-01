@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 御庭の[公用車点検台帳](examples/m-courtyard-fleet-inspection/VERIFICATION.md)と型と彩の[市民講座の申込](examples/n-stencil-workshop-registration/VERIFICATION.md)を固定適用見本に追加。Skill を書いた作者が別の業務に当てはめた見本と操作の検証記録です。[design-skills Issue #27](https://github.com/YanTKYS/design-skills/issues/27)
+
 - 「御庭」（`m-courtyard`）と「型と彩」（`n-stencil`）を申請一覧・新規申請・ダッシュボードに追加。比較対象は15デザイン。両案の[設計資料](docs/shuri-bingata/three-screens/README.md)と[独立試作](https://yantkys.github.io/design-lab/experiments/mn/)も参照できます。
 
 - ライセンスを整備：リポジトリ直下に標準の MIT License（`LICENSE`、Copyright (c) 2026 YanTKYS）を追加し、README に適用範囲（自作と確認できている実装・文書）と対象外（権利の確認がすんでいない `docs/`・`examples/` の画像、外部のデザインシステムそのもの・外部の資料・書体・開発用ライブラリ）を明記し、参照元が MIT の2つの CSS の通知を `THIRD_PARTY_NOTICES.md` に残した。公開サイトにも `LICENSE` と通知を置く（`pages.yml`）。コード・見た目・保存形式・依存の版は変更していない。
