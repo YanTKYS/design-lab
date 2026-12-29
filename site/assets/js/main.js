@@ -1,5 +1,6 @@
 // 比較サイトのシェル：状態管理、URL 同期、比較操作、デザイン描画の振り分け。
 
+import { bindCopy } from './comparison.js';
 import { DESIGNS, DESIGN_IDS, getDesign } from './designs/index.js';
 import { back, complete, createForm, fillSample, hasErrors, setValue, submit } from './form.js';
 import { html } from './html.js';
@@ -328,17 +329,7 @@ function setMode(mode) {
   }
 }
 
-els.copy.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(location.href);
-    els.copyStatus.textContent = 'コピーしました';
-  } catch {
-    els.copyStatus.textContent = 'コピーできませんでした。アドレスバーの URL を利用してください';
-  }
-  setTimeout(() => {
-    els.copyStatus.textContent = '';
-  }, 4000);
-});
+bindCopy(els.copy, els.copyStatus);
 
 window.addEventListener('popstate', () => {
   const before = state;
