@@ -13,6 +13,12 @@ for (const [design] of designs) {
       for (const [id, label] of screens) {
         await selectScreen(page, id);
         await expect(page.getByRole('heading', { name: label, exact: true })).toBeVisible();
+        if (id === 'canvas') {
+          // 操作名があっても空の SVG では方向が見えないため、矢印の線まで確認する。
+          for (const direction of ['左', '上', '下', '右']) {
+            await expect(button(page, `${direction}に移動`).locator('svg path')).toBeVisible();
+          }
+        }
         expect(await page.locator('.pane__scroll').evaluate((el) =>
           [el.scrollWidth - el.clientWidth, document.body.scrollWidth - innerWidth])).toEqual([0, 0]);
       }
