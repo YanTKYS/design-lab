@@ -307,13 +307,16 @@
 }
 
 /* 標示盤：桁と区画を揃え、件数・工程・選択が読める暗い盤面。 */
-.ds-l-signage { --field: var(--ls-field); --ls-dot: var(--ls-amber); }
+.ds-l-signage { --field: var(--ls-field); }
+/* 琥珀は選択・状態・主操作に使う。フォーカスは暗い面では生成り、明るいヘッダーでは濃い枠にして区別する。 */
+.ds-l-signage.utility :focus-visible { outline-color: var(--ls-focus); }
+.ds-l-signage .u-heading button:focus-visible { outline-color: var(--ls-ink); box-shadow: 0 0 0 2px var(--ls-top); }
 .ds-l-signage .u-heading { background: var(--ls-top); color: var(--ls-ink); padding-block: 12px; margin-bottom: 16px; }
 .ds-l-signage .u-heading button { background: var(--ls-top); }
 .ds-l-signage h2 { font-size: 22px; }
 .ds-l-signage .u-panel, .ds-l-signage .u-tool { border: none; padding: 18px; }
 .ds-l-signage .u-panel h3 { background: var(--ls-bar); padding: 10px 18px; margin: -18px -18px 0; }
-.ds-l-signage .u-panel h3 span { font-size: 24px; }
+.ds-l-signage .u-panel h3 span { font-size: 24px; color: var(--ls-dot); }
 .ds-l-signage .u-results { grid-template-columns: 1fr; }
 .ds-l-signage .u-tool { grid-template-columns: 72px auto 1fr auto; padding: 0 16px 0 0; }
 .ds-l-signage .u-index { background: var(--ls-bar); display: grid; place-items: center; height: 100%; }
