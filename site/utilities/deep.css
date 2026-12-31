@@ -1,0 +1,215 @@
+/* 「深掘り」条件だけの配置。標準条件の表示は utilities.css のまま変えない。 */
+.is-deep { --page: white; --error: #da1e28; }
+.is-deep.ds-material3 { --page: var(--m3-surface); --error: var(--m3-error); }
+.is-deep.ds-j-risograph { --page: var(--jr-paper); --error: var(--jr-ink); }
+.is-deep.ds-k-shoreline { --page: var(--k-ground); --error: var(--k-error); }
+.is-deep.ds-l-signage { --page: var(--ls-ground); --error: var(--ls-error); }
+.is-deep em { font-style: normal; font-size: 12px; font-weight: bold; }
+
+/* ---- ツール集：36件の一覧。検索は送っても手元に残す ---- */
+.is-deep .u-filter { position: sticky; top: 0; z-index: 3; background: var(--page); padding-block: 8px; gap: 8px 16px; }
+.is-deep .u-filter .u-actions button { min-height: 36px; padding: 4px 10px; }
+.is-deep .u-filter small { color: inherit; font-weight: normal; }
+.is-deep .u-status { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; min-height: 44px; }
+.is-deep .u-status .u-count { margin: 0; }
+.is-deep .u-status button { min-height: 32px; padding: 2px 12px; font-size: 13px; }
+.is-deep .u-recent { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding-bottom: 12px; }
+.is-deep .u-recent h3 { font-size: 13px; }
+.is-deep .u-recent button { min-height: 34px; padding: 3px 12px; font-size: 14px; }
+.is-deep .u-empty { align-items: flex-start; }
+.is-deep .u-group { margin-bottom: 16px; }
+.is-deep .u-group h3 { font-size: 15px; padding-block: 6px; }
+.is-deep .u-results { gap: 8px; }
+.is-deep .u-tool {
+  display: flex; align-items: center; justify-content: flex-start; gap: 12px; padding: 8px 12px;
+  scroll-margin-block: 130px 24px;
+}
+.is-deep .u-tool .u-mark { font-size: 20px; }
+.is-deep .u-tool .u-description { flex: 1; min-width: 0; font-size: 13px; line-height: 1.45; }
+.is-deep .u-description strong { font-size: 15px; margin: 0; }
+.is-deep .is-last { box-shadow: inset 4px 0 var(--accent); }
+
+/* ---- PDF変換：失敗・中止と、直す場所 ---- */
+.is-deep .u-failure {
+  display: flex; gap: 10px; padding: 12px 14px; font-size: 14px;
+  border: 1px solid var(--error); border-left-width: 5px; background: var(--page);
+}
+.is-deep .u-failure > svg { color: var(--error); margin-top: 2px; }
+.is-deep .u-failure.is-revised { border-color: var(--line); }
+.is-deep .u-failure.is-revised > svg { color: var(--accent); }
+.is-deep .u-top > .u-failure { margin-bottom: 12px; }
+.is-deep label:has([aria-invalid]) em { color: var(--error); }
+.utility.is-deep select[aria-invalid] { border: 2px solid var(--error); }
+.is-deep .u-pages .is-large { outline: 2px dashed currentColor; outline-offset: 3px; }
+.is-deep .u-result [role="status"] small { display: block; color: inherit; font-size: 14px; }
+.utility.is-deep .u-result:is([data-stage="failed"], [data-stage="canceled"]) [role="status"] { color: var(--error); }
+.is-deep .u-result:is([data-stage="failed"], [data-stage="canceled"]) progress { display: none; }
+.is-deep .u-log { font-size: 13px; }
+.is-deep .u-log ul { margin: 4px 0 0; padding: 0; list-style: none; }
+
+/* ---- Markdown：見出し・原稿・プレビュー ---- */
+.is-deep .u-panel h3 button { margin-left: auto; min-height: 32px; padding: 2px 10px; font-size: 13px; }
+.is-deep .u-panel h3 small + button { margin-left: 0; }
+.is-deep .u-panel h3 { flex-wrap: wrap; }
+.utility.is-deep .u-source textarea, .is-deep .u-preview { flex: none; height: 58vh; min-height: 280px; max-height: none; }
+.is-deep :is(.u-source, .u-shown) { gap: 10px; padding: clamp(10px, 1.4cqw, 20px); }
+.is-deep .u-preview { overscroll-behavior: contain; padding-right: 8px; }
+.is-deep .u-preview [data-line] { cursor: pointer; padding-left: 8px; border-left: 4px solid transparent; }
+.is-deep .u-preview .is-current { border-left-color: var(--accent); background: var(--tint); }
+.is-deep .u-preview ul { padding-left: 1.2em; }
+.is-deep .u-outline { min-width: 0; margin-bottom: 10px; }
+.is-deep .u-outline__toggle { width: 100%; justify-content: flex-start; text-align: left; }
+.is-deep .u-outline__toggle svg:last-child { margin-left: auto; }
+.is-deep .u-outline:not(.is-open) ol { display: none; }
+.is-deep .u-outline ol {
+  margin: 4px 0 0; padding: 0; list-style: none; max-height: 40vh; overflow: auto;
+  border: 1px solid var(--line); background: var(--page);
+}
+.is-deep .u-outline ol button {
+  width: 100%; justify-content: flex-start; min-height: 32px; padding: 3px 10px; font-size: 14px; text-align: left;
+  background: transparent; border: 0; border-left: 4px solid transparent; border-radius: 0;
+}
+.is-deep .u-outline [data-level="2"] button { padding-left: 24px; font-weight: normal; }
+.utility.is-deep .u-outline [aria-current] { background: var(--tint); border-left-color: var(--accent); font-weight: bold; }
+
+@container frame (max-width: 640px) {
+  /* 狭い枠では検索欄だけを残し、分類は一覧と一緒に送る。 */
+  .utility.is-deep .u-filter { display: contents; }
+  .is-deep .u-search { position: sticky; top: 0; z-index: 3; background: var(--page); padding-block: 6px; }
+  .is-deep .u-search svg { top: calc(50% - 10px); }
+  .is-deep .u-filter > .u-actions { padding-block: 6px; }
+  .is-deep .u-tool { scroll-margin-block: 80px 24px; }
+  .is-deep .u-outline ol button { min-height: 40px; }
+  .utility.is-deep .u-panel .u-preview, .utility.is-deep .u-panel.u-source textarea { height: 40vh; min-height: 220px; }
+  /* Material 3 と標示盤は原稿とプレビューを切り替え、作業面を縦に広く取る。 */
+  .is-deep:is(.ds-material3, .ds-l-signage) .u-pair[data-view="source"] .u-shown,
+  .is-deep:is(.ds-material3, .ds-l-signage) .u-pair[data-view="preview"] .u-source { display: none; }
+  .utility.is-deep:is(.ds-material3, .ds-l-signage) .u-panel :is(.u-preview, textarea) { height: 52vh; }
+}
+
+/* 二色刷り：分類を大きな見出しで区切り、番号の紙片を並べる。 */
+.is-deep.ds-j-risograph { display: flow-root; }
+.is-deep.ds-j-risograph .u-filter { box-shadow: 5px 0 var(--page); }
+.is-deep.ds-j-risograph .u-heading { margin-block: 12px; padding: 10px 0; }
+.is-deep.ds-j-risograph h2 { font-size: clamp(22px, 3cqw, 34px); }
+.is-deep.ds-j-risograph .u-group h3 { font-size: 20px; font-weight: 900; border-bottom: 2px dotted; margin-bottom: 8px; }
+.is-deep.ds-j-risograph .u-results { gap: 10px; }
+.is-deep.ds-j-risograph .u-tool { box-shadow: 3px 3px var(--jr-pink); }
+.is-deep.ds-j-risograph .u-tool .u-mark { display: none; }
+.is-deep.ds-j-risograph .u-index { font-size: 22px; }
+.is-deep.ds-j-risograph .u-description { border: 0; padding: 0; }
+.is-deep.ds-j-risograph .is-last { background: var(--tint); }
+.is-deep.ds-j-risograph .u-failure { border: 4px double var(--error); }
+@container frame (min-width: 980px) {
+  .is-deep.ds-j-risograph .u-editor { grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 12px 18px; }
+  .is-deep.ds-j-risograph .u-editor > .u-actions { flex-direction: row; gap: 4px; margin: 0; }
+  .is-deep.ds-j-risograph .u-editor > .u-actions button { padding: 4px 8px; font-size: 13px; }
+  .is-deep.ds-j-risograph .u-outline { grid-column: 1; }
+  .is-deep.ds-j-risograph .u-pair { grid-column: 2; grid-row: 1 / 3; }
+}
+
+/* Carbon：1件1行。見出しは編集面の左の細い列。 */
+.is-deep.ds-carbon .u-results { gap: 1px; }
+.is-deep.ds-carbon .u-tool { padding: 5px 16px; }
+.is-deep.ds-carbon .u-tool .u-mark { font-size: 18px; }
+.is-deep.ds-carbon .u-group { margin-bottom: 8px; }
+.is-deep.ds-carbon .u-group h3 { font-size: 13px; }
+.is-deep.ds-carbon .u-filter .u-actions button { min-height: 34px; }
+@container frame (min-width: 650px) {
+  .is-deep.ds-carbon .u-description { grid-template-columns: 34% 1fr auto; }
+  /* 理由の帯で下がる分、工程を横に並べて再試行まで1画面に収める。 */
+  .is-deep.ds-carbon .u-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .is-deep.ds-carbon .u-steps section:first-child { grid-row: auto; }
+  .is-deep.ds-carbon .u-result { grid-column: auto; }
+  .is-deep.ds-carbon .u-pages span { max-width: 76px; }
+}
+@container frame (min-width: 980px) {
+  .is-deep.ds-carbon .u-editor { display: grid; grid-template-columns: 208px minmax(0, 1fr); column-gap: 1px; }
+  .is-deep.ds-carbon .u-editor > .u-actions { grid-column: 1 / -1; margin-bottom: 1px; }
+}
+
+/* Material 3：分類ごとに1枚の面へまとめる。見出しは必要なときだけ開き、編集面の幅を保つ。 */
+.is-deep.ds-material3 .u-heading { padding-block: 12px; }
+.is-deep.ds-material3 .u-search input { min-height: 48px; }
+.is-deep.ds-material3 .u-group { background: var(--m3-surface-high); border-radius: 20px; padding: 8px 12px 12px; }
+.is-deep.ds-material3 .u-group h3 { padding-left: 12px; }
+.is-deep.ds-material3 .u-results { gap: 4px; }
+.is-deep.ds-material3 .u-tool { background: transparent; border-radius: 16px; padding: 8px 12px; min-height: 56px; }
+.is-deep.ds-material3 .u-tool:hover, .is-deep.ds-material3 .is-last { background: var(--tint); }
+.is-deep.ds-material3 .is-last { box-shadow: none; }
+.is-deep.ds-material3 .u-tool .u-mark { width: 36px; height: 36px; padding: 8px; }
+.is-deep.ds-material3 .u-failure { border: 0; border-radius: 16px; background: #f9dedc; color: #410e0b; }
+.is-deep.ds-material3 .u-failure.is-revised { background: var(--m3-surface); color: inherit; }
+.is-deep.ds-material3 .u-outline { position: relative; }
+.is-deep.ds-material3 .u-outline__toggle { min-height: 44px; }
+.is-deep.ds-material3 .u-outline ol { border-radius: 16px; }
+@container frame (min-width: 900px) {
+  .is-deep.ds-material3 .u-filter { flex-direction: row; justify-content: space-between; }
+  .is-deep.ds-material3 .u-search { flex: 1 1 270px; width: auto; }
+  .is-deep.ds-material3 .u-editor { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
+  .is-deep.ds-material3 .u-editor > .u-actions { margin: 0; }
+  .is-deep.ds-material3 .u-outline { margin: 0; align-self: center; }
+  /* 開いた一覧は編集面に重ね、原稿とプレビューの位置を動かさない。 */
+  .is-deep.ds-material3 .u-outline ol { position: absolute; inset: 100% 0 auto; z-index: 4; box-shadow: 0 4px 12px #0004; }
+  .is-deep.ds-material3 .u-pair { grid-column: 1 / -1; }
+}
+
+/* 汀線：分類・最近開いた機能を左の岸に残す。編集では見出しを原稿とプレビューの境目に置く。 */
+.is-deep.ds-k-shoreline .u-heading { padding-block: 16px; margin-bottom: 14px; }
+.is-deep.ds-k-shoreline .u-filter { background: var(--k-rail); }
+.is-deep.ds-k-shoreline .u-tool { border-bottom: 1px solid var(--k-sep); padding: 8px; }
+.is-deep.ds-k-shoreline .u-results { gap: 0 24px; }
+.is-deep.ds-k-shoreline .u-index { font-size: 14px; }
+.is-deep.ds-k-shoreline .u-failure { border-width: 0 0 0 5px; }
+@container frame (min-width: 800px) {
+  .is-deep.ds-k-shoreline .u-catalog { grid-template-columns: 256px minmax(0, 1fr); align-items: start; }
+  .is-deep.ds-k-shoreline .u-filter { padding: 20px 16px; max-height: 80vh; overflow: auto; }
+  .is-deep.ds-k-shoreline .u-filter > .u-actions { gap: 4px; }
+  .is-deep.ds-k-shoreline .u-filter button { justify-content: flex-start; }
+  .is-deep.ds-k-shoreline .u-filter button small { margin-left: auto; }
+  .is-deep.ds-k-shoreline .u-recent { flex-direction: column; align-items: stretch; padding: 0; }
+  .is-deep.ds-k-shoreline .u-recent .u-actions { flex-direction: column; align-items: stretch; gap: 4px; }
+  .is-deep.ds-k-shoreline .u-results { grid-template-columns: 1fr 1fr; }
+}
+@container frame (min-width: 980px) {
+  .is-deep.ds-k-shoreline .u-pair { grid-template-columns: minmax(0, 5fr) 190px minmax(0, 6fr); }
+  .is-deep.ds-k-shoreline .u-outline { background: var(--k-rail); padding: 10px 0; margin: 0; }
+  .is-deep.ds-k-shoreline .u-outline ol { background: transparent; }
+}
+@container frame (min-width: 641px) and (max-width: 979px) {
+  .is-deep.ds-k-shoreline .u-pair { grid-template-columns: 1fr 1fr; }
+  .is-deep.ds-k-shoreline .u-outline { grid-column: 1 / -1; order: -1; }
+}
+
+/* 標示盤：番号の区画を詰めて並べる。編集では見出しを左の盤に残す。 */
+.is-deep.ds-l-signage .u-results { gap: 3px; }
+.is-deep.ds-l-signage .u-tool { display: grid; grid-template-columns: 44px auto 1fr; gap: 10px; padding: 0 10px 0 0; min-height: 52px; }
+.is-deep.ds-l-signage .u-index .l-dots { width: 30px; height: 20px; }
+.is-deep.ds-l-signage .u-description { padding-block: 6px; }
+.is-deep.ds-l-signage .u-group { margin-bottom: 8px; }
+.is-deep.ds-l-signage .u-group h3 { background: var(--ls-bar); padding: 4px 12px; margin-bottom: 3px; }
+.is-deep.ds-l-signage .is-last { box-shadow: inset 0 0 0 2px var(--accent); }
+.is-deep.ds-l-signage .u-failure { background: var(--ls-bar); }
+.is-deep.ds-l-signage .u-panel h3 button { background: var(--ls-field); }
+.is-deep.ds-l-signage .u-panel:is(.u-source, .u-shown) h3 { padding: 6px 12px; margin: -10px -10px 0; }
+.is-deep.ds-l-signage .u-panel:is(.u-source, .u-shown) { padding: 10px; }
+@container frame (min-width: 980px) {
+  .is-deep.ds-l-signage .u-results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .is-deep.ds-l-signage .u-editor { grid-template-columns: 208px minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .is-deep.ds-l-signage .u-editor > .u-actions { flex-direction: row; margin: 0; align-items: center; }
+  .is-deep.ds-l-signage .u-editor > .u-actions button { min-height: 40px; padding: 4px 8px; font-size: 13px; }
+  .is-deep.ds-l-signage .u-outline { grid-column: 1; }
+  .is-deep.ds-l-signage .u-pair { grid-column: 2; grid-row: 1 / 3; }
+}
+
+/* 広い枠では、見出しの列を常に出す（Material 3 を除く）。 */
+@container frame (min-width: 980px) {
+  .is-deep:not(.ds-material3) .u-outline__toggle { display: none; }
+  .is-deep:not(.ds-material3) .u-outline ol, .is-deep:not(.ds-material3) .u-outline:not(.is-open) ol {
+    display: block; max-height: 64vh; margin: 0; border: 0;
+  }
+}
+@container frame (max-width: 640px) {
+  .is-deep.ds-l-signage .u-tool { grid-template-columns: 44px 1fr; }
+  .is-deep.ds-k-shoreline .u-search { padding-inline: 0; }
+}

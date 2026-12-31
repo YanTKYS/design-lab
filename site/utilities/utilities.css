@@ -1,11 +1,12 @@
 /* 比較枠は site.css と同じ。切り替えは端末幅ではなく各 frame の幅で行う。 */
 .lab-title span { font-size: 13px; color: var(--lab-muted); }
-.lab-controls { gap: 6px 14px; }
+.lab-controls { gap: 6px 7px; }
 .lab-controls label:not(.lab-seg__item) {
-  display: flex; gap: 6px; align-items: center; color: var(--lab-muted); font-size: 12px;
+  display: flex; gap: 4px; align-items: center; color: var(--lab-muted); font-size: 12px;
 }
+.lab-controls .lab-group { gap: 5px; }
 .lab-controls select {
-  min-height: 30px; font: 14px var(--lab-font); border: 1px solid var(--lab-border);
+  min-height: 30px; font: 13px var(--lab-font); border: 1px solid var(--lab-border);
   color: var(--lab-fg); border-radius: 4px; background: white; padding: 2px 5px;
 }
 .lab-note a { margin-right: 12px; }

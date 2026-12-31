@@ -1,7 +1,7 @@
-import { attr, html } from '../assets/js/html.js';
+import { attr, html, raw } from '../assets/js/html.js';
 import { icon } from '../assets/js/icons.js';
 import { dots } from '../assets/js/designs/l-signage.js';
-import { files, filterTools, miniResult, tools } from './model.js';
+import { files, filterTools, manyTools, miniResult, tools } from './model.js';
 
 const marks = {
   tools: 'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z',
@@ -11,25 +11,36 @@ const marks = {
   count: 'M10 3 6 21 M18 3l-4 18 M4 9h17 M3 15h17',
   unique: 'M3 5h17 M3 12h9 M3 19h17 M16 10l5 5 M21 10l-5 5',
   upper: 'M2 19 8 5l6 14 M5 14h6 M19 19V6m-3 3 3-3 3 3',
+  // 深掘り条件の架空の項目は、分類ごとの印を使う。
+  PDF: 'M5 2h9l5 5v15H5z M14 2v6h5',
+  文章: 'M4 5h16 M4 10h16 M4 15h16 M4 20h9',
+  図形: 'M3 3h9v9H3z M17 21a5 5 0 1 0 0-10 5 5 0 0 0 0 10z',
+  表: 'M3 4h18v16H3z M3 10h18 M9 4v16',
+  画像: 'M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M16 8v.01',
+  日付: 'M3 5h18v16H3z M3 10h18 M8 2v5 M16 2v5',
 };
 
-function mark(id) {
+export function mark(id) {
   return html`<svg class="u-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${marks[id]}"/></svg>`;
 }
 
-export function select(name, label, options, value, disabled = false) {
-  return html`<label>${label}<select name="${name}" ${attr('disabled', disabled)}>
+export function select(name, label, options, value, disabled = false, invalid = false) {
+  return html`<label>${label}<select name="${name}" ${attr('disabled', disabled)} ${attr('aria-invalid', invalid && 'true')}>
     ${options.map(([key, text]) => html`<option value="${key}" ${attr('selected', key === value)}>${text}</option>`)}
-  </select></label>`;
+  </select>${invalid && html`<em>要確認</em>`}</label>`;
 }
 
-function catalog(state, design) {
-  if (state.mini) return html`<div class="u-pair">
+export function miniTool(state) {
+  return html`<div class="u-pair">
     <section class="u-panel"><h3>入力</h3>
       <textarea aria-label="入力テキスト" name="text" rows="9">${'\n'}${state.text}</textarea></section>
     <section class="u-panel"><h3>結果</h3><output>${miniResult(state)}</output></section>
   </div>`;
+}
+
+function catalog(state, design) {
+  if (state.mini) return miniTool(state);
 
   const results = filterTools(state);
   return html`<div class="u-catalog">
@@ -93,25 +104,29 @@ function pdf(state) {
 }
 
 // HTML・URLを解釈しない。ユーザー入力は各断片を html でエスケープする。
-export function preview(text) {
+// line（編集中の行）を渡すと、各ブロックに行番号を付け、その行か直前のブロックを示す。
+export function preview(text, line = null) {
+  const lines = text.split('\n');
+  const current = line == null ? -1 : lines.findLastIndex((part, index) => index <= line && part);
+  const at = (index) => (line == null ? '' : raw(` data-line="${index}"${index === current ? ' class="is-current"' : ''}`));
   const blocks = [];
   let list = [];
   function flush() {
     if (list.length) blocks.push(html`<ul>${list}</ul>`);
     list = [];
   }
-  for (const line of text.split('\n')) {
-    const [, prefix, body] = line.match(/^(# |## |- )?(.*)$/s);
-    const content = body.split('**').map((part, i, parts) =>
-      i % 2 === 0 ? part : i === parts.length - 1 ? '**' + part : html`<strong>${part}</strong>`);
+  for (const [index, part] of lines.entries()) {
+    const [, prefix, body] = part.match(/^(# |## |- )?(.*)$/s);
+    const content = body.split('**').map((run, i, runs) =>
+      i % 2 === 0 ? run : i === runs.length - 1 ? '**' + run : html`<strong>${run}</strong>`);
     if (prefix === '- ') {
-      list.push(html`<li>${content}</li>`);
+      list.push(html`<li${at(index)}>${content}</li>`);
       continue;
     }
     flush();
-    if (prefix === '# ') blocks.push(html`<h4>${content}</h4>`);
-    else if (prefix === '## ') blocks.push(html`<h5>${content}</h5>`);
-    else if (line) blocks.push(html`<p>${content}</p>`);
+    if (prefix === '# ') blocks.push(html`<h4${at(index)}>${content}</h4>`);
+    else if (prefix === '## ') blocks.push(html`<h5${at(index)}>${content}</h5>`);
+    else if (part) blocks.push(html`<p${at(index)}>${content}</p>`);
   }
   flush();
   return html`${blocks}`;
@@ -160,15 +175,16 @@ function canvas({ selected, shapes }) {
   </div>`;
 }
 
-export function workspace(design, screen, state) {
+/** body を渡すと、標準の中身の代わりに表示する（深掘り条件）。 */
+export function workspace(design, screen, state, body = null) {
   const task = state.mini || screen;
-  const title = tools.find(([id]) => id === task)?.[1] ?? 'ツール集';
+  const title = manyTools.find(([id]) => id === task)?.[1] ?? 'ツール集';
   const render = { tools: catalog, pdf, markdown, canvas }[screen];
-  return html`<div class="ds-${design} utility">
+  return html`<div class="ds-${design} utility${body && ' is-deep'}">
     <header class="u-heading">
-      <h2 tabindex="-1">${mark(task)}${title}</h2>
+      <h2 tabindex="-1">${mark(marks[task] ? task : manyTools.find(([id]) => id === task)[2])}${title}</h2>
       ${task !== 'tools' && html`<button data-action="home">${icon('chevronLeft')}ツール集</button>`}
     </header>
-    <div class="u-main">${render(state, design)}</div>
+    <div class="u-main">${body ?? render(state, design)}</div>
   </div>`;
 }
