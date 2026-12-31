@@ -22,6 +22,10 @@
 
 [ユーティリティ比較を開く](https://yantkys.github.io/design-lab/utilities/) と、PDF変換（模擬）・Markdownエディタ・図形キャンバス・ツール集の4題材を5案で試せます。左右を並べたまま操作して、作業領域やツールバー、状態表示の違いを確認できます。[選定理由と比較手順](docs/utilities.md)も参照してください。
 
+### スライドの比較研究
+
+[スライド比較を開く](https://yantkys.github.io/design-lab/slides/) と、同じMarp原稿を7つの意匠で見比べられます。[各案の用途と限界、編集方法](docs/slides/README.md)も参照してください。
+
 ## 使い始める
 
 1. 「画面」で申請一覧・入力フォーム・ダッシュボードを選びます。
@@ -59,7 +63,8 @@ npm test     # 別のターミナルでユニットテストを実行
   - 比較サイトの実装（`site/`。自作の `site/assets/img/k-shore.svg` と `site/experiments/mn/` の `courtyard.svg`・`flower.svg` を含む）
   - 文書（`README.md`・`CHANGELOG.md`・`docs/` と `examples/` の Markdown）・テスト・設定、`examples/` の HTML・CSS・JavaScript
 - **今回の許諾の対象外**（権利の確認がすんでいないもの、または外部の権利者の条件のままのもの）：
-  - `docs/` と `examples/` の**画像**（画面写真・図。`.png`・`.webp`・`.svg`、`k-shore.svg` と同じものを除く）。自作であることを個別に確認できていないため、確認がすむまで許諾の対象にしません。
+  - `site/slides/decks/` に組み込んだ沖縄文様集と沖縄・糸満アイコンの素材（CC0 1.0 のまま。[素材ID](docs/slides/README.md#素材と利用条件)）と、書き出した HTML に入る Marp 由来の CSS とスクリプト（[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）。
+  - `docs/` と `examples/` の**画像**（画面写真・図。`.png`・`.webp`・`.svg`、`k-shore.svg` と同じものと `docs/slides/images/` を除く）。自作であることを個別に確認できていないため、確認がすむまで許諾の対象にしません。
   - デジタル庁デザインシステム、IBM Carbon、Microsoft Fluent 2、GOV.UK Design System、U.S. Web Design System、Google Material Design 3、Meta Astryx の**デザインシステムそのもの**（名称・商標・ロゴ・書体・公開しているコード・トークン・資料）。比較サイトの8案は、それらの公開資料を参考にした独自実装で、公式のものではなく、公式への準拠も示しません。この MIT の許諾はそれらに及びません。
   - 外部の資料へのリンク、資料から引用・参照した内容。
   - 書体：CSS に名前を書いているだけで、書体のファイルは含みません（端末にあるものが使われます）。

@@ -1,0 +1,63 @@
+/* スライド比較の一覧。スライドの見た目は decks/ の各ファイルが持ち、ここでは並べ方だけを決める。 */
+
+.slides {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+  gap: 24px 20px;
+  align-content: start;
+  padding: 20px 16px 48px;
+}
+
+.slides.is-single {
+  grid-template-columns: minmax(0, 1200px);
+  justify-content: center;
+}
+
+.slides:focus {
+  outline: none;
+}
+
+.slide {
+  margin: 0;
+  min-width: 0;
+}
+
+/* 枠の比率を固定し、狭い画面でもスライドを 16:9 のまま縮める */
+.slide__view {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--lab-border);
+  background: var(--lab-surface);
+}
+
+.slide figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  padding-top: 8px;
+}
+
+.slide figcaption span {
+  flex: 1 1 220px;
+  color: var(--lab-muted);
+}
+
+.slide a {
+  color: inherit;
+}
+
+.slide a:focus-visible {
+  outline: 2px solid var(--lab-accent);
+  outline-offset: 2px;
+}
+
+@media print {
+  .lab-bar {
+    display: none;
+  }
+
+  .slide {
+    break-inside: avoid;
+  }
+}

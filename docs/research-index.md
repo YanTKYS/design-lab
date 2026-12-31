@@ -8,6 +8,10 @@ GitHub Pages の公開対象は `site/` です。以下の「試作」はブラ�
 
 [4題材×5案の比較](https://yantkys.github.io/design-lab/utilities/)で、ファイル変換、文章編集、図形配置、機能の探索を試せます。[研究記録](utilities.md)に、選定した5案の得意・不得意、操作範囲と今後の検討項目をまとめています。
 
+## スライド
+
+[6場面×7案の比較](https://yantkys.github.io/design-lab/slides/)で、同じMarp原稿の見え方を見比べられます。[研究記録](slides/README.md)に、各案の用途、文字量の限界、PPTXに出したときの違い、実用化の候補をまとめています。
+
 ## 探索案と現在の採用状況
 
 | 探索案 | 比較サイトでの扱い | 設計資料・試作 |
