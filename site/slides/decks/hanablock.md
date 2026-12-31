@@ -9,6 +9,34 @@ backgroundSize: cover
 ---
 
 <style>
+/*!
+利用条件（再配布するときは、このコメントを残してください）
+
+この原稿と意匠の自作部分、書き出したHTMLに入る次のスクリプトは MIT License です。
+- 原稿・意匠（design-lab）、スライド切り替え（markdownutil）: Copyright (c) 2026 YanTKYS
+- @marp-team/marpit-svg-polyfill（書き出したHTMLだけに含まれる）: Copyright (c) 2018 Marp team (marp-team@marp.app)
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+
 /* 土台（全案共通）：Marp標準テーマの余白・罫・箇条書きの印を外す */
 section { display: grid; place-content: start stretch; box-sizing: border-box; width: 1280px; height: 720px; padding: 0; overflow: hidden; line-height: 1.6; word-break: auto-phrase; overflow-wrap: anywhere; line-break: strict; font-feature-settings: normal; }
 section *, section::before, section::after, section *::before, section *::after { box-sizing: border-box; }
@@ -39,6 +67,11 @@ section footer, section::after { position: absolute; margin: 0; padding: 0; widt
 /* 意匠「花ブロック」：穴あきブロックの壁を表紙に、本文は同じ壁を左端に細く通す
    左端の帯は先頭の設定（backgroundImage）に置く。CSS の背景画像は PPTX に出ないため
    文様は沖縄文様集 v0.4.0 の breeze（原色）、印は沖縄アイコン v0.4.0 の hana-block（Solid、色のみ指定）。ともに CC0 1.0 */
+/*!
+素材の利用条件: 次の図案は CC0 1.0 です（上の MIT License の対象外）。 https://creativecommons.org/publicdomain/zero/1.0/
+- breeze（花ブロックの風）: 沖縄文様集 v0.4.0 https://github.com/YanTKYS/okinawa-patterns/tree/v0.4.0
+- hana-block（花ブロック）: 沖縄・糸満アイコン v0.4.0 https://github.com/YanTKYS/okinawa-icons/tree/v0.4.0
+*/
 section { padding: 42px 60px 64px 116px; background-color: #fffaf0; color: #3d2a22; font: 24px/1.6 'BIZ UDPGothic', 'BIZ UDPゴシック', 'Yu Gothic', Meiryo, 'Hiragino Sans', sans-serif; }
 section h2 { font-size: 37px; line-height: 1.35; color: #8c3018; }
 section > p { font-size: 20px; color: #6a5246; }

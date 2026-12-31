@@ -58,6 +58,22 @@ for (const d of decks) {
     for (const source of [d.md, d.html.replace(/\/\*[\s\S]*?\*\//g, '')]) {
       assert.doesNotMatch(source, /(?:url\(\s*["']?|src=["']|href=["']|@import\s+["']?)(?:https?:)?\/\//);
     }
-    assert.match(d.html, /Marp team/, 'Marp由来CSSのライセンス表示');
+  });
+
+  test(`${d.id}：1ファイルだけで配っても必要な許諾表示が伴う`, () => {
+    const terms = read('LICENSE').trim().slice(read('LICENSE').indexOf('Permission is hereby'));
+    const notices = (s) => [...s.matchAll(/\/\*![\s\S]*?\*\//g)].map((m) => m[0]);
+    const own = notices(d.css);
+    assert.ok(own[0].includes(terms), 'MITの許諾文');
+    assert.match(own[0], /Copyright \(c\) 2026 YanTKYS/);
+    assert.match(own[0], /marpit-svg-polyfill.*Copyright \(c\) 2018 Marp team/);
+    const materials = { hanablock: ['breeze', 'hana-block'], yamanami: ['ridges'] }[d.id] ?? [];
+    assert.equal(own.length, materials.length ? 2 : 1);
+    for (const id of materials) assert.match(own[1], new RegExp(`CC0 1\\.0[\\s\\S]*- ${id}（.*v0\\.4\\.0`));
+
+    for (const notice of own) assert.ok(d.html.includes(notice), '書き出したHTMLにも同じ通知がある');
+    for (const name of ['@marp-team/marp-core', '@marp-team/marpit', 'github-markdown-css', 'highlight.js']) {
+      assert.ok(notices(d.html).some((notice) => notice.includes(`* ${name} (`)), `${name} の通知`);
+    }
   });
 }

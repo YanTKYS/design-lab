@@ -9,6 +9,34 @@ backgroundSize: cover
 ---
 
 <style>
+/*!
+利用条件（再配布するときは、このコメントを残してください）
+
+この原稿と意匠の自作部分、書き出したHTMLに入る次のスクリプトは MIT License です。
+- 原稿・意匠（design-lab）、スライド切り替え（markdownutil）: Copyright (c) 2026 YanTKYS
+- @marp-team/marpit-svg-polyfill（書き出したHTMLだけに含まれる）: Copyright (c) 2018 Marp team (marp-team@marp.app)
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+
 /* 土台（全案共通）：Marp標準テーマの余白・罫・箇条書きの印を外す */
 section { display: grid; place-content: start stretch; box-sizing: border-box; width: 1280px; height: 720px; padding: 0; overflow: hidden; line-height: 1.6; word-break: auto-phrase; overflow-wrap: anywhere; line-break: strict; font-feature-settings: normal; }
 section *, section::before, section::after, section *::before, section *::after { box-sizing: border-box; }
@@ -38,6 +66,10 @@ section footer, section::after { position: absolute; margin: 0; padding: 0; widt
 
 /* 意匠「山並み」：全スライド共通の背景画像1枚の上に、白い紙を置いて読ませる
    背景は沖縄文様集 v0.4.0 の ridges（淡色・16:9）を 1280×720 の PNG にしたもの。CC0 1.0 */
+/*!
+素材の利用条件: 次の図案は CC0 1.0 です（上の MIT License の対象外）。 https://creativecommons.org/publicdomain/zero/1.0/
+- ridges（島の山並み）: 沖縄文様集 v0.4.0 https://github.com/YanTKYS/okinawa-patterns/tree/v0.4.0
+*/
 section { padding: 44px 64px 60px; background-color: #fffaf1; color: #20382f; font: 24px/1.6 'BIZ UDPGothic', 'BIZ UDPゴシック', 'Yu Gothic', Meiryo, 'Hiragino Sans', sans-serif; }
 section h2 { font-size: 37px; line-height: 1.35; color: #1d4a3a; }
 section > p { font-size: 20px; color: #20382f; }
