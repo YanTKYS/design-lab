@@ -8,6 +8,8 @@
 
 ![3種類の資料を両案で作った例](images/practical-decks.png)
 
+Codex Sol が新しい3題材を両案で作成した結果は、[独立適用検証の報告](independent/README.md)にまとめています。
+
 ## 置き場所
 
 | もの | 議案 | 山並み |
