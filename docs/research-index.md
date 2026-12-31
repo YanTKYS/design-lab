@@ -12,6 +12,8 @@ GitHub Pages の公開対象は `site/` です。以下の「試作」はブラ�
 
 [6場面×7案の比較](https://yantkys.github.io/design-lab/slides/)で、同じMarp原稿の見え方を見比べられます。[研究記録](slides/README.md)に、各案の用途、文字量の限界、PPTXに出したときの違い、実用化の候補をまとめています。
 
+候補のうち「議案」「山並み」は、[実用テンプレートと Marp 用 Skill の試作](slides/practical.md)に進めました。
+
 ## 探索案と現在の採用状況
 
 | 探索案 | 比較サイトでの扱い | 設計資料・試作 |
