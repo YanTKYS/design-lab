@@ -64,7 +64,8 @@ npm test     # 別のターミナルでユニットテストを実行
   - 文書（`README.md`・`CHANGELOG.md`・`docs/` と `examples/` の Markdown）・テスト・設定、`examples/` の HTML・CSS・JavaScript
 - **今回の許諾の対象外**（権利の確認がすんでいないもの、または外部の権利者の条件のままのもの）：
   - `site/slides/decks/` に組み込んだ沖縄文様集と沖縄・糸満アイコンの素材（CC0 1.0 のまま。[素材ID](docs/slides/README.md#素材と利用条件)）と、書き出した HTML に入る Marp 由来の CSS とスクリプト（[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）。
-  - `docs/` と `examples/` の**画像**（画面写真・図。`.png`・`.webp`・`.svg`、`k-shore.svg` と同じものと `docs/slides/images/` を除く）。自作であることを個別に確認できていないため、確認がすむまで許諾の対象にしません。
+  - `docs/type-study/` の試作書体（TTF）と、その文字の原稿。SIL Open Font License 1.1 です（[対象と条件](docs/type-study/README.md#利用条件)）。
+  - `docs/` と `examples/` の**画像**（画面写真・図。`.png`・`.webp`・`.svg`、`k-shore.svg` と同じもの、`docs/slides/images/`、`docs/type-study/images/` を除く）。自作であることを個別に確認できていないため、確認がすむまで許諾の対象にしません。
   - デジタル庁デザインシステム、IBM Carbon、Microsoft Fluent 2、GOV.UK Design System、U.S. Web Design System、Google Material Design 3、Meta Astryx の**デザインシステムそのもの**（名称・商標・ロゴ・書体・公開しているコード・トークン・資料）。比較サイトの8案は、それらの公開資料を参考にした独自実装で、公式のものではなく、公式への準拠も示しません。この MIT の許諾はそれらに及びません。
   - 外部の資料へのリンク、資料から引用・参照した内容。
   - 書体：CSS に名前を書いているだけで、書体のファイルは含みません（端末にあるものが使われます）。
