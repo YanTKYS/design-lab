@@ -1,4 +1,5 @@
 import { readComparison, writeComparison } from '../assets/js/comparison.js';
+import { longText, withSamples } from './deep.js';
 
 export const designs = [
   ['j-risograph', '二色刷り', '番号と罫線で区切る紙面。ピンクの版で選択を示します。'],
@@ -18,6 +19,9 @@ export const tools = [
   ['upper', '大文字変換', '文章', '英字を大文字に変換'],
 ];
 export const screens = [['tools', 'ツール集'], ...tools.slice(0, 3)];
+export const manyTools = withSamples(tools);
+/** 条件を変えて比べられる題材。図形キャンバスは標準のみ。 */
+export const hasDeep = (screen) => screen !== 'canvas';
 export const files = [
   { name: '海辺の観察ノート.pdf', pages: 3, size: '2.4 MB' },
   { name: '散策マップ.pdf', pages: 2, size: '1.8 MB' },
@@ -26,13 +30,16 @@ export const files = [
 export function readSettings(search) {
   const p = new URLSearchParams(search);
   const screen = screens.find(([id]) => id === p.get('screen'))?.[0] ?? 'tools';
-  const mini = screen === 'tools' && tools.slice(3).some(([id]) => id === p.get('tool')) ? p.get('tool') : '';
-  return { screen, mini, ...readComparison(p, ids) };
+  const study = p.get('study') === 'deep' ? 'deep' : '';
+  const minis = (study ? manyTools : tools).filter(([id]) => !screens.some(([key]) => key === id));
+  const mini = screen === 'tools' && minis.some(([id]) => id === p.get('tool')) ? p.get('tool') : '';
+  return { screen, mini, study, ...readComparison(p, ids) };
 }
 
 export function shareUrl(settings) {
   const p = new URLSearchParams({ screen: settings.screen });
   if (settings.mini) p.set('tool', settings.mini);
+  if (settings.study) p.set('study', settings.study);
   writeComparison(p, settings);
   return `?${p}`;
 }
@@ -55,10 +62,19 @@ export function createWork() {
   };
 }
 
-export function filterTools({ query, category }) {
+/** 深掘り条件の作業データ。標準条件とは別に持ち、切り替えても互いの作業を失わない。 */
+export function createDeepWork() {
+  return {
+    tools: { ...createWork().tools, recent: [] },
+    pdf: { file: '1', format: 'PNG', range: '全ページ', quality: '高精細', stage: 'ready', log: [] },
+    markdown: { text: longText, line: 0, view: 'source', outlineOpen: false },
+  };
+}
+
+export function filterTools({ query, category }, list = tools) {
   const normalize = (s) => s.normalize('NFKC').toLowerCase();
   const words = normalize(query).trim().split(/\s+/);
-  return tools.filter(([id, name, group, hint]) =>
+  return list.filter(([id, name, group, hint]) =>
     (category === 'すべて' || category === group)
     && words.every((word) => normalize([id, name, group, hint].join(' ')).includes(word)));
 }
