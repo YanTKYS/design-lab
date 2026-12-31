@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 修正：ユーティリティ比較の「標示盤」で、通常の番号を琥珀から盤面の淡色に戻し、フォーカスの枠を暗い面では生成り、明るいヘッダーでは濃い色にして選択と区別した。配布中の Agent Skill の案内は正本の design-skills への参照にまとめ、[skills/README.md](skills/README.md) の比較デザイン数と固定見本の索引を現状に合わせた。[Issue #112](https://github.com/YanTKYS/design-lab/issues/112)
+
 - 御庭の[公用車点検台帳](examples/m-courtyard-fleet-inspection/VERIFICATION.md)と型と彩の[市民講座の申込](examples/n-stencil-workshop-registration/VERIFICATION.md)を固定適用見本に追加。Skill を書いた作者が別の業務に当てはめた見本と操作の検証記録です。[design-skills Issue #27](https://github.com/YanTKYS/design-skills/issues/27)
 
 - 「御庭」（`m-courtyard`）と「型と彩」（`n-stencil`）を申請一覧・新規申請・ダッシュボードに追加。比較対象は15デザイン。両案の[設計資料](docs/shuri-bingata/three-screens/README.md)と[独立試作](https://yantkys.github.io/design-lab/experiments/mn/)も参照できます。

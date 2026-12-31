@@ -18,6 +18,8 @@ const EXAMPLES = [
   'examples/j-risograph-equipment-lending',
   'examples/k-shoreline-inquiry-tracker',
   'examples/l-signage-counter-queue',
+  'examples/m-courtyard-fleet-inspection',
+  'examples/n-stencil-workshop-registration',
 ];
 
 test('skills/README.md（移転の案内）と適用見本の検証記録の相対リンクが存在する', () => {

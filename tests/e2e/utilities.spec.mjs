@@ -72,6 +72,32 @@ for (const [design] of designs) {
   });
 }
 
+test('標示盤：番号は淡色、琥珀は選択と状態、フォーカスは面の明暗で見分けられる', async ({ page }) => {
+  const [dot, amber, cream, ink] = ['rgb(213, 217, 207)', 'rgb(244, 183, 65)', 'rgb(255, 250, 240)', 'rgb(36, 37, 31)'];
+  for (const [query, width] of [['design=l-signage', 1440], ['design=l-signage', 375], ['mode=compare&left=j-risograph&right=l-signage', 1440]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`utilities/?${query}`);
+    const pane = page.locator('.pane[data-design=l-signage]');
+    const fills = await pane.locator('.u-index .on').evaluateAll((els) => [...new Set(els.map((el) => getComputedStyle(el).fill))]);
+    expect(fills).toEqual([dot]);
+    const selected = pane.locator('[data-action=category][aria-pressed=true]');
+    await expect(selected).toHaveCSS('background-color', amber);
+    await pane.getByRole('searchbox').focus();
+    await expect(pane.getByRole('searchbox')).toHaveCSS('outline-color', cream);
+    await page.keyboard.press('Tab');
+    await expect(selected).toBeFocused();
+    await expect(selected).toHaveCSS('outline-color', cream);
+    await pane.locator('.u-tool[value=pdf]').press('Enter');
+    await expect(pane.locator('h3 span').first()).toHaveCSS('color', dot);
+    await expect(pane.locator('.u-result [role=status]')).toHaveCSS('color', amber);
+    await page.keyboard.press('Tab');
+    const home = button(pane, 'ツール集');
+    await expect(home).toBeFocused();
+    await expect(home).toHaveCSS('outline-color', ink);
+    await expect(home).toHaveCSS('outline-style', 'solid');
+  }
+});
+
 test('入口・左右の同期・入れ替え・履歴・URLに含めない作業データ', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('./');

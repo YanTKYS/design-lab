@@ -36,7 +36,7 @@
 | 画面を操作し、条件を共有する | [使い方・共有URL・集計仕様](docs/usage.md) |
 | 同じ画面で15案の違いを見る | [デザイン比較ガイド](docs/comparison-guide.md) |
 | 自分の業務に合う候補を絞り、操作を評価する | [デザイン選定ガイド](docs/design-selection.md)・[UI品質レビュー観点](docs/ui-quality-review.md) |
-| 独自デザインを別のアプリに適用する | [配布中の5つのAgent Skillと導入方法（design-skills）](https://github.com/YanTKYS/design-skills)・[旧skillsパスの案内](skills/README.md) |
+| 独自デザインを別のアプリに適用する | [配布中のAgent Skillと導入方法（design-skills）](https://github.com/YanTKYS/design-skills)・[旧skillsパスの案内](skills/README.md) |
 | 原案・独立試作・固定の適用見本・検証記録を探す | [研究資産の索引](docs/research-index.md) |
 | 比較サイトを保守・拡張する | [開発・テスト・公開手順](docs/development.md)・[変更履歴](CHANGELOG.md) |
 | 利用・再配布の条件 | [ライセンス](#ライセンス)（[LICENSE](LICENSE)） |
