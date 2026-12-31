@@ -62,7 +62,7 @@ SOFTWARE.
 
 ## Marp が出力する CSS とスクリプト — `site/slides/decks/*.html`
 
-[markdownutil](https://github.com/YanTKYS/markdownutil) の「HTML出力」で作ったファイルです。Marp Core・Marpit と、Marp の標準テーマに含まれる github-markdown-css・highlight.js の CSS、表示を整えるスクリプト（Marp Core と marpit-svg-polyfill）が入ります。同じ通知は各 HTML の `<style>` の中にもあります。
+[markdownutil](https://github.com/YanTKYS/markdownutil) の「HTML出力」で作ったファイルです。`site/experiments/marp-slides/templates/*.html` も同じ方法で作り、同じものが入ります。Marp Core・Marpit と、Marp の標準テーマに含まれる github-markdown-css・highlight.js の CSS、表示を整えるスクリプト（Marp Core と marpit-svg-polyfill）が入ります。同じ通知は各 HTML の `<style>` の中にもあります。
 
 ```text
 @marp-team/marp-core (MIT License)
