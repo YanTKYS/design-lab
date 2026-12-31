@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 同じMarp原稿を7つの意匠で見比べる[スライド比較](https://yantkys.github.io/design-lab/slides/)を追加。編集元の原稿、markdownutilで書き出したHTML、[研究記録](docs/slides/README.md)を収録。[Issue #114](https://github.com/YanTKYS/design-lab/issues/114)
+
 - 修正：ユーティリティ比較の「標示盤」で、通常の番号を琥珀から盤面の淡色に戻し、フォーカスの枠を暗い面では生成り、明るいヘッダーでは濃い色にして選択と区別した。配布中の Agent Skill の案内は正本の design-skills への参照にまとめ、[skills/README.md](skills/README.md) の比較デザイン数と固定見本の索引を現状に合わせた。[Issue #112](https://github.com/YanTKYS/design-lab/issues/112)
 
 - 御庭の[公用車点検台帳](examples/m-courtyard-fleet-inspection/VERIFICATION.md)と型と彩の[市民講座の申込](examples/n-stencil-workshop-registration/VERIFICATION.md)を固定適用見本に追加。Skill を書いた作者が別の業務に当てはめた見本と操作の検証記録です。[design-skills Issue #27](https://github.com/YanTKYS/design-skills/issues/27)
