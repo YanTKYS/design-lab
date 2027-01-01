@@ -9,7 +9,7 @@ from geom import moved, tidy
 
 HERE = pathlib.Path(__file__).parent
 ORDER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
-CELL, ROW, COLS = 1000, 1100, 9
+CELL, ROW, COLS = 1200, 1100, 9  # いちばん広い字（1010）でも隣にかからない枠
 
 
 def main(names):
