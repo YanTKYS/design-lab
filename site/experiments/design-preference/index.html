@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>デザインの好みを探る — Design Lab</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    :root {
+      --ink: #202538;
+      --muted: #586177;
+      --rule: #d8dde7;
+      --primary: #5046cf;
+      font: 15px/1.55 system-ui, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      color: var(--ink);
+      background: #f6f7fb;
+    }
+    body, h1, h2, h3, p { margin: 0; }
+    button, input, textarea { font: inherit; color: inherit; }
+    button, input, textarea, .panel {
+      border: 1px solid var(--rule);
+      border-radius: 9px;
+      background: white;
+    }
+    button {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 16px;
+      cursor: pointer;
+    }
+    button:enabled:hover { border-color: var(--primary); color: var(--primary); }
+    button:disabled { cursor: default; color: #858ca0; }
+    :focus-visible { outline: 3px solid #7435ce; outline-offset: 3px; }
+    svg { flex: none; vertical-align: middle; }
+    .row { display: flex; align-items: center; gap: 10px; }
+    .between { justify-content: space-between; }
+    .wrap { width: min(94%, 1440px); margin-inline: auto; }
+    header { background: white; border-bottom: 1px solid #e2e5ef; }
+    header .wrap { min-height: 62px; }
+    .brand { font: bold 21px/1.2 Arial, sans-serif; letter-spacing: -.6px; }
+    .name { margin-left: 9px; border-left: 1px solid var(--rule); padding-left: 18px; font-weight: 600; }
+    #pass { color: var(--primary); font-weight: bold; font-size: 14px; }
+    #meter { gap: 4px; margin: 0 4px; }
+    #meter i { width: 15px; height: 6px; background: #e6e8f1; border-radius: 3px; }
+    #meter i.active { background: var(--primary); }
+    #progress { font: 600 14px ui-monospace, monospace; }
+    .intro { margin: 20px 0 18px; flex-wrap: wrap; gap: 20px; }
+    h1 { font-size: clamp(23px, 2.2vw, 32px); letter-spacing: .02em; }
+    .hint { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    #settings { gap: 24px; flex-wrap: wrap; }
+    #settings label, .palette { font-size: 13px; font-weight: bold; }
+    .note { color: var(--muted); font-weight: normal; }
+    #purpose { display: block; width: 228px; padding: 8px 12px; margin-top: 5px; font-size: 14px; font-weight: normal; }
+    #palette { height: 39px; margin-top: 5px; gap: 7px; }
+    #palette button { padding: 0; border: none; width: 26px; height: 26px; border-radius: 50%; color: white; }
+    #palette button:is(:hover, [aria-pressed=true]) { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--ink); }
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); }
+    #options { max-width: calc(490px * var(--count)); margin: auto; }
+    .option {
+      border: 1px solid #cfd5e2;
+      border-radius: 15px;
+      box-shadow: 0 3px 7px #24294e07;
+      background: radial-gradient(#d9deeb .75px, transparent .9px) 0 0 / 9px 9px, #edf0f6;
+    }
+    .pick {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      border-radius: 14px 14px 0 0;
+      padding: 8px 16px;
+      color: var(--primary);
+    }
+    .letter {
+      display: grid;
+      place-items: center;
+      color: #453db8;
+      background: #eeedff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font: bold 18px Arial, sans-serif;
+    }
+    .option:has(.pick:is(:hover, :focus-visible)) { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }
+    .pick:focus-visible { background: var(--primary); color: white; }
+    .samples { padding: clamp(10px, 1.15vw, 18px); color: #212c3b; font-size: 14px; }
+
+    /* 見本の外にある選択操作には、比較中の属性を適用しない。 */
+    .sheet {
+      background: white;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: var(--pad);
+      line-height: var(--leading);
+      overflow-wrap: anywhere;
+    }
+    .sheet + .sheet { margin-top: 13px; }
+    [data-edge="line"] .sheet, [data-edge="both"] .sheet { border-color: #a6b0c0; }
+    [data-edge="fill"] .sheet, [data-edge="both"] .sheet { background: #faf7ee; }
+    [data-edge="shadow"] .sheet { box-shadow: 0 3px 12px #15254135; }
+    .sheet h3 {
+      text-wrap: balance;
+      font-size: var(--ratio);
+      line-height: 1.35;
+      border-left: 4px solid var(--stripe, transparent);
+      padding-left: 9px;
+      background: var(--band);
+      color: var(--band-text);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .sheet p, .fields { margin-block: calc(var(--pad) * .6); }
+    .action, .fields span {
+      padding: calc(var(--pad) * .32) 12px;
+      border: 1px solid var(--hue);
+      border-radius: var(--radius);
+    }
+    .action { border-color: var(--action-line); display: inline-flex; background: var(--action); color: var(--action-text); font-weight: bold; }
+    .fields { gap: 6px; flex-wrap: wrap; }
+    .fields span { background: white; padding-inline: 7px; border-color: #8995a5; gap: 5px; font-size: 13px; }
+    .fields span:first-child { flex: 1 0 105px; color: #565f70; }
+    .fields input { padding: 0; border: none; width: 3em; min-width: 0; }
+    .fields span:first-child input { flex: 1; }
+    .fields input::placeholder { color: inherit; opacity: 1; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th, td { padding: max(4px, calc(var(--pad) * .25)) 4px; }
+    th { background: var(--mark, #e9edf3); color: var(--mark-text); }
+    td { border-bottom: 1px solid #dce0e8; }
+    .status { display: inline-block; line-height: 1.35; background: var(--mark, #e9edf3); color: var(--mark-text); border-radius: var(--radius); padding: 2px 6px; font-size: 12px; }
+    .controls { flex-wrap: wrap; margin: 14px 0; }
+    .quiet { background: transparent; border: 0; color: var(--muted); padding-inline: 4px; }
+    .foot { color: var(--muted); font-size: 13px; text-align: center; margin: 12px 0 20px; }
+    .panel { padding: 16px; min-width: 0; }
+    h2 { font-size: 17px; }
+    .panel .row { flex-wrap: wrap; }
+    .panel button { padding: 7px 10px; font-size: 13px; }
+    textarea { width: 100%; min-height: 360px; height: 52vh; padding: 14px; margin-top: 12px; background: #fafbfe; font: 14px/1.7 monospace; }
+    [role=status] { color: var(--primary); font-size: 14px; }
+    @media (min-width: 961px) and (max-width: 1140px) {
+      #options.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 961px) and (max-width: 1250px) {
+      #options.four .samples { padding: 9px; }
+    }
+    @media (max-width: 960px) {
+      #options, #results { grid-template-columns: 1fr; max-width: 560px; margin: auto; }
+      .intro, .controls { max-width: 560px; margin: 18px auto; }
+      .name { display: none; }
+      #settings label { flex: 1 0 200px; }
+      #purpose { width: 100%; }
+      #settings { gap: 12px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: 92%; }
+      .brand { font-size: 17px; gap: 6px; }
+      #meter { display: none; }
+      #settings { width: 100%; }
+      #purpose { font-size: 16px; }
+      .controls div { order: -1; width: 100%; justify-content: center; }
+      .controls div button { flex: 1; padding-inline: 6px; }
+      .panel { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap row between">
+      <div class="row">
+        <span class="brand row">
+          <svg width="31" height="30" viewBox="0 0 31 30" aria-hidden="true">
+            <path fill="#ada7ff" d="m1 7 9-5v20l-9 5z"/>
+            <path fill="#7971ed" d="m11 7 9-5v20l-9 5z"/>
+            <path fill="#5046cf" d="m21 7 9-5v20l-9 5z"/>
+          </svg>
+          Design Lab
+        </span>
+        <span class="name">デザインの好みを探る</span>
+      </div>
+      <div class="row" aria-live="polite">
+        <span id="pass"></span>
+        <div id="meter" class="row" aria-hidden="true"></div>
+        <span id="progress"></span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>この実験には JavaScript が必要です。</noscript>
+    <div class="row between intro">
+      <div>
+        <h1 tabindex="-1" id="title" aria-describedby="hint"></h1>
+        <p class="hint" id="hint"></p>
+      </div>
+      <div id="settings" class="row">
+        <label>用途 <span class="note">（任意）</span>
+          <input id="purpose" autocomplete="off" maxlength="100" placeholder="例：社内の業務ツール">
+        </label>
+        <div class="palette">
+          アクセント色 <span class="note" id="hueLabel"></span>
+          <div id="palette" class="row" role="group" aria-label="アクセント色を指定"></div>
+        </div>
+      </div>
+    </div>
+    <div id="options" class="grid"></div>
+    <div id="results" hidden class="grid" style="--count: 2"></div>
+    <div class="row between controls">
+      <button class="quiet" id="back">←　1つ戻る</button>
+      <div class="row" id="skip">
+        <button id="any">どれでもよい</button>
+        <button id="none">どれも合わない</button>
+      </div>
+      <button class="quiet" id="end">途中終了して出力 ↗</button>
+    </div>
+    <p class="foot">5項目を2周し、最後に全体を確認すると、AI向けの指示文と選択記録を出力できます。入力・選択内容は送信も自動保存もしません。</p>
+  </main>
+
+  <template id="sample">
+    <section class="option">
+      <button class="pick row between">
+        <span class="letter"></span>
+        <span>この案を選ぶ　→</span>
+      </button>
+      <div class="samples" inert>
+        <div class="sheet">
+          <h3>会議室の利用案内</h3>
+          <p>利用日の30日前から予約できます。変更や取消は前日までにお済ませください。</p>
+          <span class="row action">会議室を予約 <span>→</span></span>
+        </div>
+        <div class="sheet">
+          <h3>予約一覧</h3>
+          <div class="fields row">
+            <span class="row">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="6.5" cy="6.5" r="5"/><path d="m10 10 5 5"/>
+              </svg>
+              <input placeholder="予約を検索" aria-label="予約を検索" readonly>
+            </span>
+            <span class="row"><input value="すべて" aria-label="状態" readonly>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 6 5 5 5-5"/></svg>
+            </span>
+          </div>
+          <table>
+            <thead><tr><th>利用日</th><th>会議室</th><th>状態</th></tr></thead>
+            <tbody>
+              <tr><td>6月10日</td><td>桜の間</td><td><span class="status">✓ 確定</span></td></tr>
+              <tr><td>6月12日</td><td>楓の間</td><td><span class="status">… 申請中</span></td></tr>
+              <tr><td>6月16日</td><td>梅の間</td><td><span class="status">✓ 確定</span></td></tr>
+              <tr><td>6月18日</td><td>桜の間</td><td><span class="status">✓ 確定</span></td></tr>
+              <tr><td>6月23日</td><td>楓の間</td><td><span class="status">… 申請中</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </template>
+  <template id="output">
+    <section class="panel">
+      <div class="row between">
+        <h2></h2>
+        <div class="row">
+          <button class="copy">コピー</button>
+          <button class="download">ダウンロード</button>
+        </div>
+      </div>
+      <textarea readonly spellcheck="false"></textarea>
+      <p role="status"></p>
+    </section>
+  </template>
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const attributes = {
+      density: { name: '密度', title: '余白と行間を比べる', values: [0.5, 0.75, 1, 1.35, 1.75] },
+      hierarchy: { name: '文字階層', title: '見出しと本文の大きさを比べる', values: [1.15, 1.3, 1.5, 1.8, 2.2] },
+      edge: { name: '輪郭', title: '面の区切り方を比べる', values: ['line', 'fill', 'shadow', 'both'] },
+      corner: { name: '角丸', title: '角の丸みを比べる', values: [0, 2, 6, 12, 20] },
+      accent: { name: 'アクセント色の使用量', title: '色を使う範囲を比べる', values: ['text', 'button', 'stripe', 'marks', 'band'] },
+    };
+    const palette = {
+      青: '#2356b5', 紫: '#6940b6', 赤紫: '#9d2769', 赤: '#ad3037',
+      茶: '#904414', 緑: '#246334', 青緑: '#006965', 紺: '#33415e',
+    };
+    const initial = { density: 1, hierarchy: 1.5, edge: 'line', corner: 6, accent: 'stripe' };
+    const stageNames = { initial: '出発点', first: '1周目', final: '最終状態' };
+    const keys = Object.keys(attributes);
+    const steps = [
+      ...keys.map(attr => ({ pass: 1, attr })),
+      ...shuffle(keys).map(attr => ({ pass: 2, attr })),
+      { pass: 3, attr: 'overall' },
+    ];
+    const answers = [];
+    let current;
+    let hue = null;
+
+    function shuffle(values) {
+      const result = [...values];
+      for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+      }
+      return result;
+    }
+
+    // 回答済みの履歴だけを再生する。保留した属性は直前の見た目を維持する。
+    function snapshot(count) {
+      const state = { ...initial };
+      for (const { attr, picked } of answers.slice(0, count)) {
+        if (attributes[attr]?.values.includes(picked)) state[attr] = picked;
+      }
+      return state;
+    }
+
+    function stages() {
+      return {
+        initial,
+        first: answers.length >= 5 ? snapshot(5) : null,
+        final: answers.length >= 10 ? snapshot(10) : null,
+      };
+    }
+
+    function candidates({ pass, attr }) {
+      if (pass === 3) {
+        // 同じ外観には該当する段階をすべて対応付ける。
+        const groups = new Map();
+        for (const [name, state] of Object.entries(stages())) {
+          const key = JSON.stringify(state);
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(name);
+        }
+        return [...groups.values()];
+      }
+      const { values } = attributes[attr];
+      if (attr === 'edge') return values;
+      if (pass === 1) return [values[0], values[2], values[4]];
+      const start = Math.max(0, Math.min(2, values.indexOf(snapshot()[attr]) - 1));
+      return values.slice(start, start + 3);
+    }
+
+    function preference(attr) {
+      const pick = pass => answers.find(a => a.attr === attr && a.pass === pass)?.picked ?? null;
+      const first = pick(1);
+      const second = pick(2);
+      const index = value => attributes[attr].values.indexOf(value);
+      let status;
+      if ([first, second].includes('none')) status = 'rejected';
+      else if ([first, second].includes('any')) status = 'open';
+      else if ([first, second].includes(null)) status = 'unanswered';
+      else if (first === second) status = 'stable';
+      else if (attr !== 'edge' && Math.abs(index(first) - index(second)) === 1) status = 'leaning';
+      else status = 'conflict';
+      return { first, second, status };
+    }
+
+    function overallCheck() {
+      const { picked, shown } = answers[10] ?? {};
+      if (!picked) return 'unanswered';
+      if (!Array.isArray(picked)) return picked;
+      if (shown.length === 1) return 'identical';
+      return picked.includes('final') ? 'match' : 'mismatch';
+    }
+
+    function record() {
+      return {
+        version: 1, date: new Date().toISOString(), purpose: $('purpose').value.trim(),
+        sample: 'meeting-rooms-v1', completed: answers.length === steps.length,
+        hue: { direct: hue, sampleColor: palette[hue ?? '青'] },
+        values: Object.fromEntries(keys.map(k => [k, attributes[k].values])),
+        stages: stages(), current: snapshot(), overall: overallCheck(),
+        preferences: Object.fromEntries(keys.map(k => [k, preference(k)])),
+        choices: steps.map((step, i) => answers[i] ?? {
+          ...step, shown: i === answers.length ? current.shown : [], picked: null,
+        }),
+      };
+    }
+
+    const descriptions = {
+      edge: { line: '細い線', fill: '地色の違い', shadow: '影', both: '線と地色の組み合わせ' },
+      corner: ['直角', 'ほぼ直角', '控えめな丸み', 'はっきりした丸み', '大きな丸み'],
+      accent: ['操作の文字のみ', '主ボタンの面', '主ボタンと見出しの線', '主ボタン・見出しの線・状態の札・表の見出し', '主ボタン・状態の札・表の見出し・見出しの帯'],
+    };
+
+    function describe(attr, value) {
+      if (value === null) return '未回答';
+      if (value === 'any') return 'どれでもよい';
+      if (value === 'none') return 'どれも合わない';
+      if (attr === 'density' || attr === 'hierarchy') return `本文の${value}倍`;
+      if (attr === 'edge') return descriptions.edge[value];
+      return descriptions[attr][attributes[attr].values.indexOf(value)];
+    }
+
+    function direction(attr, value) {
+      const text = describe(attr, value);
+      switch (attr) {
+        case 'density': {
+          const spacing = value < 1 ? '詰め気味' : value > 1 ? 'ゆったりめ' : '標準的';
+          return `内側の余白は${text}を目安にし、行間も${spacing}にする。`;
+        }
+        case 'hierarchy': return `見出しの文字サイズは${text}を目安にする。`;
+        case 'edge': return `${text}で面を区切る。`;
+        case 'corner': return `面やボタンの角は「${text}」を基準にそろえる。`;
+        case 'accent': return `強調色の範囲は「${text}」を目安にする。`;
+      }
+    }
+
+    function markdown(data) {
+      const groups = { stable: [], leaning: [], open: [], pending: [] };
+      for (const [attr, { first, second, status }] of Object.entries(data.preferences)) {
+        const name = attributes[attr].name;
+        const pair = `${describe(attr, first)} → ${describe(attr, second)}`;
+        if (status === 'stable') groups.stable.push(`${name}：${direction(attr, second)}`);
+        else if (status === 'leaning') groups.leaning.push(`${name}（${pair}）：迷ったら2周目に寄せる。${direction(attr, second)}`);
+        else if (status === 'open') groups.open.push(`${name}（${pair}）`);
+        else groups.pending.push(`${name}（${pair}）：${status === 'conflict' ? '不一致' : '未決'}。指定を補わない。`);
+      }
+      const overall = {
+        unanswered: '未回答。組み合わせの良し悪しは未確認。',
+        any: 'どれでもよい。全体としての優先案はなし。',
+        none: 'どれも合わない。組み合わせを再検討する。',
+        identical: '3段階の見た目が同一のため、優劣は不明。',
+        match: '最終状態を含む案を選択。',
+        mismatch: '不一致。最終状態以外を選択。属性別の選択を一律に適用せず、全体のバランスを再確認する。',
+      };
+      const picked = data.choices[10].picked;
+      const list = items => items.length ? items.map(line => '- ' + line).join('\n') : '該当なし';
+      const purpose = data.purpose.replace(/[\\`*_[\]<>#|&~]/g, '\\$&');
+      return `# 画面デザインの指示（${data.completed ? '完了' : '途中終了'}）
+
+## 適用範囲
+- 想定用途：${purpose || '未指定'}
+- 業務画面の案内と予約一覧での今回の選択。恒久的な好みや統計的な確信を示すものではありません。
+- 操作性・業務要件・アクセシビリティを優先し、画面に合わせて調整してください。
+
+## 全体確認
+${overall[data.overall]}${Array.isArray(picked) ? '（選択：' + picked.map(key => stageNames[key]).join('・') + '）' : ''}
+
+## 今回の安定した選択（2回一致）
+${list(groups.stable)}
+
+## 傾向（隣接する段階）
+${list(groups.leaning)}
+
+## 任せられる項目
+${list(groups.open)}
+
+## 未決・不一致
+${list(groups.pending)}
+
+## 直接指定
+アクセント色：${data.hue.direct ? data.hue.direct + '系' : '指定なし'}
+
+## 実装後の自己点検
+- 上記の比率や役割を、異なる内容や画面幅でも保てているか。見本の寸法をそのまま写していないか。
+- 操作対象やフォーカスが分かり、文字のコントラストは4.5:1以上あるか。状態を色だけで区別していないか。
+- 未決の項目を固定したり、全体確認の不一致を見落としたりしていないか。
+`;
+    }
+
+    function renderSamples() {
+      const options = $('options');
+      options.replaceChildren();
+      options.style.setProperty('--count', current.shown.length);
+      options.classList.toggle('four', current.shown.length === 4);
+      current.shown.forEach((value, i) => {
+        const state = current.pass === 3 ? stages()[value[0]] : { ...snapshot(), [current.attr]: value };
+        const card = $('sample').content.firstElementChild.cloneNode(true);
+        card.querySelector('.letter').textContent = 'ABCD'[i];
+        card.querySelector('button').onclick = () => answer(value);
+        const samples = card.querySelector('.samples');
+        samples.dataset.edge = state.edge;
+        const amount = attributes.accent.values.indexOf(state.accent);
+        const css = {
+          hue: palette[hue ?? '青'],
+          pad: state.density + 'em',
+          leading: 1.14 + 0.32 * state.density,
+          ratio: state.hierarchy + 'em',
+          radius: state.corner + 'px',
+          action: amount >= 1 ? 'var(--hue)' : 'white',
+          'action-line': amount >= 1 ? 'var(--hue)' : '#8995a5',
+          'action-text': amount >= 1 ? 'white' : 'var(--hue)',
+          stripe: amount >= 2 ? 'var(--hue)' : 'transparent',
+          mark: amount >= 3 ? 'var(--hue)' : '#e9edf3',
+          'mark-text': amount >= 3 ? 'white' : 'inherit',
+          band: amount >= 4 ? 'var(--hue)' : 'transparent',
+          'band-text': amount >= 4 ? 'white' : 'inherit',
+        };
+        for (const [key, val] of Object.entries(css)) samples.style.setProperty('--' + key, val);
+        options.append(card);
+      });
+    }
+
+    for (const [name, color] of Object.entries(palette)) {
+      const button = document.createElement('button');
+      button.title = name + '（もう一度押すと指定解除）';
+      button.setAttribute('aria-label', name);
+      button.setAttribute('aria-pressed', 'false');
+      button.style.background = color;
+      button.onclick = () => {
+        hue = hue === name ? null : name;
+        for (const item of $('palette').children) {
+          item.setAttribute('aria-pressed', item.getAttribute('aria-label') === hue);
+        }
+        showHue();
+        renderSamples();
+      };
+      $('palette').append(button);
+    }
+
+    function showHue() {
+      $('hueLabel').textContent = hue ? `（${hue}）` : '（未指定・見本は青）';
+    }
+
+    function output(title, content, extension, type) {
+      const panel = $('output').content.firstElementChild.cloneNode(true);
+      panel.setAttribute('aria-label', title);
+      panel.querySelector('h2').textContent = title;
+      const area = panel.querySelector('textarea');
+      area.setAttribute('aria-label', title);
+      area.value = content;
+      const status = panel.querySelector('[role=status]');
+      panel.querySelector('.copy').onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(content);
+          status.textContent = 'コピーしました。';
+        } catch {
+          area.focus();
+          area.select();
+          status.textContent = '全文を選択しました。Ctrl+C、⌘C または端末のコピー操作を使ってください。';
+        }
+      };
+      panel.querySelector('.download').onclick = () => {
+        const link = document.createElement('a');
+        link.download = 'design-preference.' + extension;
+        link.href = URL.createObjectURL(new Blob([content], { type }));
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+      };
+      $('results').append(panel);
+    }
+
+    function render(showResults = false, moveFocus = true) {
+      const index = answers.length;
+      const done = index === steps.length;
+      const number = showResults ? index : index + 1;
+      $('progress').textContent = `${String(number).padStart(2, '0')} / ${steps.length}`;
+      $('meter').replaceChildren(...steps.map((_, i) => {
+        const bar = document.createElement('i');
+        if (i < number) bar.className = 'active';
+        return bar;
+      }));
+      $('settings').hidden = index !== 0 || showResults;
+      $('options').hidden = $('skip').hidden = $('end').hidden = showResults;
+      $('results').hidden = !showResults;
+      $('results').replaceChildren();
+      $('back').disabled = index === 0 && !showResults;
+      $('back').textContent = showResults && !done ? '←　比較を続ける' : '←　1つ戻る';
+      if (showResults) {
+        const data = record();
+        $('pass').textContent = done ? '完了' : '途中終了';
+        $('title').textContent = '今回の選択結果';
+        $('hint').textContent = '別の画面を依頼するときはMarkdownを、比較を振り返るときはJSONを使えます。';
+        output('指示文（Markdown）', markdown(data), 'md', 'text/markdown');
+        output('選択記録（JSON）', JSON.stringify(data, null, 2), 'json', 'application/json');
+      } else {
+        const step = steps[index];
+        current ??= { ...step, shown: shuffle(candidates(step)) };
+        const overall = step.pass === 3;
+        $('pass').textContent = overall ? '全体確認' : step.pass + '周目';
+        $('title').textContent = overall ? '全体の印象を確認する' : attributes[step.attr].title;
+        $('hint').textContent = overall
+          ? (current.shown.length === 1 ? '3段階とも同じ見た目です。この案が合うか確認してください。' : '出発点・1周目・最終状態から好みの案を選んでください。同じ見た目はまとめています。')
+          : '案内と一覧を見て、好みに近い案を選んでください。';
+        renderSamples();
+      }
+      if (moveFocus) {
+        $('title').focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function answer(picked) {
+      answers.push({ ...current, picked });
+      current = null;
+      render(answers.length === steps.length);
+    }
+
+    $('any').onclick = () => answer('any');
+    $('none').onclick = () => answer('none');
+    $('end').onclick = () => render(true);
+    $('back').onclick = () => {
+      if ($('results').hidden || answers.length === steps.length) {
+        const { pass, attr, shown } = answers.pop();
+        current = { pass, attr, shown };
+      }
+      render();
+    };
+    showHue();
+    render(false, false);
+  </script>
+</body>
+</html>
