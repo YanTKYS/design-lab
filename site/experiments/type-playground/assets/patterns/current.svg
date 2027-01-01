@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="64" viewBox="0 0 112 64">
+<title>潮のうねり</title>
+<rect x="0" y="0" width="112" height="64" fill="#e2f4ed"/>
+<path d="M-56 0 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#176593" stroke-width="3"/>
+<path d="M-56 6 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#176593" stroke-width="3"/>
+<path d="M-56 12 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#078584" stroke-width="3"/>
+<path d="M-56 18 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#53b7b6" stroke-width="3"/>
+<circle cx="0" cy="5" r="3" fill="#176593"/>
+<path d="M56 0 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#176593" stroke-width="3"/>
+<path d="M56 6 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#176593" stroke-width="3"/>
+<path d="M56 12 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#078584" stroke-width="3"/>
+<path d="M56 18 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#53b7b6" stroke-width="3"/>
+<circle cx="112" cy="5" r="3" fill="#176593"/>
+<path d="M0 32 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#176593" stroke-width="3"/>
+<path d="M0 38 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#176593" stroke-width="3"/>
+<path d="M0 44 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#078584" stroke-width="3"/>
+<path d="M0 50 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#53b7b6" stroke-width="3"/>
+<circle cx="56" cy="37" r="3" fill="#176593"/>
+<path d="M-56 64 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#176593" stroke-width="3"/>
+<path d="M-56 70 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#176593" stroke-width="3"/>
+<path d="M-56 76 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#078584" stroke-width="3"/>
+<path d="M-56 82 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#53b7b6" stroke-width="3"/>
+<circle cx="0" cy="69" r="3" fill="#176593"/>
+<path d="M56 64 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#176593" stroke-width="3"/>
+<path d="M56 70 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#176593" stroke-width="3"/>
+<path d="M56 76 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#078584" stroke-width="3"/>
+<path d="M56 82 c32 0 26 -22 56 -22 s24 22 56 22" fill="none" stroke="#53b7b6" stroke-width="3"/>
+<circle cx="112" cy="69" r="3" fill="#176593"/>
+</svg>

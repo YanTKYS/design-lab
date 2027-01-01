@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 同じサイトのファイルだけを使う。入力した文字を外へ送れないようにする -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>沖縄の書体と文様を試す — Design Lab</title>
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../assets/css/site.css" />
+    <link rel="stylesheet" href="playground.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <a class="lab-skip" href="#controls">設定へ移動</a>
+    <header class="lab-bar">
+      <div class="lab-bar__row">
+        <h1 class="lab-title">Design Lab <span>沖縄の書体と文様を試す</span></h1>
+      </div>
+      <p class="lab-note">
+        <a href="../../">← 申請管理の比較へ</a>
+        試作中の書体を、沖縄の文様やアイコンと組み合わせて題名を作れます。入力した文字は送信も保存もしません。
+        <a href="https://github.com/YanTKYS/design-lab/blob/main/docs/type-study/playground/README.md">検証の記録（GitHub）</a>
+      </p>
+    </header>
+
+    <main class="play">
+      <section class="play__stage" aria-label="プレビュー">
+        <div class="play__frame"><canvas id="canvas" role="img" aria-label="プレビューを準備しています"></canvas></div>
+        <div class="play__notes">
+          <div role="status" id="status"></div>
+          <p class="play__save">
+            <button type="button" class="play__primary" id="save" disabled>PNGで保存</button>
+            <span id="size"></span>
+          </p>
+          <p id="mit" hidden>
+            この背景は MIT License です。保存した画像を配るときは、<a href="assets/backgrounds/LICENSE.txt" download="背景の利用条件.txt">著作権表示と許諾文（テキスト）</a>を一緒に渡してください。
+          </p>
+        </div>
+      </section>
+
+      <form class="play__controls" id="controls" tabindex="-1" autocomplete="off">
+        <noscript><p>このページの表示には JavaScript が必要です。</p></noscript>
+        <div class="play__group" role="group" aria-labelledby="samples-label">
+          <h2 id="samples-label">見本から始める</h2>
+          <div class="play__options" id="samples"></div>
+        </div>
+
+        <div class="play__group">
+          <h2><label for="title">タイトル</label></h2>
+          <textarea id="title" name="title" rows="2" aria-describedby="covers"></textarea>
+        </div>
+        <fieldset class="play__group">
+          <legend>タイトルの書体</legend>
+          <div class="play__options" id="font"></div>
+          <p class="play__hint" id="covers"></p>
+        </fieldset>
+        <div class="play__group">
+          <h2><label for="sub">サブタイトル（なくてもよい）</label></h2>
+          <textarea id="sub" name="sub" rows="2" aria-describedby="sub-hint"></textarea>
+          <p class="play__hint" id="sub-hint">いつも一般の書体で表示します。</p>
+        </div>
+
+        <fieldset class="play__group"><legend>配置</legend><div class="play__options" id="layout"></div></fieldset>
+        <fieldset class="play__group"><legend>配色</legend><div class="play__options" id="theme"></div></fieldset>
+        <fieldset class="play__group"><legend>背景</legend><div class="play__options" id="background"></div></fieldset>
+        <fieldset class="play__group"><legend>アイコン</legend><div class="play__options" id="icon"></div></fieldset>
+
+        <details class="play__terms">
+          <summary>素材と利用条件</summary>
+          <p>書体の名前は仮称です。書体・文様・アイコンは非公式の創作で、自治体や団体の公認を示すものではありません。</p>
+          <dl>
+            <dt>書体：花ブロック、琉球ステンシル</dt>
+            <dd>DL Hanablock Katakana と DL Ryukyu Stencil Hiragana（どちらも版 0.003、試作）。<a href="assets/fonts/OFL.txt">SIL Open Font License 1.1</a>。作った画像や文書に、この条件は及びません。</dd>
+            <dt>文様とアイコン</dt>
+            <dd><a href="https://github.com/YanTKYS/okinawa-patterns/tree/v0.4.0">沖縄文様集 v0.4.0</a> の花ブロックの風・潮のうねり・紅型の花影と、<a href="https://github.com/YanTKYS/okinawa-icons/tree/v0.4.0">沖縄・糸満アイコン v0.4.0</a>。<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0 1.0</a>。表示は要りません。</dd>
+            <dt>背景：赤瓦の軒、帆の向こう</dt>
+            <dd><a href="https://github.com/YanTKYS/okinawa-patterns/tree/f70a70d2433b42bb99e426c180fd3fad916bd1ba/docs/slide-backgrounds">沖縄文様集のスライド背景</a>。<a href="assets/backgrounds/LICENSE.txt">MIT License</a>。画像を配るときは、著作権表示と許諾文を添えてください。</dd>
+            <dt>一般の書体</dt>
+            <dd>端末にある書体を呼び出すだけで、ファイルは含みません。</dd>
+          </dl>
+        </details>
+      </form>
+    </main>
+  </body>
+</html>
