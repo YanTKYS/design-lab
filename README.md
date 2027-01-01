@@ -30,6 +30,10 @@
 
 [プレイグラウンドを開く](https://yantkys.github.io/design-lab/experiments/type-playground/) と、試作した装飾書体を沖縄の文様・背景・アイコンと組み合わせて題名を作り、PNGで保存できます。[使い方・評価・素材の条件](docs/type-study/playground/README.md)も参照してください。
 
+### デザインの好みを探る（実験）
+
+[見本を比べる](https://yantkys.github.io/design-lab/experiments/design-preference/) と、余白や角丸など5項目の選択から、別の画面をAIに依頼するときの指示文（Markdown）と選択記録（JSON）を作れます。[使い方・限界・検証手順](docs/design-preference.md)も参照してください。
+
 ## 使い始める
 
 1. 「画面」で申請一覧・入力フォーム・ダッシュボードを選びます。
