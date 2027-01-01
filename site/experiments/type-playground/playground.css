@@ -1,0 +1,257 @@
+/* 書体と文様のプレイグラウンド。プレビューの見た目は Canvas が持ち、ここでは操作画面だけを決める。 */
+
+html,
+body {
+  height: auto;
+}
+
+.play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  align-items: start;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.play :focus-visible {
+  outline: 3px solid #0b57a4;
+  outline-offset: 2px;
+}
+
+.play__stage {
+  position: sticky;
+  top: 0;
+  padding: 24px;
+}
+
+.play__frame {
+  display: flex;
+  justify-content: center;
+}
+
+#canvas {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 220px);
+  min-height: 0;
+  background: #fff;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 25%);
+}
+
+.play__notes {
+  max-width: 760px;
+  margin: 16px auto 0;
+}
+
+.play__notes p {
+  margin: 0 0 8px;
+}
+
+#status p {
+  padding-left: 10px;
+  border-left: 4px solid #8a5a00;
+}
+
+#status p[data-kind='ok'] {
+  border-left-color: #2b6e4f;
+}
+
+#status p[data-kind='error'] {
+  border-left-color: #b3261e;
+}
+
+.play__save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+#size {
+  color: var(--lab-muted);
+}
+
+.play__primary {
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 4px;
+  background: #1f1f1f;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.play__primary:hover {
+  background: #444;
+}
+
+.play__primary:disabled {
+  background: #767676;
+  cursor: not-allowed;
+}
+
+.play__controls {
+  min-height: 100%;
+  padding: 24px;
+  background: var(--lab-surface);
+}
+
+.play__controls:focus {
+  outline: none;
+}
+
+.play__group {
+  min-width: 0;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+
+.play__group h2,
+.play__group legend {
+  margin: 0 0 6px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.play__hint {
+  margin: 6px 0 0;
+  color: var(--lab-muted);
+  font-size: 13px;
+}
+
+.play textarea {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #767676;
+  border-radius: 4px;
+  background: #fff;
+  color: inherit;
+  /* iOS が入力時に画面を拡大しない大きさ */
+  font: 16px/1.5 var(--lab-font);
+  resize: vertical;
+}
+
+.play__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.play__options button,
+.play__options label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid #767676;
+  border-radius: 4px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.play__options button:hover,
+.play__options label:hover {
+  background: #f2f2f2;
+}
+
+.play__options input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.play__options label:has(:checked) {
+  border-color: #1f1f1f;
+  box-shadow: inset 0 0 0 2px #1f1f1f;
+  font-weight: 700;
+}
+
+.play__options label:has(:focus-visible) {
+  outline: 3px solid #0b57a4;
+  outline-offset: 2px;
+}
+
+.play__options img {
+  display: block;
+  width: 26px;
+  height: 26px;
+  object-fit: cover;
+}
+
+.play__options img.is-wide {
+  width: 46px;
+}
+
+.play__options svg {
+  display: block;
+}
+
+.play__terms summary {
+  padding: 8px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.play__terms dt {
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.play__terms dd {
+  margin: 0;
+}
+
+/* 狭い画面では、プレビューを上に留めたまま設定を動かす */
+@media (max-width: 900px) {
+  /* キーボードで移った欄が、留めたプレビューの下に隠れないようにする */
+  html {
+    scroll-padding-top: calc(38vh + 40px);
+  }
+
+  .play {
+    display: block;
+  }
+
+  .play__stage {
+    display: contents;
+  }
+
+  .play__frame {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--lab-border);
+    background: var(--lab-bg);
+  }
+
+  #canvas {
+    max-height: 38vh;
+  }
+
+  .play__notes {
+    margin: 0;
+    padding: 12px 16px 4px;
+  }
+
+  .play__controls {
+    padding: 16px;
+  }
+
+  .play__options button,
+  .play__options label {
+    min-height: 44px;
+  }
+}
