@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT / Copyright (c) 2026 YanTKYS -->
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>両かなと記号の見本</title>
+<style>
+@font-face { font-family: hana; src: url(fonts/DLHanablockKanaPlus-Regular.ttf); }
+@font-face { font-family: sten; src: url(fonts/DLRyukyuStencilKanaPlus-Regular.ttf); }
+@font-face { font-family: hana-old; src: url(../kana82/fonts/DLHanablockKatakana-Regular.ttf); }
+@font-face { font-family: sten-old; src: url(../kana82/fonts/DLRyukyuStencilHiragana-Regular.ttf); }
+body { margin: 0; padding: 24px 32px; width: 1280px; background: #fff; color: #1b1b1b; font: 15px/1.5 sans-serif; }
+h1 { font-size: 22px; } h2 { font-size: 17px; margin: 24px 0 8px; border-top: 1px solid #999; padding-top: 10px; }
+.f { white-space: nowrap; line-height: 1.12; }
+.hana { font-family: hana; } .sten { font-family: sten; } .hana-old { font-family: hana-old; } .sten-old { font-family: sten-old; }
+.ref { font-family: 'Yu Gothic', Meiryo, 'IPAPGothic', sans-serif; }
+#hana .f, #sten .f { font-size: 60px; margin-bottom: 12px; } b { font-weight: inherit; color: #a33a1e; }
+#titles .f { font-size: 78px; } #titles .sten { margin-top: 8px; }
+#pairs, #marks { display: grid; gap: 4px 20px; grid-template-columns: 130px auto; align-items: center; justify-content: start; padding-bottom: 10px; }
+#pairs .f { font-size: 46px; word-spacing: .3em; }
+#marks { grid-template-columns: 130px repeat(4, auto); align-items: baseline; }
+</style>
+<h1>両かなと記号の見本</h1>
+<p>赤い字が、今回足した字と形を変えた字です。黒い字は前の版と同じ骨格です。「一般の書体」は端末にあるものを呼び出しています。</p>
+<h2>花ブロック</h2><section id="hana"></section>
+<h2>琉球ステンシル</h2><section id="sten"></section>
+<h2>題名の例</h2><section id="titles"></section>
+<h2>似た字、濁点・半濁点、小書き</h2><section id="pairs"></section>
+<h2>半濁点の見直し（16・20・28・40px）</h2><section id="marks"></section>
+<script>
+const el = (id, html) => document.getElementById(id).insertAdjacentHTML('beforeend', html);
+const line = (f, text) => `<div class="f ${f}">${text}</div>`;
+const HIRA = 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽゔぁぃぅぇぉっゃゅょ';
+const KATA = [...HIRA].map((c) => String.fromCharCode(c.charCodeAt(0) + 96)).join('');
+const MARKS = '、。・！？「」『』（）〜＆';
+const LATIN = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789';
+// 輪郭が前の版と実質的に同じ字（黒で示す）
+const SAME = { hana: new Set([...'あおなわとまんれ'].concat([...KATA].filter((c) => !'パピプペポロ'.includes(c)))), sten: new Set([...HIRA].filter((c) => !'ぱぴぷぺぽ'.includes(c)).concat([...'アイエオキナトマンソ'], ['ー'])) };
+for (const f of ['hana', 'sten']) {
+  const all = [...HIRA, ...KATA, 'ー', ...MARKS].map((c) => (SAME[f].has(c) ? c : `<b>${c}</b>`));
+  const rows = [];
+  for (let i = 0; i < all.length; i += 20) rows.push(all.slice(i, i + 20).join(''));
+  el(f, line(f, rows.join('<br>')) + `<div class="f ${f}" style="font-size:48px">${LATIN}</div>`);
+}
+for (const f of ['hana', 'sten']) el('titles', line(f, ['ちゅらうみフェスティバル！', 'しまのカフェ・おみやげ', 'シーサーとハナブロック', 'ぱいなっぷるジュース', '『おきなわ』2027 ＆ NAHA'].join('<br>')));
+for (const t of ['めぬ ねれわ るろ はほ さき あお りリ へヘ', 'シツ ソン クケ フワウ ヌス コロ ラヲ せセ', 'はばぱ ほぼぽ ハバパ ホボポ つっ ツッ やゃ ヤャ', '「あさ〜よる」 どこ？ ここ！ （うみ）、そら。'])
+  for (const [f, n] of [['hana', '花ブロック'], ['sten', '琉球ステンシル'], ['ref', '一般の書体']]) el('pairs', `<small>${n}</small>${line(f, t)}`);
+for (const [f, n, t] of [['hana-old', '花ブロック 前', 'バパボポ'], ['hana', '花ブロック 今回', 'バパボポ'], ['sten-old', 'ステンシル 前', 'ばぱぼぽ'], ['sten', 'ステンシル 今回', 'ばぱぼぽ']])
+  el('marks', `<small>${n}</small>` + [16, 20, 28, 40].map((s) => `<span class="f ${f}" style="font-size:${s}px">${t}</span>`).join(''));
+</script>
+</html>

@@ -37,7 +37,7 @@ test('入口から開けて、外部へ通信せず、どの見本も書体を�
     expect(await page.evaluate(() => [...new FormData(controls)].filter(([k]) => k !== 'font').join('|')), '書体のほかは変わらない').toBe(before);
   }
   expect(await page.evaluate(() => [...document.fonts].map((f) => `${f.family.replaceAll('"', '')} ${f.status}`).sort()))
-    .toEqual(['DL Hanablock Katakana loaded', 'DL Ryukyu Stencil Hiragana loaded']);
+    .toEqual(['DL Hanablock Kana Plus loaded', 'DL Ryukyu Stencil Kana Plus loaded']);
   expect([...hosts]).toEqual([new URL(page.url()).origin]);
 });
 
@@ -79,7 +79,7 @@ test('読み込みの途中は保存できず、最後に選んだものを描�
     });
     return release;
   };
-  const releaseFont = await hold('**/DLRyukyuStencilHiragana-Regular.ttf');
+  const releaseFont = await hold('**/DLRyukyuStencilKanaPlus-Regular.ttf');
   const releaseBack = await hold('**/11-hokage.svg');
 
   // 書体を待つ間は保存できない
@@ -93,7 +93,7 @@ test('読み込みの途中は保存できず、最後に選んだものを描�
   const general = await pixels(page);
   expect(general).not.toBe(before);
   await expect(status).toBeEmpty();
-  const arrived = page.waitForResponse('**/DLRyukyuStencilHiragana-Regular.ttf');
+  const arrived = page.waitForResponse('**/DLRyukyuStencilKanaPlus-Regular.ttf');
   releaseFont();
   await (await arrived).finished();
   await expect.poll(() => page.evaluate(() => document.fonts.size)).toBe(2);
@@ -112,7 +112,15 @@ test('書体にない字、空、長すぎる文、HTML の記号を知らせて
   await open(page);
   const status = page.locator('#status');
   await page.getByLabel('タイトル', { exact: true }).fill('オキナワの海');
-  await expect(status).toContainText('「花ブロック」にない字：の 海。この字だけ、端末の一般の書体で表示しています。');
+  await expect(status).toContainText('「花ブロック」にない字：海。この字だけ、端末の一般の書体で表示しています。');
+  for (const font of ['花ブロック', '琉球ステンシル']) {
+    await pick(page, 'font', font);
+    for (const title of ['ちゅらうみフェスティバル！', 'しまのカフェ・おみやげ', 'シーサーとハナブロック', 'ぱいなっぷるジュース', '『おきなわ』2027']) {
+      await page.getByLabel('タイトル', { exact: true }).fill(title);
+      await expect(page.locator('#canvas')).toHaveAttribute('aria-label', new RegExp(title));
+      await expect(status).toBeEmpty();
+    }
+  }
   await page.getByLabel('タイトル', { exact: true }).fill('');
   await expect(status).toHaveText('タイトルが空です。');
   await page.getByLabel('タイトル', { exact: true }).fill('ア\n'.repeat(40));

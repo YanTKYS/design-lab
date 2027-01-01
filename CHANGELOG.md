@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- プレイグラウンドの書体2点を、ひらがな・カタカナの両方と記号13字に対応した版（0.004）に差し替え。[検証の記録](docs/type-study/kana-plus/README.md)を収録。[Issue #130](https://github.com/YanTKYS/design-lab/issues/130)
+
 - 試作した装飾書体を沖縄の文様・背景・アイコンと組み合わせて題名を作り、PNGで保存できる[プレイグラウンド](https://yantkys.github.io/design-lab/experiments/type-playground/)を追加。[検証の記録](docs/type-study/playground/README.md)を収録。[Issue #128](https://github.com/YanTKYS/design-lab/issues/128)
 
 - 同じMarp原稿を7つの意匠で見比べる[スライド比較](https://yantkys.github.io/design-lab/slides/)を追加。編集元の原稿、markdownutilで書き出したHTML、[研究記録](docs/slides/README.md)を収録。[Issue #114](https://github.com/YanTKYS/design-lab/issues/114)
