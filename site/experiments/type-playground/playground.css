@@ -53,8 +53,8 @@ body {
   border-left: 4px solid #8a5a00;
 }
 
-#status p[data-kind='ok'] {
-  border-left-color: #2b6e4f;
+#status p[data-kind='wait'] {
+  border-left-color: #767676;
 }
 
 #status p[data-kind='error'] {

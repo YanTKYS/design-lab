@@ -67,6 +67,47 @@ test('保存した PNG がプレビューと1画素も違わない', async ({ pa
   }
 });
 
+test('読み込みの途中は保存できず、最後に選んだものを描き終えてから保存できる', async ({ page }) => {
+  await open(page);
+  const [save, status] = [page.locator('#save'), page.locator('#status')];
+  const hold = async (glob) => {
+    let release;
+    const gate = new Promise((resolve) => { release = resolve; });
+    await page.route(glob, async (route) => {
+      await gate;
+      await route.continue();
+    });
+    return release;
+  };
+  const releaseFont = await hold('**/DLRyukyuStencilHiragana-Regular.ttf');
+  const releaseBack = await hold('**/11-hokage.svg');
+
+  // 書体を待つ間は保存できない
+  const before = await pixels(page);
+  await pick(page, 'font', '琉球ステンシル');
+  await expect(save).toBeDisabled();
+  await expect(status).toHaveText('読み込んでいます。');
+
+  // 待つ間に別の書体へ替えると、そちらを描いた時点で保存できる。遅れて届いた書体では描き直さない
+  await pick(page, 'font', '一般の書体');
+  const general = await pixels(page);
+  expect(general).not.toBe(before);
+  await expect(status).toBeEmpty();
+  const arrived = page.waitForResponse('**/DLRyukyuStencilHiragana-Regular.ttf');
+  releaseFont();
+  await (await arrived).finished();
+  await expect.poll(() => page.evaluate(() => document.fonts.size)).toBe(2);
+  expect(await pixels(page)).toBe(general);
+
+  // 背景も同じ
+  await pick(page, 'background', '帆の向こう');
+  await expect(save).toBeDisabled();
+  releaseBack();
+  await expect(save).toBeEnabled();
+  expect(await pixels(page)).not.toBe(general);
+  await expect(page.locator('#canvas')).toHaveAttribute('aria-label', /書体は一般の書体、背景は帆の向こう/);
+});
+
 test('書体にない字、空、長すぎる文、HTML の記号を知らせて扱う', async ({ page }) => {
   await open(page);
   const status = page.locator('#status');

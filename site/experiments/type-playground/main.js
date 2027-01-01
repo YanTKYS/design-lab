@@ -62,11 +62,15 @@ function report(messages) {
 }
 
 let turn = 0;
+let waiting;
 let ready = false;
 
 async function update() {
   const mine = (turn += 1);
   ready = false;
+  save.disabled = true; // 描き終えるまで、前の画像を保存させない
+  clearTimeout(waiting);
+  waiting = setTimeout(() => report([['wait', '読み込んでいます。']]), 300); // すぐ終わるときは出さない
   const now = { ...state };
   const { width, height, label: layoutName } = LAYOUTS[now.layout];
   const font = FONTS[now.font];
@@ -76,6 +80,7 @@ async function update() {
 
   const [codes, art] = await Promise.allSettled([now.font === 'general' ? null : loadFont(now.font), loadArt(now)]);
   if (mine !== turn) return; // 待つ間に別の変更があった
+  clearTimeout(waiting);
 
   const messages = [];
   const fontFailed = codes.status === 'rejected';
