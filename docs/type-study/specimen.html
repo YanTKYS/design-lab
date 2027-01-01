@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT / Copyright (c) 2026 YanTKYS -->
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>欧文装飾書体3案の見本</title>
+<style>
+@font-face { font-family: hana; src: url(fonts/DLHanablock-Regular.ttf); }
+@font-face { font-family: sten; src: url(fonts/DLRyukyuStencil-Regular.ttf); }
+@font-face { font-family: ishi; src: url(fonts/DLRyukyuIshizumi-Regular.ttf); }
+body { margin: 0; padding: 32px 40px; width: 1520px; background: #fff; color: #1b1b1b; font: 16px/1.5 sans-serif; }
+h1 { font-size: 24px; } h2 { font-size: 18px; margin: 28px 0 8px; border-top: 1px solid #999; padding-top: 12px; }
+.f { line-height: 1.12; white-space: nowrap; }
+.hana { font-family: hana; } .sten { font-family: sten; } .ishi { font-family: ishi; } .ref { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 700; }
+#glyphs .f { font-size: 100px; }
+#words { display: grid; grid-template-columns: 110px 1fr; align-items: center; row-gap: 6px; padding-bottom: 20px; }
+#words .f { font-size: 76px; } #words small { grid-column: 1; }
+#sizes { display: grid; grid-template-columns: 110px repeat(3, auto); justify-content: start; gap: 6px 36px; align-items: baseline; }
+</style>
+<h1>欧文装飾書体3案の見本</h1>
+<p>A–Z と 0–9 だけの試作です。比較に使う一般の書体は、端末にあるものを名前で呼び出します（ファイルは含みません）。</p>
+<section id="glyphs"><h2>全36字</h2></section>
+<h2>同じ文字列</h2><section id="words"></section>
+<h2>大きさ</h2><section id="sizes"></section>
+<h2>見分け</h2><section id="pairs"></section>
+<script>
+const fonts = [['hana', '花ブロック'], ['sten', '琉球ステンシル'], ['ishi', '琉球石積み'], ['ref', '一般の書体']];
+const el = (id, html) => document.getElementById(id).insertAdjacentHTML('beforeend', html);
+for (const [f] of fonts.slice(0, 3)) el('glyphs', `<div class="f ${f}">ABCDEFGHIJKL<br>MNOPQRSTUVWX<br>YZ0123456789</div><br>`);
+for (const word of ['OKINAWA', 'ITOMAN RYUKYU', 'SUMMER FESTIVAL', '2027 GATE B8 QX5']) for (const [f, n] of fonts) el('words', `<small>${n}</small><div class="f ${f}">${word}</div>`);
+for (const [f, n] of fonts) el('sizes', `<small>${n}</small>` + [16, 24, 36].map((s) => `<span class="f ${f}" style="font-size:${s}px">OKINAWA 2027 B8S5</span>`).join(''));
+for (const [f] of fonts) el('pairs', `<div class="f ${f}" style="font-size:64px;word-spacing:.35em">O0Q I1 B83 S5 Z27 G6C UV MW</div>`);
+</script>
+</html>
