@@ -62,15 +62,15 @@ npm test     # 別のターミナルでユニットテストを実行
 - このリポジトリの**自作と確認できている部分**は [MIT License](LICENSE)（Copyright (c) 2026 YanTKYS）です。利用・改変・再配布・販売ができます。著作権表示と許諾文（`LICENSE` の全文）を残してください。無保証です。対象は次のとおりです。
   - 比較サイトの実装（`site/`。自作の `site/assets/img/k-shore.svg` と `site/experiments/mn/` の `courtyard.svg`・`flower.svg` を含む。下の対象外を除く）
   - 文書（`README.md`・`CHANGELOG.md`・`docs/` と `examples/` の Markdown）・テスト・設定、`examples/` の HTML・CSS・JavaScript
-  - 自作と確認できた画像：`docs/slides/images/`、`docs/slides/independent/` の3点（`comparison.png`・`background-check.png`・`replacement-background.png`）、`docs/type-study/` の `images/` と `kana/images/`。design-skills で MIT として配布しているものと同じ4つの SVG（`thread-pattern.svg`・`k-shore.svg`・`courtyard.svg`・`flower.svg`。`site/` と `examples/` にある）。画面に写っている CC0 の素材は CC0 のまま
+  - 自作と確認できた画像：`docs/slides/images/`、`docs/slides/independent/` の3点（`comparison.png`・`background-check.png`・`replacement-background.png`）、`docs/type-study/` の `images/`・`kana/images/`・`kana82/images/`。design-skills で MIT として配布しているものと同じ4つの SVG（`thread-pattern.svg`・`k-shore.svg`・`courtyard.svg`・`flower.svg`。`site/` と `examples/` にある）。画面に写っている CC0 の素材は CC0 のまま
 - **今回の許諾の対象外**（権利の確認がすんでいないもの、または外部の権利者の条件のままのもの）：
   - `site/slides/decks/` に組み込んだ沖縄文様集と沖縄・糸満アイコンの素材（CC0 1.0 のまま。[素材ID](docs/slides/README.md#素材と利用条件)）と、書き出した HTML に入る Marp 由来の CSS とスクリプト（[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）。
   - 山並みのスライドの背景（沖縄文様集の `ridges`。CC0 1.0 のまま。[参照元](docs/slides/practical.md#利用条件)）：`site/experiments/marp-slides/` の `background.png` と、画像を埋め込んだ山並みの原稿・HTML、`docs/slides/independent/yamanami-marp/` の原稿。同じフォルダーの `templates/` の HTML に入る Marp 由来の CSS とスクリプトも、上と同じ扱いです。
-  - `docs/type-study/` の試作書体6点（TTF。欧文3点と、かなを足した3点）と、その文字の原稿（SVG と、字の形を決めるコード）。SIL Open Font License 1.1 です。汎用のコードと文書は MIT です（[対象と条件](docs/type-study/README.md#利用条件)）。
+  - `docs/type-study/` の試作書体8点（TTF。欧文3点、かな24字を足した3点、かな82字に広げた2点）と、その文字の原稿（SVG と、字の形を決めるコード）。SIL Open Font License 1.1 です。汎用のコードと文書は MIT です（[対象と条件](docs/type-study/README.md#利用条件)）。
   - `docs/` と `examples/` の、上に挙げたもの以外の**画像**（画面写真・図。`.png`・`.webp`・`.svg`）。自作であることを個別に確認できていないため、確認がすむまで許諾の対象にしません。
   - デジタル庁デザインシステム、IBM Carbon、Microsoft Fluent 2、GOV.UK Design System、U.S. Web Design System、Google Material Design 3、Meta Astryx の**デザインシステムそのもの**（名称・商標・ロゴ・書体・公開しているコード・トークン・資料）。比較サイトの8案は、それらの公開資料を参考にした独自実装で、公式のものではなく、公式への準拠も示しません。この MIT の許諾はそれらに及びません。
   - 外部の資料へのリンク、資料から引用・参照した内容。
-  - 外部の書体：CSS に名前を書いているだけで、ファイルは含みません（端末にあるものが使われます）。リポジトリに入っている書体は、上の `docs/type-study/` の試作6点だけです。
+  - 外部の書体：CSS に名前を書いているだけで、ファイルは含みません（端末にあるものが使われます）。リポジトリに入っている書体は、上の `docs/type-study/` の試作8点だけです。
   - 開発に使うライブラリ（`package.json` の `@playwright/test` など）。このリポジトリには含まず、`npm ci` で取得します。それぞれの条件に従います。
 - 公開値を参照して書いた2つの CSS（デジタル庁デザインシステム、Meta Astryx）の参照元は、どちらも MIT License です。その著作権表示と許諾文は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) に残しています。
 - 公開サイト（GitHub Pages）にも、`LICENSE` と `THIRD_PARTY_NOTICES.md` を、サイトのルート（[LICENSE](https://yantkys.github.io/design-lab/LICENSE)・[THIRD_PARTY_NOTICES.md](https://yantkys.github.io/design-lab/THIRD_PARTY_NOTICES.md)）に置きます（公開の手順で追加）。

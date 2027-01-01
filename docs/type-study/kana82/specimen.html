@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT / Copyright (c) 2026 YanTKYS -->
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>かな82字の試作の見本</title>
+<style>
+@font-face { font-family: hana; src: url(fonts/DLHanablockKatakana-Regular.ttf); }
+@font-face { font-family: sten; src: url(fonts/DLRyukyuStencilHiragana-Regular.ttf); }
+body { margin: 0; padding: 24px 32px; width: 1280px; background: #fff; color: #1b1b1b; font: 15px/1.5 sans-serif; }
+h1 { font-size: 22px; } h2 { font-size: 17px; margin: 24px 0 8px; border-top: 1px solid #999; padding-top: 10px; }
+.f { white-space: nowrap; line-height: 1.12; }
+.hana { font-family: hana; } .sten { font-family: sten; } .ref { font-family: 'Yu Gothic', Meiryo, 'IPAPGothic', sans-serif; }
+#glyphs .f { font-size: 72px; margin-bottom: 14px; } #glyphs .kept { font-size: 44px; color: #666; }
+#titles .f { font-size: 84px; } #titles .sten { margin-top: 10px; }
+#pairs, #sizes { display: grid; gap: 4px 20px; grid-template-columns: 120px auto; align-items: center; justify-content: start; padding-bottom: 10px; }
+#pairs .f { font-size: 52px; word-spacing: .3em; }
+#sizes { grid-template-columns: 120px repeat(4, auto); align-items: baseline; }
+#fallback .f { font-size: 52px; }
+</style>
+<h1>かな82字の試作の見本</h1>
+<p>「一般の書体」は端末にあるものを呼び出しています。最後の「収録していない字」以外は、収録した字だけで組んでいます。</p>
+<h2>収録した字（灰色は前回から引き継いだ字）</h2><section id="glyphs"></section>
+<h2>題名の例</h2><section id="titles"></section>
+<h2>似た字、濁点・半濁点、小書き</h2><section id="pairs"></section>
+<h2>大きさ</h2><section id="sizes"></section>
+<h2>収録していない字が混じった場合</h2><section id="fallback"></section>
+<script>
+const el = (id, html) => document.getElementById(id).insertAdjacentHTML('beforeend', html);
+const line = (f, text, style = '') => `<div class="f ${f}" style="${style}">${text}</div>`;
+const LATIN = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789';
+el('glyphs', line('hana', 'アイウエオカキクケコサシスセソタチ<br>ツテトナニヌネノハヒフヘホマミムメ<br>モヤユヨラリルレロワヲンガギグゲゴ<br>ザジズゼゾダヂヅデドバビブベボパピ<br>プペポヴァィゥェォッャュョー')
+  + `<div class="f hana kept">あいうえおきなわとまんれ<br>${LATIN}</div>`
+  + line('sten', 'あいうえおかきくけこさしすせそたち<br>つてとなにぬねのはひふへほまみむめ<br>もやゆよらりるれろわをんがぎぐげご<br>ざじずぜぞだぢづでどばびぶべぼぱぴ<br>ぷぺぽゔぁぃぅぇぉっゃゅょー')
+  + `<div class="f sten kept">アイウエオキナワトマンソ<br>${LATIN}</div>`);
+for (const t of ['ハナブロック シーサー', 'オキナワフェスティバル', 'ブルーオーシャン 2027', 'OKINAWA コーヒーフェア']) el('titles', line('hana', t));
+for (const t of ['おきなわのうみ ちゅらうみ', 'はなとみどり しまのまつり', 'ぱいなっぷる きょうのみせ', 'NAHA なはのまつり 2027']) el('titles', line('sten', t));
+const both = (kata, hira) => {
+  for (const [f, n, t] of [['hana', '花ブロック', kata], ['ref', '一般の書体', kata], ['sten', '琉球ステンシル', hira], ['ref', '一般の書体', hira]]) el('pairs', `<small>${n}</small>${line(f, t)}`);
+};
+both('シツ ソン クケ フワウ ヌス コロ ラヲ', 'めぬ ねれわ るろ はほ さき いこ あお');
+both('ハバパ ホボポ カガ シジ ウヴ ツッ ヤャ', 'はばぱ ほぼぽ かが しじ うゔ つっ やゃ');
+for (const [f, n, t] of [['hana', '花ブロック', 'シーサートハナ'], ['ref', '一般の書体', 'シーサートハナ'], ['sten', '琉球ステンシル', 'しまのまつり'], ['ref', '一般の書体', 'しまのまつり']])
+  el('sizes', `<small>${n}</small>` + [16, 20, 28, 40].map((s) => `<span class="f ${f}" style="font-size:${s}px">${t}</span>`).join(''));
+el('fallback', line('hana', 'オキナワの海 2027（サンゴ礁）') + line('sten', 'おきなわの海 ビーチ、2027'));
+</script>
+</html>
