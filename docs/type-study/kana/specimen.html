@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT / Copyright (c) 2026 YanTKYS -->
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>かなの試作の見本</title>
+<style>
+@font-face { font-family: hana; src: url(fonts/DLHanablockKana-Regular.ttf); }
+@font-face { font-family: sten; src: url(fonts/DLRyukyuStencilKana-Regular.ttf); }
+@font-face { font-family: ishi; src: url(fonts/DLRyukyuIshizumiKana-Regular.ttf); }
+body { margin: 0; padding: 24px 32px; width: 1280px; background: #fff; color: #1b1b1b; font: 15px/1.5 sans-serif; }
+h1 { font-size: 22px; } h2 { font-size: 17px; margin: 24px 0 8px; border-top: 1px solid #999; padding-top: 10px; }
+.f { white-space: nowrap; line-height: 1.1; }
+.hana { font-family: hana; } .sten { font-family: sten; } .ishi { font-family: ishi; } .ref { font-family: 'Yu Gothic', Meiryo, 'IPAPGothic', sans-serif; }
+#glyphs .f { font-size: 88px; margin-bottom: 18px; }
+#words, #mixed, #sizes { display: grid; align-items: center; gap: 4px 20px; grid-template-columns: 120px auto; justify-content: start; padding-bottom: 12px; }
+#words { grid-template-columns: 120px auto auto auto; } #words .f { font-size: 62px; }
+#mixed .f { font-size: 66px; }
+#sizes { grid-template-columns: 120px repeat(4, auto); align-items: baseline; }
+</style>
+<h1>かなの試作の見本</h1>
+<p>収録しているのは、ひらがな12字・カタカナ12字と、前回の A–Z・0–9 だけです。「一般の書体」は端末にあるものを呼び出しています。</p>
+<h2>全24字</h2><section id="glyphs"></section>
+<h2>単語</h2><section id="words"></section>
+<h2>欧文との混植</h2><section id="mixed"></section>
+<h2>大きさ</h2><section id="sizes"></section>
+<h2>見分け</h2><section id="pairs"></section>
+<script>
+const fonts = [['hana', '花ブロック'], ['sten', '琉球ステンシル'], ['ishi', '琉球石積み'], ['ref', '一般の書体']];
+const el = (id, html) => document.getElementById(id).insertAdjacentHTML('beforeend', html);
+for (const [f] of fonts.slice(0, 3)) el('glyphs', `<div class="f ${f}">あいうえおきなわとまんれ<br>アイウエオキナワトマンソ</div>`);
+for (const row of [['あいうえお', 'おきなわ', 'いとまん'], ['アイウエオ', 'オキナワ', 'イトマン']])
+  for (const [f, n] of fonts) el('words', `<small>${n}</small>` + row.map((w) => `<div class="f ${f}">${w}</div>`).join(''));
+for (const text of ['OKINAWA おきなわ 2027', 'ITOMAN イトマン 1F']) for (const [f, n] of fonts) el('mixed', `<small>${n}</small><div class="f ${f}">${text}</div>`);
+for (const [f, n] of fonts) el('sizes', `<small>${n}</small>` + [16, 20, 28, 40].map((s) => `<span class="f ${f}" style="font-size:${s}px">おきなわ オキナワ</span>`).join(''));
+for (const [f] of fonts) el('pairs', `<div class="f ${f}" style="font-size:56px;word-spacing:.5em">ンソ われ ワウ アマ あお いと オナキ トイ</div>`);
+</script>
+</html>
