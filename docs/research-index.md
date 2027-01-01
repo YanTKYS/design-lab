@@ -22,7 +22,9 @@ GitHub Pages の公開対象は `site/` です。以下の「試作」はブラ�
 
 相性のよかった花ブロックのカタカナと琉球ステンシルのひらがなは、[濁音・小書きを含む82字](type-study/kana82/README.md)まで広げ、短い題名を組めるかを確かめました。
 
-[書体と文様のプレイグラウンド](https://yantkys.github.io/design-lab/experiments/type-playground/)では、この2書体を沖縄の文様・背景・アイコンと組み合わせて題名を作れます。[検証の記録](type-study/playground/README.md)に、用途ごとの評価と素材の条件をまとめました。
+[書体と文様のプレイグラウンド](https://yantkys.github.io/design-lab/experiments/type-playground/)では、試作した書体を沖縄の文様・背景・アイコンと組み合わせて題名を作れます。[検証の記録](type-study/playground/README.md)に、用途ごとの評価と素材の条件をまとめました。
+
+試用で分かった不便を受けて、2書体に[両方のかなと基本の記号](type-study/kana-plus/README.md)をそろえ、プレイグラウンドにも反映しました。
 
 ## 探索案と現在の採用状況
 

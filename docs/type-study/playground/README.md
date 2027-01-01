@@ -1,6 +1,6 @@
 # 書体・文様・アイコンを組み合わせるプレイグラウンド
 
-[試す（公開ページ）](https://yantkys.github.io/design-lab/experiments/type-playground/) · [かな82字の試作](../kana82/README.md) · [研究索引](../../research-index.md) · [Issue #128](https://github.com/YanTKYS/design-lab/issues/128)
+[試す（公開ページ）](https://yantkys.github.io/design-lab/experiments/type-playground/) · [書体の記録](../kana-plus/README.md) · [研究索引](../../research-index.md) · [Issue #128](https://github.com/YanTKYS/design-lab/issues/128)・[#130](https://github.com/YanTKYS/design-lab/issues/130)
 
 試作した2つの書体を、沖縄の文様・背景・アイコンと組み合わせ、実際の題名として見たときの魅力を確かめるページです。文字、書体、配置、配色、背景、アイコンを変えると、その場でプレビューが変わり、PNGで保存できます。
 
@@ -24,6 +24,8 @@
 | 配色 | 藍、海、紅型、モノクロ |
 | 背景 | 無地、花ブロックの風、潮のうねり、紅型の花影、赤瓦の軒、帆の向こう |
 | アイコン | なし、シーサー、花ブロック、サバニ、ハイビスカス、三線 |
+
+書体で表示できるのは、ひらがな、カタカナ、A–Z、0–9、記号（、。・！？「」『』（）〜＆）です。はじめは片方のかなだけでしたが、試用で不便が分かり、[両方のかなと記号](../kana-plus/README.md)をそろえました。
 
 入力した文字は、送信も保存もしません。ページを閉じると消えます。
 
@@ -57,14 +59,14 @@
 | 催しのポスター | 花ブロック ＋ 花ブロックの風 ＋ 紅型 | **高い** | 濁点の花びらと文様の花びらが同じ形に見え、ひとまとまりになる |
 | 文化案内 | 琉球ステンシル ＋ 紅型の花影 ＋ 藍 | **高い** | 型染めの抜きと花柄がよく合う。一般の書体との差が最も大きい |
 | スライド表紙 | 琉球ステンシル ＋ 赤瓦の軒 ＋ 海 | 中〜高 | 表紙には向く。漢字の多い資料名には使えない |
-| バナー | 花ブロック ＋ 潮のうねり ＋ 海 | 中 | 長音符の両側が空き、間のびして見える |
+| バナー | 花ブロック ＋ 潮のうねり ＋ 海 | 中 | 横に長い題名では字が小さくなり、意匠が目立ちにくい |
 
 ![濁点・半濁点と、書体にない字が混じった場合](images/limits.png)
 
 - **背景との相性**：無地の面に文字を置く配置では、どの背景でも文字が沈みません。花ブロックは幾何的な文様、ステンシルは花柄と合います。配色「紅型」に背景「紅型の花影」を重ねると、地の色が同じになり、帯の境が消えます。
 - **明暗差**：どの配色でも、文字は4.5:1以上、アイコンは3:1以上です。
 - **濁点・半濁点**：大きく表示すれば読めます。幅260pxに縮めたバナーでは、「ど・ぶ」の濁点が本体に近づき、一般の書体より見分けにくくなります。
-- **書体にない字**：「沖縄のうみ、」では、漢字が太く均一な線、かなが太細のある線になり、別の書体だとはっきり分かります。数字は独自書体のままなので、「2027年の夏」では行の中で3回書体が替わります。**見出しの主役が漢字なら、一般の書体でそろえるほうがよい**と見ています。
+- **書体にない字**：「沖縄のうみ、」では、漢字（沖・縄）が太く均一な線、かなが太細のある線になり、別の書体だとはっきり分かります。数字は独自書体のままなので、「2027年の夏」では行の中で3回書体が替わります。**見出しの主役が漢字なら、一般の書体でそろえるほうがよい**と見ています。
 
 比較に使った一般の書体は、検証した環境の WenQuanYi Zen Hei（英数字は Liberation Sans）です。太字がない書体をブラウザが太らせて表示しています。Windows や Mac では別の書体になり、見え方も変わります。
 
@@ -92,7 +94,7 @@
 
 | 素材 | 素材ID | 参照元 | 条件 |
 | --- | --- | --- | --- |
-| 書体2点 | DL Hanablock Katakana、DL Ryukyu Stencil Hiragana（版 0.003） | [`kana82/fonts/`](../kana82/fonts/) の複製 | [OFL 1.1](../../../site/experiments/type-playground/assets/fonts/OFL.txt) |
+| 書体2点 | DL Hanablock Kana Plus、DL Ryukyu Stencil Kana Plus（版 0.004） | [`kana-plus/fonts/`](../kana-plus/fonts/) の複製 | [OFL 1.1](../../../site/experiments/type-playground/assets/fonts/OFL.txt) |
 | 文様3点 | `breeze`、`current`、`blossom` | [沖縄文様集 v0.4.0](https://github.com/YanTKYS/okinawa-patterns/tree/v0.4.0)（`96baf31`） | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.ja) |
 | 背景2点 | `10-akagawara`、`11-hokage` | [沖縄文様集のスライド背景](https://github.com/YanTKYS/okinawa-patterns/tree/f70a70d2433b42bb99e426c180fd3fad916bd1ba/docs/slide-backgrounds)（`f70a70d`。v0.4.0 より後に加わったもの） | [MIT](../../../site/experiments/type-playground/assets/backgrounds/LICENSE.txt) |
 | アイコン5点（Solid） | `shisa`、`hana-block`、`sabani`、`hibiscus`、`sanshin` | [沖縄・糸満アイコン v0.4.0](https://github.com/YanTKYS/okinawa-icons/tree/v0.4.0)（`04c3c4b`） | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.ja) |
@@ -124,7 +126,7 @@
 | `icons/sanshin.svg` | `b294b0e576726910` |
 | `icons/shisa.svg` | `648471257dd7df66` |
 
-書体は `kana82/fonts/` の原本と同じであることを、単体テストで確かめています。
+書体は `kana-plus/fonts/` の原本と同じであることを、単体テストで確かめています。
 
 </details>
 
@@ -134,4 +136,4 @@
 
 1. 数人に使ってもらい、独自書体と一般の書体のどちらを選ぶか、題名を読めるかを聞く
 2. 実際に作りたい題名に、漢字がどれくらい入るかを集める
-3. 仮名だけの題名が多いと分かったら、小さい表示での濁点・半濁点と、長音符の字間を書体側で直す
+3. 仮名だけの題名が多いと分かったら、[書体に残る課題](../kana-plus/README.md#残る課題)を進める

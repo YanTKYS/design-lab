@@ -3,9 +3,11 @@
 /** 一般の書体。名前を指定するだけで、ファイルは含まない。 */
 export const GENERAL = "'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', Meiryo, 'Noto Sans JP', sans-serif";
 
+const COVERS = 'ひらがな、カタカナ、A–Z、0–9、記号（、。・！？「」『』（）〜＆）。漢字と英小文字はありません';
+
 export const FONTS = {
-  hana: { label: '花ブロック', family: 'DL Hanablock Katakana', file: 'assets/fonts/DLHanablockKatakana-Regular.ttf', covers: 'カタカナ、ひらがなの一部（12字）、A–Z、0–9' },
-  sten: { label: '琉球ステンシル', family: 'DL Ryukyu Stencil Hiragana', file: 'assets/fonts/DLRyukyuStencilHiragana-Regular.ttf', covers: 'ひらがな、カタカナの一部（12字）、A–Z、0–9' },
+  hana: { label: '花ブロック', family: 'DL Hanablock Kana Plus', file: 'assets/fonts/DLHanablockKanaPlus-Regular.ttf', covers: COVERS },
+  sten: { label: '琉球ステンシル', family: 'DL Ryukyu Stencil Kana Plus', file: 'assets/fonts/DLRyukyuStencilKanaPlus-Regular.ttf', covers: COVERS },
   general: { label: '一般の書体', covers: '端末にある日本語の書体（太字）' },
 };
 
@@ -61,11 +63,11 @@ export const LAYOUTS = {
 };
 
 export const SAMPLES = [
-  { id: 'event', label: '催しのポスター', title: 'オキナワ\nフェスティバル', sub: '3月6日（土）　海辺の広場\n架空の催しの見本です', font: 'hana', background: 'breeze', icon: 'shisa', theme: 'bingata', layout: 'poster' },
+  { id: 'event', label: '催しのポスター', title: 'ちゅらうみ\nフェスティバル！', sub: '3月6日（土）　海辺の広場\n架空の催しの見本です', font: 'hana', background: 'breeze', icon: 'shisa', theme: 'bingata', layout: 'poster' },
   { id: 'culture', label: '文化案内', title: 'しまの\nまつり', sub: '三線と踊りの夕べ\n架空の催しの見本です', font: 'sten', background: 'blossom', icon: 'sanshin', theme: 'ai', layout: 'poster' },
   { id: 'cover', label: 'スライド表紙', title: 'はなとみどり', sub: 'まちの緑化　活動報告（架空の資料の見本）', font: 'sten', background: 'akagawara', icon: 'hibiscus', theme: 'umi', layout: 'slide' },
   { id: 'banner', label: '観光のバナー', title: 'ブルーオーシャン', sub: '海のしごとを知る1週間（架空の企画の見本）', font: 'hana', background: 'current', icon: 'sabani', theme: 'umi', layout: 'banner' },
-  { id: 'mixed', label: '書体にない字を試す', title: '沖縄のうみ、\n2027年の夏', sub: '漢字と読点は、一般の書体で表示します', font: 'sten', background: 'hokage', icon: 'none', theme: 'umi', layout: 'slide' },
+  { id: 'mixed', label: '書体にない字を試す', title: '沖縄のうみ、\n2027年の夏', sub: '漢字だけ、一般の書体で表示します', font: 'sten', background: 'hokage', icon: 'none', theme: 'umi', layout: 'slide' },
 ];
 
 /** TTF の cmap から、収録している文字コードの集合を作る（Unicode の形式4・12）。 */

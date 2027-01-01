@@ -14,16 +14,22 @@ const range = (from, to) => Array.from({ length: to.charCodeAt(0) - from.charCod
 
 test('書体の収録範囲を TTF の cmap から読む', () => {
   const alnum = range('A', 'Z') + range('0', '9');
-  const hira = 'あいうえおきなわとまんれ';
-  const kata = 'アイウエオキナワトマンソ';
-  const hana = cmapOf('hana');
+  // 現代のかな81字。ゐ・ゑ・ゎ と ヰ・ヱ・ヮ は含まない
+  const hira = range('ぁ', 'ゔ').replace(/[ゎゐゑ]/g, '');
+  const kata = range('ァ', 'ヴ').replace(/[ヮヰヱ]/g, '');
+  const symbols = '、。・！？「」『』（）〜＆';
+  const aliases = '～!?()&';
+  assert.equal(hira.length, 81);
+  assert.equal(kata.length, 81);
   const sten = cmapOf('sten');
-  assert.equal(hana.size, 133);
-  assert.equal(sten.size, 133);
-  assert.deepEqual(missing(`${alnum}${hira}ガギグパピプヴァィゥェォッャュョー`, hana), []);
-  assert.deepEqual(missing(`${alnum}${kata}がぎぐぱぴぷゔぁぃぅぇぉっゃゅょー`, sten), []);
-  assert.deepEqual(missing('沖縄のうみ、ビーチ　2027', sten), ['沖', '縄', '、', 'ビ', 'チ']);
-  assert.deepEqual(missing('オキナワの海 海', hana), ['の', '海']);
+  for (const codes of [cmapOf('hana'), sten]) {
+    assert.deepEqual(missing(`${alnum}${hira}${kata}ー${symbols}${aliases}`, codes), []);
+    assert.deepEqual([...' \u00a0\u3000'].filter((c) => !codes.has(c.codePointAt(0))), []);
+    assert.equal(codes.size, 36 + 162 + 1 + 13 + 6 + 3, 'ほかの字を含むなら、収録範囲の案内も直す');
+    for (const title of ['ちゅらうみフェスティバル！', 'しまのカフェ・おみやげ', 'シーサーとハナブロック', 'ぱいなっぷるジュース', '『おきなわ』2027']) assert.deepEqual(missing(title, codes), [], title);
+    assert.deepEqual(missing('沖縄のうみ、ビーチ　2027', codes), ['沖', '縄']);
+    assert.deepEqual(missing('Okinawa ゐ ｱ 海 海', codes), ['k', 'i', 'n', 'a', 'w', 'ゐ', 'ｱ', '海']);
+  }
   // 濁点が別の文字になった入力は、合成済みの字にそろえてから調べる
   assert.deepEqual(missing('か\u3099', sten), []);
   assert.equal(clean('か\u3099\r\nな'), 'が\nな');
@@ -84,7 +90,7 @@ test('同梱する素材は、書体の原本・利用条件・出典の記録�
   const record = readFileSync(new URL('../../docs/type-study/playground/README.md', import.meta.url), 'utf8');
   const page = bytes('index.html').toString('utf8');
   for (const name of readdirSync(new URL('assets/fonts/', ROOT))) {
-    const source = name === 'OFL.txt' ? 'docs/type-study/OFL.txt' : `docs/type-study/kana82/fonts/${name}`;
+    const source = name === 'OFL.txt' ? 'docs/type-study/OFL.txt' : `docs/type-study/kana-plus/fonts/${name}`;
     assert.ok(bytes(`assets/fonts/${name}`).equals(readFileSync(new URL(`../../${source}`, import.meta.url))), name);
   }
   for (const dir of ['patterns', 'backgrounds', 'icons']) {
