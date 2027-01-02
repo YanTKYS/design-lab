@@ -6,7 +6,7 @@ const pane = (page, i = 0) => page.locator('section.pane').nth(i);
 const query = (page) => new URL(page.url()).searchParams;
 
 test('糸の交点：左右比較のどちらにも置け、入れ替えても一覧の条件と詳細を保つ', async ({ page }) => {
-  await page.goto('?mode=compare&left=okinawa-thread&right=carbon&width=1280&q=%E9%81%93%E8%B7%AF&status=reviewing&detail=2026-01041');
+  await page.goto('compare/?mode=compare&left=okinawa-thread&right=carbon&width=1280&q=%E9%81%93%E8%B7%AF&status=reviewing&detail=2026-01041');
   const left = pane(page, 0);
   await expect(left).toHaveAttribute('data-design', 'okinawa-thread');
   await expect(left.locator('.pane__root')).toContainText(`${TOTAL}件中 ${countOf({ keyword: '道路', status: 'reviewing' })}件`);
@@ -25,7 +25,7 @@ test('糸の交点：左右比較のどちらにも置け、入れ替えても�
 });
 
 test('糸の交点 375px のペイン：表を行ごとのラベル付きの縦の台帳で読み、メニューを開閉できる', async ({ page }) => {
-  await page.goto('?design=okinawa-thread&width=375&q=%E9%81%93%E8%B7%AF');
+  await page.goto('compare/?design=okinawa-thread&width=375&q=%E9%81%93%E8%B7%AF');
   const p = pane(page);
   const row = p.locator('.ot-ledger-row').first();
   const label = await row.locator('td[data-label="申請者"]').evaluate((el) => getComputedStyle(el, '::before').content);
@@ -41,7 +41,7 @@ test('糸の交点 375px のペイン：表を行ごとのラベル付きの縦�
 });
 
 test('糸の交点 ダッシュボード：行型の指標から処理待ちの一覧へ移り、完了率はリンクにしない', async ({ page }) => {
-  await page.goto('?design=okinawa-thread&screen=dashboard');
+  await page.goto('compare/?design=okinawa-thread&screen=dashboard');
   const p = pane(page);
   await expect(p.locator('.ot-kpi')).toHaveCount(4);
   await expect(p.locator('.ot-kpi').nth(3).getByRole('link')).toHaveCount(0);

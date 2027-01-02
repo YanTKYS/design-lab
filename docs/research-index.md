@@ -1,6 +1,6 @@
 # 研究資産の索引
 
-15デザインを同じデータ・条件で比較するには[公開サイト](https://yantkys.github.io/design-lab/)を使います。登録済みの各デザインの操作と画面写真は[デザイン比較ガイド](comparison-guide.md)にあります。
+主要な比較と実験は[公開サイトのトップ](https://yantkys.github.io/design-lab/)から開けます。15デザインを同じデータ・条件で比較するには[業務画面の比較](https://yantkys.github.io/design-lab/compare/)を使います。登録済みの各デザインの操作と画面写真は[デザイン比較ガイド](comparison-guide.md)にあります。
 
 GitHub Pages の公開対象は `site/` です。以下の「試作」はブラウザで操作でき、「設計資料」「画面写真」「検証記録」はGitHubで閲覧できます。資料中の「現行」「未登録」は、それぞれの作成時点での位置づけです。
 
@@ -40,7 +40,7 @@ GitHub Pages の公開対象は `site/` です。以下の「試作」はブラ�
 
 ## H′・J・K・Lの試作を見比べる
 
-[4案×3画面の比較ハブ](https://yantkys.github.io/design-lab/experiments/hjkl/)から、各案の申請一覧・入力フォーム・ダッシュボードを開けます。12画面は採用前の操作を確かめるための独立試作です。左右比較や条件のURL共有は、冒頭の公開サイトで試せます。
+[4案×3画面の比較ハブ](https://yantkys.github.io/design-lab/experiments/hjkl/)から、各案の申請一覧・入力フォーム・ダッシュボードを開けます。12画面は採用前の操作を確かめるための独立試作です。左右比較や条件のURL共有は、冒頭の業務画面の比較で試せます。
 
 - 原案の画面構成を横断して比べるには、[4案×3画面の画像一覧](cross-screen-comparison/README.md)と[ダッシュボードの原案比較](dashboard-comparison/README.md)を参照してください。
 - 試作の操作・ソース・画面写真は、[申請一覧](list-prototypes/README.md)・[フォーム](form-comparison/README.md)・[ダッシュボード](dashboard-prototypes/README.md)にまとまっています。

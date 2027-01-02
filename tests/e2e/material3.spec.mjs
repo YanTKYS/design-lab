@@ -7,7 +7,7 @@ const invalid = (page, i) => pane(page, i).locator('[aria-invalid="true"][data-f
 const params = (page) => new URL(page.url()).searchParams;
 
 test('Material 3: 全列の並べ替えと中央ダイアログのキーボード操作', async ({ page }) => {
-  await page.goto('?design=material3');
+  await page.goto('compare/?design=material3');
   const p = pane(page);
   for (const c of COLUMNS) {
     const button = p.locator(`[data-action="sort"][data-key="${c.key}"]`);
@@ -34,7 +34,7 @@ test('Material 3: 全列の並べ替えと中央ダイアログのキーボー�
 });
 
 test('Material 3: 左右のエラー・入力・ステップを同期し、入替後も保持する', async ({ page }) => {
-  await page.goto('?screen=form&mode=compare&left=material3&right=govuk');
+  await page.goto('compare/?screen=form&mode=compare&left=material3&right=govuk');
   await pane(page).locator('[type="submit"]').click();
   await expect(field(page, 'name')).toBeFocused();
   await expect(invalid(page, 0)).toHaveCount(7);
@@ -60,7 +60,7 @@ test('Material 3: 左右のエラー・入力・ステップを同期し、入�
 
 for (const target of ['name', 'keyword']) {
   test(`Material 3: ${target} の IME 変換・フォーカス・キャレットと左右同期`, async ({ page }) => {
-    await page.goto(`?${target === 'name' ? 'screen=form&' : ''}mode=compare&left=material3&right=plain`);
+    await page.goto(`compare/?${target === 'name' ? 'screen=form&' : ''}mode=compare&left=material3&right=plain`);
     const selector = target === 'name' ? '[data-field="name"]' : '[data-bind="keyword"]';
     const left = pane(page).locator(selector),
       right = pane(page, 1).locator(selector);
@@ -87,7 +87,7 @@ for (const target of ['name', 'keyword']) {
 }
 
 test('Material 3: 共有URLの復元、戻る・進むと状態を保った幅変更', async ({ page }) => {
-  await page.goto('?screen=dashboard&mode=compare&left=material3&right=dads&period=q2&dept=市民課&width=768');
+  await page.goto('compare/?screen=dashboard&mode=compare&left=material3&right=dads&period=q2&dept=市民課&width=768');
   await expect(pane(page).locator('[data-bind="period"]')).toHaveValue('q2');
   await expect(pane(page, 1).locator('[data-bind="dept"]')).toHaveValue('市民課');
   await pane(page).locator('[data-bind="period"]').selectOption('m3');
@@ -106,7 +106,7 @@ test('Material 3: 共有URLの復元、戻る・進むと状態を保った幅�
 
 test('Material 3: 375pxでナビ・検索・表スクロール・詳細を操作できる', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 });
-  await page.goto('?design=material3');
+  await page.goto('compare/?design=material3');
   const p = pane(page);
   await expect(p.getByRole('navigation')).toBeHidden();
   await p.getByRole('button', { name: 'ナビゲーション', exact: true }).click();
@@ -144,7 +144,7 @@ test('Material 3: 外部通信をせず、主要な文字色のコントラス�
     return parts[0] * 0.2126 + parts[1] * 0.7152 + parts[2] * 0.0722;
   };
   for (const screen of ['list', 'form', 'dashboard']) {
-    await page.goto(`?design=material3&screen=${screen}`);
+    await page.goto(`compare/?design=material3&screen=${screen}`);
     const color = await pane(page)
       .locator('.ds-material3')
       .evaluate((el) => {

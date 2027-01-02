@@ -8,7 +8,7 @@ import { expect, test } from './fixtures.mjs';
 const pane = (page) => page.locator('section.pane').first();
 
 test('標示盤：盤面の区画で処理状態を選ぶと絞り込み、行を開いて閉じるとフォーカスが戻る', async ({ page }) => {
-  await page.goto('?design=l-signage');
+  await page.goto('compare/?design=l-signage');
   const p = pane(page);
   const approved = p.locator('.ll-cell').filter({ hasText: '承認済' });
   await expect(approved).toContainText(`${countOf({ status: 'approved' })}件`); // ドット文字の横に文字の件数がある
@@ -31,7 +31,7 @@ test('標示盤：盤面の区画で処理状態を選ぶと絞り込み、行�
 
 test('標示盤 375px：フォームのエラーの一覧へ移り、項目へ移動でき、操作がはみ出さない', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('?design=l-signage&screen=form');
+  await page.goto('compare/?design=l-signage&screen=form');
   const p = pane(page);
   await expect(p.locator('.ls-now')).toContainText('手順 1 / 3');
   await p.locator('button[type="submit"]').click();
@@ -58,7 +58,7 @@ test('標示盤 375px：フォームのエラーの一覧へ移り、項目へ�
 });
 
 test('標示盤：ダッシュボードの処理待ちから一覧へ移ると、条件を引き継ぎ、解除できる', async ({ page }) => {
-  await page.goto('?design=l-signage&screen=dashboard&period=q2');
+  await page.goto('compare/?design=l-signage&screen=dashboard&period=q2');
   const p = pane(page);
   await p.locator('.ld-kpi--pending [data-action="open-list"]').click();
   const scope = p.locator('[data-scope]');
@@ -70,7 +70,7 @@ test('標示盤：ダッシュボードの処理待ちから一覧へ移ると�
 
 test('標示盤：強制カラー（明るい配色）でも、目盛りの点灯と消灯、指標のドット数字が見分けられる', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active', colorScheme: 'light' });
-  await page.goto('?design=l-signage&screen=dashboard');
+  await page.goto('compare/?design=l-signage&screen=dashboard');
   const p = pane(page);
   const april = p.locator('.ld-table--months tbody tr').first();
   await expect(april.locator('[data-month]')).toHaveText('6');

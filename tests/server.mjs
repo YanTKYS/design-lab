@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../site/', import.meta.url));
 const BASE = '/design-lab/';
+// 公開の手順（.github/workflows/pages.yml）で site/ に足すファイル
+const PUBLISHED = ['LICENSE', 'THIRD_PARTY_NOTICES.md'];
 const PORT = Number(process.env.PORT ?? 4173);
 
 const TYPES = {
@@ -29,8 +31,9 @@ createServer(async (req, res) => {
     return;
   }
   const relative = decodeURIComponent(pathname.slice(BASE.length)) || 'index.html';
-  const file = normalize(join(ROOT, relative));
-  if (!file.startsWith(ROOT.endsWith(sep) ? ROOT : ROOT + sep)) {
+  const published = PUBLISHED.includes(relative);
+  const file = normalize(join(ROOT, published ? '..' : '', relative));
+  if (!published && !file.startsWith(ROOT.endsWith(sep) ? ROOT : ROOT + sep)) {
     res.writeHead(403).end();
     return;
   }

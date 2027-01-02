@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures.mjs';
 
 test('御庭・型と彩の左右比較で2ページ目を復元し、閉じた位置を保つ', async ({ page }) => {
-  await page.goto('?mode=compare&left=m-courtyard&right=n-stencil&detail=2026-01018');
+  await page.goto('compare/?mode=compare&left=m-courtyard&right=n-stencil&detail=2026-01018');
   const left = page.locator('[data-design="m-courtyard"]');
   const right = page.locator('[data-design="n-stencil"]');
   for (const pane of [left, right]) {
@@ -18,7 +18,7 @@ test('御庭・型と彩の左右比較で2ページ目を復元し、閉じた�
 
 test('型と彩の狭いペインで検索条件を開閉できる', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('?design=n-stencil');
+  await page.goto('compare/?design=n-stencil');
   const toggle = page.locator('[data-key="mnHideFilters"]');
   const search = page.locator('[data-bind="keyword"]');
   await search.fill('道路');
@@ -31,7 +31,7 @@ test('型と彩の狭いペインで検索条件を開閉できる', async ({ pa
 
 for (const design of ['m-courtyard', 'n-stencil']) {
   test(`${design}：ページを進むと詳細が閉じ、共有URLからも外れる`, async ({ page }) => {
-    await page.goto(`?design=${design}&status=reviewing`);
+    await page.goto(`compare/?design=${design}&status=reviewing`);
     await page.locator('[data-action="open-detail"][data-id="2026-01041"]').click();
     await expect(page.locator('[data-focus="detail"]')).toBeVisible();
     const buttons = page.locator('.mn-pages button');

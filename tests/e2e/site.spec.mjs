@@ -24,7 +24,7 @@ async function search(page, scope, text) {
 test.describe('各デザインの表示と機能', () => {
   for (const id of DESIGNS) {
     test(`${id}: 全件表示・検索・絞り込み・並べ替え`, async ({ page }) => {
-      await page.goto(`?design=${id}`);
+      await page.goto(`compare/?design=${id}`);
       const p = pane(page);
       await expect(p).toHaveAttribute('data-design', id);
       await expect(p.locator('[data-focus="heading"]')).toHaveText('申請一覧');
@@ -54,7 +54,7 @@ test.describe('各デザインの表示と機能', () => {
     });
 
     test(`${id}: 詳細表示とフォーカスの復帰`, async ({ page }) => {
-      await page.goto(`?design=${id}`);
+      await page.goto(`compare/?design=${id}`);
       const p = pane(page);
       const trigger = p.locator('[data-action="open-detail"][data-id="2026-01041"]');
       await trigger.click();
@@ -74,7 +74,7 @@ test.describe('各デザインの表示と機能', () => {
     });
 
     test(`${id}: 新規申請で入力フォームへ移り、未実装の画面は通知する`, async ({ page }) => {
-      await page.goto(`?design=${id}`);
+      await page.goto(`compare/?design=${id}`);
       const p = pane(page);
       await p.locator('[data-action="new"]').first().click();
       await expect(p.locator('[data-form="entry"]')).toBeVisible();
@@ -97,7 +97,7 @@ test.describe('各デザインの表示と機能', () => {
 });
 
 test('デザインを切り替えても検索条件・並び・詳細を維持する', async ({ page }) => {
-  await page.goto('?design=dads');
+  await page.goto('compare/?design=dads');
   const p = pane(page);
   await search(page, p, '補助金');
   await setStatus(p, 'reviewing');
@@ -129,7 +129,7 @@ test('デザインを切り替えても検索条件・並び・詳細を維持�
 });
 
 test('左右比較：独立したデザイン選択・共通の条件・入れ替え', async ({ page }) => {
-  await page.goto('?design=carbon');
+  await page.goto('compare/?design=carbon');
   await page.getByRole('radio', { name: '左右比較' }).check();
   const left = pane(page, 0);
   const right = pane(page, 1);
@@ -160,7 +160,7 @@ test('左右比較：独立したデザイン選択・共通の条件・入れ�
 });
 
 test('URL から比較状態を復元する', async ({ page }) => {
-  await page.goto('?mode=compare&left=uswds&right=fluent&width=1024&q=%E4%BF%9D%E8%82%B2&status=reviewing&sort=id&order=desc&detail=2026-01016');
+  await page.goto('compare/?mode=compare&left=uswds&right=fluent&width=1024&q=%E4%BF%9D%E8%82%B2&status=reviewing&sort=id&order=desc&detail=2026-01016');
   await expect(page.getByRole('radio', { name: '左右比較' })).toBeChecked();
   await expect(page.locator('#lab-left')).toHaveValue('uswds');
   await expect(page.locator('#lab-right')).toHaveValue('fluent');
@@ -178,7 +178,7 @@ test('URL から比較状態を復元する', async ({ page }) => {
 });
 
 test('ブラウザの戻る操作で前の状態に戻る', async ({ page }) => {
-  await page.goto('?design=dads');
+  await page.goto('compare/?design=dads');
   await page.locator('.lab-wide-only input[name="design"][value="fluent"]').check();
   await expect(pane(page)).toHaveAttribute('data-design', 'fluent');
   await page.goBack();
@@ -190,7 +190,7 @@ test('ブラウザの戻る操作で前の状態に戻る', async ({ page }) => 
 const DETAIL_ROW = 39;
 
 async function openDetailAndGoBack(page, id) {
-  await page.goto(`?design=${id}`);
+  await page.goto(`compare/?design=${id}`);
   const p = pane(page);
   const open = p.locator('[data-action="open-detail"]').nth(DETAIL_ROW);
   const rowId = await open.getAttribute('data-id');
@@ -228,7 +228,7 @@ test.describe('ブラウザの戻るで詳細から一覧へ戻る', () => {
   });
 
   test('検索条件を保ち、左右比較では行のあるペインへ戻り、進むと詳細が開く', async ({ page }) => {
-    await page.goto('?mode=compare&left=dads&right=carbon&width=1024&q=%E7%94%B3%E8%AB%8B');
+    await page.goto('compare/?mode=compare&left=dads&right=carbon&width=1024&q=%E7%94%B3%E8%AB%8B');
     const left = pane(page, 0);
     const open = left.locator('[data-action="open-detail"]').nth(2);
     const rowId = await open.getAttribute('data-id');
@@ -243,7 +243,7 @@ test.describe('ブラウザの戻るで詳細から一覧へ戻る', () => {
   });
 
   test('URL で直接開いた詳細は、閉じて戻っても一覧の行へフォーカスを奪わない', async ({ page }) => {
-    await page.goto('?design=dads&detail=2026-01041');
+    await page.goto('compare/?design=dads&detail=2026-01041');
     await pane(page).locator('.dads-detail-actions [data-action="close-detail"]').click();
     await page.goBack();
     await expect(pane(page).locator('[data-focus="detail"]')).toHaveCount(1);
@@ -252,7 +252,7 @@ test.describe('ブラウザの戻るで詳細から一覧へ戻る', () => {
 });
 
 test('キーボードでデザインを切り替えられる', async ({ page }) => {
-  await page.goto('?design=dads');
+  await page.goto('compare/?design=dads');
   await page.locator('.lab-wide-only input[name="design"][value="dads"]').focus();
   await page.keyboard.press('ArrowRight');
   await expect(pane(page)).toHaveAttribute('data-design', 'carbon');
@@ -260,7 +260,7 @@ test('キーボードでデザインを切り替えられる', async ({ page }) 
 });
 
 test('モーダル表示中は Tab がダイアログ内を循環する', async ({ page }) => {
-  await page.goto('?design=uswds&detail=2026-01042');
+  await page.goto('compare/?design=uswds&detail=2026-01042');
   const modal = pane(page).locator('[data-modal]');
   await modal.locator('[data-focus="detail"]').focus();
   for (let i = 0; i < 4; i += 1) {
@@ -276,7 +276,7 @@ test.describe('主要な画面幅でレイアウトが破綻しない', () => {
       for (const mode of ['single', 'compare']) {
         for (const id of DESIGNS) {
           const params = mode === 'single' ? `design=${id}` : `mode=compare&left=${id}&right=${DESIGNS[(DESIGNS.indexOf(id) + 1) % DESIGNS.length]}`;
-          await page.goto(`?${params}`);
+          await page.goto(`compare/?${params}`);
           await expect(rows(pane(page))).toHaveCount(TOTAL);
           const overflow = await page.evaluate(() => {
             const doc = document.documentElement;
@@ -303,7 +303,7 @@ test.describe('狭い幅：メニューから移動するとメニューが閉�
   // Plain・折本・二色刷り・汀線・標示盤は、狭い幅でもメニューを開閉せず常に表示する
   for (const id of DESIGNS.filter((d) => !['plain', 'h-prime', 'j-risograph', 'k-shoreline', 'l-signage'].includes(d))) {
     test(id, async ({ page }) => {
-      await page.goto(`?design=${id}&width=375`);
+      await page.goto(`compare/?design=${id}&width=375`);
       const p = pane(page);
       const toggle = p.locator(MENU).first();
       const destination = p.locator('nav [data-action="nav"][data-target="dashboard"]').first();
@@ -322,7 +322,7 @@ test.describe('狭い幅：メニューから移動するとメニューが閉�
   }
 
   test('左右比較：操作したペインだけが閉じ、ほかの開閉状態は残る', async ({ page }) => {
-    await page.goto('?mode=compare&left=dads&right=uswds&width=375');
+    await page.goto('compare/?mode=compare&left=dads&right=uswds&width=375');
     const [left, right] = [pane(page, 0), pane(page, 1)];
     const banner = right.locator('[data-action="toggle-ui"][aria-controls$="banner"]');
     await banner.click();

@@ -8,7 +8,7 @@ const invalid = (page, i) => pane(page, i).locator('[aria-invalid="true"][data-f
 const params = (page) => new URL(page.url()).searchParams;
 
 test('Astryx: 全列の並べ替えと右側シートのキーボード操作', async ({ page }) => {
-  await page.goto('?design=astryx');
+  await page.goto('compare/?design=astryx');
   const p = pane(page);
   for (const c of COLUMNS) {
     const button = p.locator(`[data-action="sort"][data-key="${c.key}"]`);
@@ -34,7 +34,7 @@ test('Astryx: 全列の並べ替えと右側シートのキーボード操作', 
 });
 
 test('Astryx: 絞り込み中のバナー・表の下の内訳・空の結果を、条件のクリアで元へ戻せる', async ({ page }) => {
-  await page.goto('?design=astryx');
+  await page.goto('compare/?design=astryx');
   const p = pane(page);
   await expect(p.locator('.ax-banner--warning')).toHaveCount(0);
   await expect(p.locator('.ax-summary__item')).not.toHaveCount(0);
@@ -59,7 +59,7 @@ test('Astryx: 絞り込み中のバナー・表の下の内訳・空の結果を
 });
 
 test('Astryx: 必須を標準にして「任意」だけを示し、チェックだけ個別に「必須」と示す', async ({ page }) => {
-  await page.goto('?design=astryx&screen=form');
+  await page.goto('compare/?design=astryx&screen=form');
   const p = pane(page);
   await expect(p.getByText('「任意」と表示のない項目は必須です。')).toBeVisible();
   await expect(p.locator('.ax-optional')).toHaveCount(1);
@@ -73,7 +73,7 @@ test('Astryx: 必須を標準にして「任意」だけを示し、チェック
 });
 
 test('Astryx: 左右のエラー・入力・ステップを同期し、入替後も保持する', async ({ page }) => {
-  await page.goto('?screen=form&mode=compare&left=astryx&right=govuk');
+  await page.goto('compare/?screen=form&mode=compare&left=astryx&right=govuk');
   await pane(page).locator('[type="submit"]').click();
   await expect(field(page, 'name')).toBeFocused();
   await expect(invalid(page, 0)).toHaveCount(7);
@@ -98,7 +98,7 @@ test('Astryx: 左右のエラー・入力・ステップを同期し、入替後
 
 for (const target of ['name', 'keyword']) {
   test(`Astryx: ${target} の IME 変換・フォーカス・キャレットと左右同期`, async ({ page }) => {
-    await page.goto(`?${target === 'name' ? 'screen=form&' : ''}mode=compare&left=astryx&right=plain`);
+    await page.goto(`compare/?${target === 'name' ? 'screen=form&' : ''}mode=compare&left=astryx&right=plain`);
     const selector = target === 'name' ? '[data-field="name"]' : '[data-bind="keyword"]';
     const left = pane(page).locator(selector);
     const right = pane(page, 1).locator(selector);
@@ -121,7 +121,7 @@ for (const target of ['name', 'keyword']) {
 }
 
 test('Astryx: ダッシュボードの条件・指標から一覧への遷移と、共有URLの復元・戻る・進む', async ({ page }) => {
-  await page.goto('?screen=dashboard&mode=compare&left=astryx&right=dads&period=q2&dept=市民課&width=1024');
+  await page.goto('compare/?screen=dashboard&mode=compare&left=astryx&right=dads&period=q2&dept=市民課&width=1024');
   await expect(pane(page).locator('[data-bind="period"]')).toHaveValue('q2');
   await expect(pane(page, 1).locator('[data-bind="dept"]')).toHaveValue('市民課');
   await pane(page).locator('[data-bind="period"]').selectOption('m3');
@@ -132,7 +132,7 @@ test('Astryx: ダッシュボードの条件・指標から一覧への遷移と
   await pane(page).getByRole('button', { name: '条件をリセット' }).click();
   await expect(pane(page, 1).locator('[data-bind="dept"]')).toHaveValue('');
 
-  await page.goto('?screen=dashboard&design=astryx');
+  await page.goto('compare/?screen=dashboard&design=astryx');
   await pane(page).locator('.ax-tile').nth(1).getByRole('link', { name: /一覧を表示/ }).click();
   await expect(pane(page).locator('[data-scope]')).toContainText('処理待ち');
   await expect(pane(page).locator('.ax-badge').first()).toBeVisible();
@@ -140,7 +140,7 @@ test('Astryx: ダッシュボードの条件・指標から一覧への遷移と
 
 test('Astryx: 375pxでナビ・検索・表スクロール・詳細を操作できる', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 });
-  await page.goto('?design=astryx');
+  await page.goto('compare/?design=astryx');
   const p = pane(page);
   await expect(p.getByRole('navigation')).toBeHidden();
   const menu = p.getByRole('button', { name: 'ナビゲーション', exact: true });
@@ -181,7 +181,7 @@ test('Astryx: 外部通信をせず、主要な文字・境界・状態バッジ
     return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
   };
   for (const screen of ['list', 'form', 'dashboard']) {
-    await page.goto(`?design=astryx&screen=${screen}`);
+    await page.goto(`compare/?design=astryx&screen=${screen}`);
     const colors = await pane(page)
       .locator('.ds-astryx')
       .evaluate((el) => {

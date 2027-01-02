@@ -25,7 +25,7 @@ root.insertAdjacentHTML('afterend', html`
   <footer class="trial-links">
     <span>${names[theme]}｜独立試作。架空データを使用し、入力内容の送信・保存は行いません。</span>
     <a href="./">2案の比較ハブ</a>
-    <a href="../../">比較サイト本体</a>
+    <a href="../../compare/">比較サイト本体</a>
   </footer>
 `);
 

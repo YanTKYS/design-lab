@@ -17,7 +17,7 @@
 
 ## design-lab に残しているもの
 
-- 15デザインの比較サイト（`site/`、[公開ページ](https://yantkys.github.io/design-lab/)）と、研究・試作の資料（`docs/`）。
+- 15デザインの比較サイト（`site/`、[公開ページ](https://yantkys.github.io/design-lab/compare/)）と、研究・試作の資料（`docs/`）。
 - Skill を作った当時に別の業務へ当てはめた**固定の適用見本**と検証記録（`examples/`）。各見本の `assets/` は当時のコピーで、design-skills の最新版とは同期しません。移転した5つの見本に、移転後に design-skills で作られた御庭・型と彩の見本を加えた7件です。
 
 | 見本 | Skill |

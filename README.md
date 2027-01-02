@@ -1,10 +1,24 @@
-# Design Lab — デザインシステム比較
+# Design Lab — デザインの比較・研究・実験
 
-同じデータ・同じ機能の画面を、複数のデザインシステムの考え方で見比べる静的サイトです。ほかのプロジェクトで画面デザインを検討するときの参考資料として使えます。
+画面や資料のデザインを、同じ内容で見比べたり、自分で選んで試したりできる静的サイトです。ほかのプロジェクトでデザインを検討するときの参考資料として使えます。
 
 **[公開サイトを開く](https://yantkys.github.io/design-lab/)**
 
-## 比較できるもの
+| 入口 | できること |
+| --- | --- |
+| **デザイン比較** | |
+| [業務画面の比較](https://yantkys.github.io/design-lab/compare/) | 架空の申請管理システムの3画面を15デザインで操作する |
+| [ユーティリティ比較](https://yantkys.github.io/design-lab/utilities/) | PDF変換（模擬）・Markdownエディタ・図形キャンバス・ツール集を5デザインで試す |
+| [スライド比較](https://yantkys.github.io/design-lab/slides/) | 同じMarp原稿の資料を7案で見比べる |
+| **デザイン実験室** | |
+| [沖縄の書体と文様を試す](https://yantkys.github.io/design-lab/experiments/type-playground/) | 試作した装飾書体に文様・背景・アイコンを合わせて題名を作り、PNGで保存する |
+| [デザインの好みを探る](https://yantkys.github.io/design-lab/experiments/design-preference/) | 見本の選択から、AIに渡す指示文（Markdown）と選択記録（JSON）を作る |
+
+自治体と申請のデータは架空です。
+
+## 比較と実験の内容
+
+### 業務画面の比較
 
 架空の自治体向け「申請管理システム」の **3画面・15デザイン** を比較できます。
 
@@ -20,26 +34,28 @@
 
 ### ユーティリティ型アプリの比較研究
 
-[ユーティリティ比較を開く](https://yantkys.github.io/design-lab/utilities/) と、PDF変換（模擬）・Markdownエディタ・図形キャンバス・ツール集の4題材を5案で試せます。左右を並べたまま操作して、作業領域やツールバー、状態表示の違いを確認できます。[選定理由と比較手順](docs/utilities.md)も参照してください。
+4題材を5案で試せます。左右を並べたまま操作して、作業領域やツールバー、状態表示の違いを確認できます。[選定理由と比較手順](docs/utilities.md)も参照してください。
 
 ### スライドの比較研究
 
-[スライド比較を開く](https://yantkys.github.io/design-lab/slides/) と、同じMarp原稿を7つの意匠で見比べられます。[各案の用途と限界、編集方法](docs/slides/README.md)も参照してください。
+表紙からまとめまでの6場面を、7つの意匠で見比べられます。[各案の用途と限界、編集方法](docs/slides/README.md)も参照してください。
 
 ### 沖縄の書体と文様のプレイグラウンド
 
-[プレイグラウンドを開く](https://yantkys.github.io/design-lab/experiments/type-playground/) と、試作した装飾書体を沖縄の文様・背景・アイコンと組み合わせて題名を作り、PNGで保存できます。[使い方・評価・素材の条件](docs/type-study/playground/README.md)も参照してください。
+試作した装飾書体で題名を組み、見え方を確かめられます。[使い方・評価・素材の条件](docs/type-study/playground/README.md)も参照してください。
 
 ### デザインの好みを探る（実験）
 
-[見本を比べる](https://yantkys.github.io/design-lab/experiments/design-preference/) と、余白や角丸など5項目の選択から、別の画面をAIに依頼するときの指示文（Markdown）と選択記録（JSON）を作れます。[使い方・限界・検証手順](docs/design-preference.md)も参照してください。
+余白や角丸など5項目を選ぶと、別の画面をAIに依頼するときの指示文ができます。[使い方・限界・検証手順](docs/design-preference.md)も参照してください。
 
-## 使い始める
+## 業務画面の比較を使う
 
 1. 「画面」で申請一覧・入力フォーム・ダッシュボードを選びます。
 2. 単独表示でデザインを切り替えるか、「左右比較」で2つを並べます。「入れ替え」で左右を交換できます。
 3. 「表示幅」で狭い枠やデスクトップ幅の見え方を確認します。
 4. 「URLをコピー」で比較条件を共有します。フォーム入力は共有されません（一覧の検索語は URL に含まれます）。
+
+以前の共有URL（`https://yantkys.github.io/design-lab/?design=…` など）も、そのまま使えます。
 
 ## 詳細ドキュメント
 
@@ -68,9 +84,9 @@ npm test     # 別のターミナルでユニットテストを実行
 ## ライセンス
 
 - このリポジトリの**自作と確認できている部分**は [MIT License](LICENSE)（Copyright (c) 2026 YanTKYS）です。利用・改変・再配布・販売ができます。著作権表示と許諾文（`LICENSE` の全文）を残してください。無保証です。対象は次のとおりです。
-  - 比較サイトの実装（`site/`。自作の `site/assets/img/k-shore.svg` と `site/experiments/mn/` の `courtyard.svg`・`flower.svg` を含む。下の対象外を除く）
+  - 比較サイトの実装（`site/`。自作の `site/assets/img/k-shore.svg` と `site/experiments/mn/` の `courtyard.svg`・`flower.svg`、トップページの図版 `site/assets/img/portal/` を含む。下の対象外を除く。図版に写っている CC0 の素材は CC0 のまま）
   - 文書（`README.md`・`CHANGELOG.md`・`docs/` と `examples/` の Markdown）・テスト・設定、`examples/` の HTML・CSS・JavaScript
-  - 自作と確認できた画像：`docs/slides/images/`、`docs/slides/independent/` の3点（`comparison.png`・`background-check.png`・`replacement-background.png`）、`docs/type-study/` の `images/`・`kana/images/`・`kana82/images/`・`kana-plus/images/`・`playground/images/`。design-skills で MIT として配布しているものと同じ4つの SVG（`thread-pattern.svg`・`k-shore.svg`・`courtyard.svg`・`flower.svg`。`site/` と `examples/` にある）。画面に写っている CC0 の素材は CC0 のまま
+  - 自作と確認できた画像：`docs/portal/`、`docs/slides/images/`、`docs/slides/independent/` の3点（`comparison.png`・`background-check.png`・`replacement-background.png`）、`docs/type-study/` の `images/`・`kana/images/`・`kana82/images/`・`kana-plus/images/`・`playground/images/`。design-skills で MIT として配布しているものと同じ4つの SVG（`thread-pattern.svg`・`k-shore.svg`・`courtyard.svg`・`flower.svg`。`site/` と `examples/` にある）。画面に写っている CC0 の素材は CC0 のまま
 - **今回の許諾の対象外**（権利の確認がすんでいないもの、または外部の権利者の条件のままのもの）：
   - `site/slides/decks/` に組み込んだ沖縄文様集と沖縄・糸満アイコンの素材（CC0 1.0 のまま。[素材ID](docs/slides/README.md#素材と利用条件)）と、書き出した HTML に入る Marp 由来の CSS とスクリプト（[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）。
   - 山並みのスライドの背景（沖縄文様集の `ridges`。CC0 1.0 のまま。[参照元](docs/slides/practical.md#利用条件)）：`site/experiments/marp-slides/` の `background.png` と、画像を埋め込んだ山並みの原稿・HTML、`docs/slides/independent/yamanami-marp/` の原稿。同じフォルダーの `templates/` の HTML に入る Marp 由来の CSS とスクリプトも、上と同じ扱いです。

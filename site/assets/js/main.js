@@ -573,4 +573,4 @@ function handleAction(action, el, pane) {
 }
 
 render();
-history.replaceState(null, '', serializeState(state));
+history.replaceState(null, '', serializeState(state) + location.hash);

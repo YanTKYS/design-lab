@@ -136,7 +136,7 @@ test('入口・左右の同期・入れ替え・履歴・URLに含めない作�
   await expect(left.locator('.u-result')).toContainText('変換待ち');
   await page.goto(copied);
   await expect(left.locator('textarea')).not.toHaveValue(/\bprivate\b/);
-  await page.getByRole('link', { name: /申請管理の比較/ }).click();
+  await page.getByRole('link', { name: '業務画面', exact: true }).click();
   await expect(page.locator('#lab-screen')).toHaveValue('list');
 });
 

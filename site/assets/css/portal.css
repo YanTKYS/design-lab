@@ -1,0 +1,273 @@
+/* トップページ。作品（各ページの画面）を見せる台紙として、色を持たせない。 */
+:root {
+  --fg: #1f1f1f;
+  --muted: #595959;
+  --rule: #c6c6c6;
+  --bg: #f4f4f3;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  max-width: 1192px;
+  margin: 0 auto;
+  padding: 0 36px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.7 system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', Meiryo, sans-serif;
+}
+
+html {
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 28px;
+  padding: 32px 0 28px;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+h1 svg {
+  width: 30px;
+  fill: currentColor;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 20px;
+  padding: 10px 0 16px;
+  border-top: 2px solid var(--fg);
+}
+
+h2 {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.head p,
+.entry p {
+  color: var(--muted);
+}
+
+.entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  padding-bottom: 44px;
+}
+
+/* 業務画面の比較を大きく、ほかの2つを右に重ねる */
+.entries--compare {
+  grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
+}
+
+.entries--compare .entry:first-child {
+  display: flex;
+  flex-direction: column;
+  grid-row: span 2;
+}
+
+.entry {
+  position: relative;
+}
+
+.entry img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top left;
+  border: 1px solid var(--rule);
+}
+
+/* 大きい図版は、右の2つと下端がそろう高さまで広げる */
+.entries--compare .entry:first-child img {
+  flex: 1 1 0;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.entry > div {
+  padding-top: 10px;
+}
+
+h3 {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.entries--compare .entry:first-child h3 {
+  font-size: 22px;
+}
+
+h3 a {
+  text-decoration: none;
+}
+
+/* リンクの範囲を図版まで広げる */
+h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+h3 a:focus-visible {
+  outline: none;
+}
+
+h3 a:focus-visible::after {
+  outline: 3px solid var(--fg);
+  outline-offset: 5px;
+}
+
+.entry:hover h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.entry:hover img {
+  border-color: var(--fg);
+}
+
+.entry .count {
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.foot {
+  padding: 16px 0 40px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  padding-bottom: 6px;
+}
+
+.foot a {
+  display: inline-block;
+  padding: 4px 0;
+  color: var(--fg);
+}
+
+@media (max-width: 760px) {
+  body {
+    padding: 0 16px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .top {
+    padding: 18px 0 16px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  h1 svg {
+    width: 24px;
+  }
+
+  .head {
+    padding: 6px 0 10px;
+  }
+
+  h2 {
+    font-size: 17px;
+  }
+
+  /* 5つの入口が早く見つかるよう、図版を左に小さく置く */
+  .entries,
+  .entries--compare {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+
+  .entries .entry,
+  .entries--compare .entry:first-child {
+    display: grid;
+    grid-row: auto;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+
+  .entry img,
+  .entries--compare .entry:first-child img {
+    aspect-ratio: 1;
+  }
+
+  .entry .split {
+    object-position: center;
+  }
+
+  .entry > div {
+    padding: 0;
+  }
+
+  h3,
+  .entries--compare .entry:first-child h3 {
+    font-size: 16px;
+  }
+
+  .entry p {
+    font-size: 13px;
+  }
+}
+
+@media (forced-colors: active) {
+  .entry:hover img {
+    border-color: Highlight;
+  }
+}

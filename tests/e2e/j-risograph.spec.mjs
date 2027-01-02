@@ -29,7 +29,7 @@ const overlapsIn = (scope, dotSel, textSel) =>
 
 test('二色刷り 375px：列見出しが並べ替えの札になり、押すと並びと現在の向きが変わる', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('?design=j-risograph');
+  await page.goto('compare/?design=j-risograph');
   const p = pane(page);
   const byId = p.locator('[data-action="sort"][data-key="id"]');
   await expect(byId).toBeVisible();
@@ -43,11 +43,11 @@ test('二色刷り 375px：列見出しが並べ替えの札になり、押す�
 for (const width of [1280, 768, 375]) {
   test(`二色刷り ${width}px：網点は表題・件数・操作と、指標の数値・説明・リンクに重ならない`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('?design=j-risograph');
+    await page.goto('compare/?design=j-risograph');
     const p = pane(page);
     expect(await overlapsIn(p.locator('.jl-hero'), '.jl-hero__dots', '.jl-title, .jl-hero__count, .jl-new')).toEqual([]);
 
-    await page.goto(`?design=j-risograph&screen=dashboard&dept=${WASTE}`);
+    await page.goto(`compare/?design=j-risograph&screen=dashboard&dept=${WASTE}`);
     await expect(p.locator('[data-kpi="rate"]')).toHaveText('100.0%');
     expect(await overlapsIn(p.locator('.jl-hero'), '.jl-hero__dots', '.jl-title')).toEqual([]);
     expect(await overlapsIn(p.locator('.jd-kpis'), '.jd-kpis__dots', 'dt, .jd-kpi__value, .jd-kpi__note, .jd-kpi__link a')).toEqual([]);
@@ -56,20 +56,20 @@ for (const width of [1280, 768, 375]) {
 
 test('二色刷り：版ずれの複製は見出しの名前に入らない（一覧・フォーム・ダッシュボード）', async ({ page }) => {
   for (const [screen, title] of [['', '申請一覧'], ['&screen=form', '新規申請'], ['&screen=dashboard', '申請処理ダッシュボード']]) {
-    await page.goto(`?design=j-risograph${screen}`);
+    await page.goto(`compare/?design=j-risograph${screen}`);
     await expect(pane(page).getByRole('heading', { level: 2, name: title, exact: true })).toBeVisible();
   }
 });
 
 test('二色刷り：0件の指標は一覧へのリンクを置かず、空の一覧は実際にある解除の操作を案内する', async ({ page }) => {
-  await page.goto(`?design=j-risograph&screen=dashboard&dept=${WASTE}`);
+  await page.goto(`compare/?design=j-risograph&screen=dashboard&dept=${WASTE}`);
   const p = pane(page);
   await expect(p.locator('[data-kpi="pending"]')).toHaveText('0');
   await expect(p.locator('.jd-kpis [data-link-group="pending"]')).toHaveCount(0);
   await expect(p.locator('.jd-kpis [data-link-group="done"]')).toHaveCount(1);
 
   // 引き継いだ条件だけで0件の一覧（共有 URL）：「引き継ぎを解除」だけを案内する
-  await page.goto(`?design=j-risograph&lperiod=fy&ldept=${WASTE}&lgroup=pending`);
+  await page.goto(`compare/?design=j-risograph&lperiod=fy&ldept=${WASTE}&lgroup=pending`);
   await expect(p.locator('.jl-empty')).toContainText('「引き継ぎを解除」');
   await expect(p.locator('.jl-empty')).not.toContainText('条件をクリア');
   await expect(p.locator('[data-action="clear"]')).toHaveCount(0);
@@ -77,7 +77,7 @@ test('二色刷り：0件の指標は一覧へのリンクを置かず、空の�
   await expect(p.locator('.pane__root [data-id]')).not.toHaveCount(0);
 
   // 検索語で0件：「条件をクリア」を案内し、そのボタンがある
-  await page.goto('?design=j-risograph&q=%E8%A9%B2%E5%BD%93%E3%81%AA%E3%81%97');
+  await page.goto('compare/?design=j-risograph&q=%E8%A9%B2%E5%BD%93%E3%81%AA%E3%81%97');
   await expect(p.locator('.jl-empty')).toContainText('「条件をクリア」');
   await expect(p.locator('[data-action="clear"]')).toHaveCount(1);
 });
