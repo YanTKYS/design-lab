@@ -937,3 +937,14 @@
     gap: 4px;
   }
 }
+
+/* 印刷：入れ子のグリッドがページをまたぐと、次の面が前の面の最後の行に重なる（Chromium で確認）。印刷のときだけ縦に流す */
+@media print {
+  .ds-material3 .m3-chart-grid {
+    display: block;
+  }
+
+  .ds-material3 .m3-chart-grid > * + * {
+    margin-top: 24px;
+  }
+}

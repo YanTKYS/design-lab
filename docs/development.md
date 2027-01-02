@@ -57,7 +57,7 @@ site/                          公開するファイル一式
   index.html                   サイト全体のトップページ。以前の共有 URL を compare/ へ移す
   compare/                     業務画面の比較（15デザイン・3画面）の入口
   utilities/                   ユーティリティ比較
-  experiments/                 書体と文様のプレイグラウンド、デザインの好みを探る実験、独立試作と4案の比較ハブ
+  experiments/                 書体と文様のプレイグラウンド、デザインの好みを探る実験、図表の模様の実験、独立試作と4案の比較ハブ
   slides/                      スライド比較（decks/ に Marp 原稿と、markdownutil で書き出した HTML）
   assets/css/portal.css        トップページ
   assets/css/site.css          比較サイトの枠と、サイト内の移動（中立的なスタイル）
@@ -92,9 +92,9 @@ tests/
 
 ## トップページとサイト内の移動
 
-主要な5ページ（業務画面・ユーティリティ・スライド・書体と文様・デザインの好み）の移動リンクは、各 `index.html` の `<nav>` に直接書いています。主要ページを増やすときは、トップページと5ページの `<nav>`、`tests/e2e/portal.spec.mjs` の一覧を直します。
+主要な6ページ（業務画面・ユーティリティ・スライド・書体と文様・デザインの好み・図表の模様）の移動リンクは、各 `index.html` の `<nav>` に直接書いています。主要ページを増やすときは、トップページと各ページの `<nav>`、`tests/e2e/portal.spec.mjs` の一覧を直します。
 
-- `デザインの好みを探る` は1ファイルで完結させるため、共通の CSS・JS を読みません。ファイルを保存して開いたときや別の場所に置いたときは、移動リンクを表示しません。
+- `デザインの好みを探る` と `白黒でも読める図表を試す` は1ファイルで完結させるため、共通の CSS・JS を読みません。ファイルを保存して開いたときや別の場所に置いたときは、移動リンクを表示しません。
 - 業務画面の比較の URL にパラメータを追加したら、`site/index.html` の一覧にも同じ名前を足します。ユニットテストが `state.js` との不一致を検出します。トップページ自身のパラメータには、この一覧にある名前を使えません。
 - トップページの件数は、ユニットテストで登録数と照合します。図版は画面の見た目が大きく変わったときに撮り直します。
 - 公開時の見え方：[デスクトップ幅](portal/desktop.webp)・[375px幅](portal/narrow.webp)
@@ -104,6 +104,8 @@ tests/
 1. `site/assets/js/designs/<id>.js`（枠と一覧）・`<id>.form.js`（フォーム）・`<id>.dashboard.js`（ダッシュボード）を作ります。デフォルトエクスポートには `id`・`name`・`shortName`・`url`・`summary`・`traits`（一覧の特徴）・`formTraits`（フォームの特徴）・`dashboardTraits`（ダッシュボードの特徴）・`errorFocus`（`'summary'`：エラーサマリーへ、`'field'`：最初のエラー項目へフォーカス）・`render(model, ctx)` を持たせます。公式のデザインシステムではない独自のデザインでは、任意の `urlLabel`（例：「設計と着想」）で、比較ペインの見出しのリンク名「公式サイト」を置き換えます。`render` は `model.screen`（`'list'` / `'form'` / `'dashboard'`）で画面を切り替えます。
 2. `site/assets/css/designs/<id>.css` を作り、すべてのセレクターを `.ds-<id>` 配下に限定します。幅による切り替えは `@media` ではなく `@container frame (...)` を使います。
 3. `site/assets/js/designs/index.js` の `DESIGNS` と `site/compare/index.html` の `<link>` に追加します。既存のデザイン ID は共有 URL で使うため変更しません。
+
+棒や凡例などを背景色だけで描くときは、`site/assets/css/charts.css` の印刷の指定にもクラスを足します。ブラウザの既定の設定では、背景色が印刷されないためです。足し忘れは `tests/e2e/chart-print.spec.mjs` が検出します。
 
 `render` にはビューモデルと次の `ctx` が渡されます。描画側では共通のデータや検証・集計ロジックを複製せず、配置や操作表現を組み立てます。
 

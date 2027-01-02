@@ -1345,3 +1345,10 @@
     display: none;
   }
 }
+
+/* 印刷：地色が刷られないと、淡い棒は白い紙で薄い。暗い輪郭を付け、背景のグラフィックの有無によらず読めるようにする */
+@media print {
+  .ds-okinawa-thread .ot-hbars__bar {
+    outline: 1px solid var(--ot-line);
+  }
+}

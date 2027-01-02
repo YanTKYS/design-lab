@@ -6,11 +6,12 @@ const PAGES = [
   ['slides/', 'スライド比較', 'スライド'],
   ['experiments/type-playground/', '沖縄の書体と文様を試す', '書体と文様'],
   ['experiments/design-preference/', 'デザインの好みを探る', 'デザインの好み'],
+  ['experiments/chart-hatching/', '白黒でも読める図表を試す', '図表の模様'],
 ];
 const siteNav = (page) => page.getByRole('navigation', { name: 'Design Lab 内の移動' });
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 
-test('トップ：5つの入口をキーボードでたどれ、図版が表示され、狭い幅でもはみ出さない', async ({ page }) => {
+test('トップ：6つの入口をキーボードでたどれ、図版が表示され、狭い幅でもはみ出さない', async ({ page }) => {
   await page.goto('');
   await expect(page).toHaveTitle(/^Design Lab/);
   for (const [path, name] of PAGES) {
@@ -114,14 +115,16 @@ test('比較と関係のないパラメータやハッシュだけなら、ト�
   }
 });
 
-test('デザインの好み：単体のHTMLとして開いたときは、行き先のない移動リンクを出さない', async ({ page }) => {
-  const file = new URL('../../site/experiments/design-preference/index.html', import.meta.url);
-  await page.goto(file.href);
-  await expect(page.locator('.pick').first()).toBeVisible();
-  await expect(siteNav(page)).toBeHidden();
-  // 別の場所に1ファイルだけ置いた場合
-  await page.route('**/elsewhere/preference.html', (route) => route.fulfill({ path: file.pathname, contentType: 'text/html' }));
-  await page.goto('elsewhere/preference.html');
-  await expect(page.locator('.pick').first()).toBeVisible();
-  await expect(siteNav(page)).toBeHidden();
-});
+for (const [name, path, ready] of [['デザインの好み', 'design-preference', '.pick'], ['図表の模様', 'chart-hatching', '#fills svg']]) {
+  test(`${name}：単体のHTMLとして開いたときは、行き先のない移動リンクを出さない`, async ({ page }) => {
+    const file = new URL(`../../site/experiments/${path}/index.html`, import.meta.url);
+    await page.goto(file.href);
+    await expect(page.locator(ready).first()).toBeVisible();
+    await expect(siteNav(page)).toBeHidden();
+    // 別の場所に1ファイルだけ置いた場合
+    await page.route('**/elsewhere/page.html', (route) => route.fulfill({ path: file.pathname, contentType: 'text/html' }));
+    await page.goto('elsewhere/page.html');
+    await expect(page.locator(ready).first()).toBeVisible();
+    await expect(siteNav(page)).toBeHidden();
+  });
+}

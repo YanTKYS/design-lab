@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20rx=%226%22%20fill=%22%23222%22/%3E%3Crect%20x=%226%22%20y=%228%22%20width=%229%22%20height=%2216%22%20fill=%22%23fff%22/%3E%3Crect%20x=%2217%22%20y=%228%22%20width=%229%22%20height=%2216%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%222%22/%3E%3C/svg%3E" type="image/svg+xml">
+  <title>白黒でも読める図表を試す — Design Lab</title>
+  <style>
+    :root { --ink: #1f1f1f; --muted: #595959; --rule: #c6c6c6; font: 15px/1.7 system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', Meiryo, sans-serif; color: var(--ink); background: #ececec; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body, h1, h2, h3, p, figure, ul, fieldset { margin: 0; }
+    .wrap { max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+    header { background: #fff; border-bottom: 1px solid var(--rule); }
+    header .wrap { padding-block: 8px 6px; }
+    h1 { font-size: 17px; line-height: 1.5; }
+    .site { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 12px; }
+    .site > * { padding: 3px 0; }
+    .site a { color: inherit; text-underline-offset: 3px; }
+    .site [aria-current] { font-weight: 700; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    .lead { max-width: 50em; padding-block: 20px 14px; }
+    .controls { position: sticky; top: 0; z-index: 1; border-block: 1px solid var(--rule); background: #fff; }
+    .controls .wrap { display: flex; flex-wrap: wrap; gap: 6px 26px; padding-block: 8px; }
+    fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; border: 0; padding: 0; }
+    legend { float: left; margin-right: 10px; padding: 0; color: var(--muted); font-size: 13px; }
+    label { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; font-size: 14px; }
+    input { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); }
+    select, button { min-height: 30px; border: 1px solid #767676; border-radius: 4px; padding: 2px 8px; background: #fff; color: inherit; font: inherit; font-size: 14px; }
+    button { padding: 6px 18px; border-color: var(--ink); background: var(--ink); color: #fff; font-weight: 600; cursor: pointer; }
+    section { padding-block: 26px 10px; }
+    h2 { font-size: 19px; line-height: 1.5; }
+    h3 { font-size: 15px; line-height: 1.5; }
+    section > p, .text { max-width: 50em; color: var(--muted); }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 280px)), 1fr)); margin-top: 14px; }
+    .card { min-width: 0; border: 1px solid var(--rule); background: #fff; padding: 12px 14px 14px; }
+    .card p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    #fills figcaption { min-height: 6.6em; }
+    .card svg { display: block; width: 100%; height: auto; margin-top: 8px; }
+    .card svg.fixed { width: auto; max-width: 100%; }
+    svg text { font: 12px system-ui, 'Hiragino Sans', 'Yu Gothic UI', Meiryo, sans-serif; fill: #1f1f1f; }
+    svg .num { font-weight: 700; }
+    /* 模様の上の文字は白い縁取りで読ませる */
+    svg .on { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; padding: 0; list-style: none; font-size: 13px; }
+    .legend li { display: flex; align-items: center; gap: 6px; }
+    .legend svg, .card .legend svg { width: 28px; height: 28px; margin: 0; }
+    .foot { padding-block: 10px 40px; color: var(--muted); font-size: 13px; }
+
+    /* 印刷見本。画面でも同じものを見せる */
+    .sheet { width: 703px; max-width: 100%; margin-top: 16px; border: 1px solid var(--rule); background: #fff; padding: 18px; }
+    .sheet h3 { font-size: 16px; }
+    .sheet h4 { margin: 12px 0 2px; font-size: 13px; }
+    .sheet p { color: var(--ink); font-size: 12px; line-height: 1.6; }
+    .sheet svg { display: block; max-width: 100%; height: auto; }
+    .sheet .legend svg { height: 28px; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 18px; }
+    table { width: 100%; margin-top: 6px; border-collapse: collapse; font-size: 12px; }
+    th, td { border: 1px solid #555; padding: 5px 6px; text-align: left; font-weight: 400; }
+    td { height: 28px; }
+
+    @media (max-width: 620px) {
+      #fills figcaption { min-height: 0; }
+      .wide { display: none; }
+      .wrap { padding-inline: 12px; }
+      .site { gap: 0 10px; font-size: 11px; }
+      .controls { position: static; }
+      .sheet { padding: 12px; }
+    }
+    @page { size: A4 portrait; margin: 12mm; }
+    @media print {
+      :root { background: none; }
+      .screen { display: none !important; }
+      .wrap { max-width: none; padding: 0; }
+      section { padding: 0; }
+      .sheet { width: auto; margin: 0; border: 0; padding: 0; }
+      .sheet + .sheet { break-before: page; }
+      .sheet svg, .sheet table { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="screen">
+    <div class="wrap">
+      <h1>白黒でも読める図表を試す</h1>
+      <nav class="site" aria-label="Design Lab 内の移動" id="site" hidden>
+        <a href="../../">←<span class="wide"> Design Lab</span> トップ</a>
+        <a href="../../compare/">業務画面</a>
+        <a href="../../utilities/">ユーティリティ</a>
+        <a href="../../slides/">スライド</a>
+        <a href="../../experiments/type-playground/">書体<span class="wide">と文様</span></a>
+        <a href="../../experiments/design-preference/"><span class="wide">デザインの</span>好み</a>
+        <span aria-current="page">図表<span class="wide">の模様</span></span>
+      </nav>
+    </div>
+  </header>
+  <div class="screen wrap">
+    <p class="lead">色だけで分けた図表は、白黒で印刷すると区別しにくくなることがあります。同じ架空のデータを4通りに塗り、模様がどこで役に立ち、どこでは要らないかを比べます。</p>
+    <noscript>このページの図を表示するには JavaScript が必要です。</noscript>
+  </div>
+  <form class="controls screen" id="controls" aria-label="図と模様の設定" autocomplete="off">
+    <div class="wrap">
+      <fieldset><legend>図</legend>
+        <label><input type="radio" name="chart" value="stacked" checked>積み上げ棒</label>
+        <label><input type="radio" name="chart" value="map">地図</label>
+        <label><input type="radio" name="chart" value="bar">棒</label>
+      </fieldset>
+      <fieldset><legend>模様の描き方</legend>
+        <label><input type="radio" name="method" value="lines" checked>実線と円</label>
+        <label><input type="radio" name="method" value="pattern">SVGのpattern</label>
+      </fieldset>
+      <label>間隔 <select name="gap"><option value="5">5px</option><option value="8" selected>8px</option><option value="12">12px</option></select></label>
+      <label>線の太さ <select name="line"><option value="1">1px</option><option value="1.5" selected>1.5px</option><option value="2.5">2.5px</option></select></label>
+    </div>
+  </form>
+
+  <main class="wrap">
+    <section class="screen" aria-labelledby="h-fill">
+      <h2 id="h-fill">塗り分けを比べる</h2>
+      <p id="chartNote"></p>
+      <div class="grid" id="fills"></div>
+    </section>
+
+    <section class="screen" aria-labelledby="h-hard">
+      <h2 id="h-hard">読みにくくなる条件</h2>
+      <p>区画が狭く、線が2〜3本しか入らないと、模様は見分けにくくなります。間隔と太さを変えて、崩れ始めるところを確かめてください。</p>
+      <div class="grid" id="hard"></div>
+    </section>
+
+    <section class="screen" aria-labelledby="h-method">
+      <h2 id="h-method">描き方で、印刷の仕上がりが変わる</h2>
+      <p>画面では同じに見えますが、Chromiumで印刷用のPDFにすると、SVGの<code>&lt;pattern&gt;</code>は約72ppiの粗い画像になりました。点は四角く、斜線はぼやけます。線と円を1本ずつ描いた方式は、線のまま残りました。ほかのブラウザやプリンターでは結果が違うことがあります。</p>
+      <div class="grid" id="methods" style="--min: 380px"></div>
+    </section>
+
+    <section class="screen" aria-labelledby="h-plain">
+      <h2 id="h-plain">模様が要らない図表</h2>
+      <p>名前と値を直接書ける図表では、模様を足すとかえって読みにくくなります。先に直接のラベルや表で足りるかを考え、分類が離れた場所に何度も出るときだけ模様を使います。</p>
+      <div class="grid" id="plain" style="--min: 380px"></div>
+    </section>
+
+    <section aria-labelledby="h-print">
+      <div class="screen">
+        <h2 id="h-print">印刷して確かめる</h2>
+        <p>下の2枚を、上で選んだ間隔と太さで印刷します。A4縦、倍率100%にしてください。「背景のグラフィック」はオフのままで構いません。間隔と太さは、印刷見本では表示どおりの寸法です。上の比較図は、画面の幅に合わせて伸び縮みします。</p>
+        <p style="margin-top: 10px"><button type="button" id="print">印刷見本を印刷する</button></p>
+      </div>
+      <div class="sheet" id="sheet1"></div>
+      <div class="sheet" id="sheet2"></div>
+    </section>
+  </main>
+  <footer class="wrap foot screen">データは架空です。間隔や太さの初期値は、試すための仮の値です。白黒の見本は明るさだけを残した参考表示で、色覚の見え方を再現したものではありません。読み取りやすさや印刷の結果、WCAGへの適合を保証するものではありません。<br><a href="https://github.com/YanTKYS/design-lab/blob/main/docs/chart-hatching.md" style="color: inherit">分かったことと、実機で確かめる手順（GitHub）</a></footer>
+
+  <script>
+    'use strict';
+    const $ = (id) => document.getElementById(id);
+    // 1ファイルで保存して開いたときや別の場所に置いたときは、行き先がないのでサイト内の移動を出さない。
+    $('site').hidden = location.protocol === 'file:' || !/\/experiments\/chart-hatching\/(index\.html)?$/.test(location.pathname);
+
+    // ---------- データ（架空） ----------
+    // 明るさの近い5色を、わざと選んでいる。
+    const KINDS = [
+      { name: '電話', short: '電話', mark: '無地', color: '#3c7fd0' },
+      { name: '窓口', short: '窓口', mark: 'ベタ', color: '#c8553d' },
+      { name: '電子申請', short: '電子', mark: '斜線', color: '#3d9455' },
+      { name: '郵送', short: '郵送', mark: '点', color: '#b0782a' },
+      { name: 'メール', short: 'メール', mark: '格子', color: '#9566c4' },
+    ];
+    const DIVISIONS = [['市民課', [34, 22, 18, 14, 12]], ['こども課', [20, 14, 38, 12, 16]], ['税務課', [26, 30, 14, 16, 14]]];
+    const TOTALS = KINDS.map((_, k) => DIVISIONS.reduce((sum, [, v]) => sum + v[k], 0));
+    const DISTRICTS = [
+      ['北町', 0, [[10, 20], [100, 8], [94, 82], [14, 100]], [54, 54]],
+      ['本町', 2, [[100, 8], [192, 20], [178, 94], [136, 112], [94, 82]], [142, 58]],
+      ['東町', 1, [[192, 20], [290, 30], [284, 104], [178, 94]], [236, 64]],
+      ['西浜', 3, [[14, 100], [94, 82], [136, 112], [112, 190], [26, 184]], [74, 142]],
+      ['南町', 4, [[136, 112], [178, 94], [214, 98], [204, 182], [112, 190]], [164, 148]],
+      ['丘町', 0, [[214, 98], [284, 104], [278, 186], [204, 182]], [246, 144]],
+    ];
+    const FILLS = {
+      color: ['色だけ', '画面では分かれて見える。白黒にすると、次の図のようになる。'],
+      gray: ['色だけを白黒にしたもの', '明るさが近い色は区別できない。明るさに差を付けた配色なら、模様がなくても改善する。'],
+      both: ['色と模様', '白黒になっても模様が残る。'],
+      mono: ['白黒の模様', '白黒の印刷だけで使うなら、色は要らない。'],
+    };
+
+    // ---------- 塗り ----------
+    const n = (v) => Number(v.toFixed(2));
+    const channel = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    const mix = (hex, t) => `rgb(${channel(hex).map((c) => Math.round(c + (255 - c) * t)).join()})`;
+    const gray = (hex) => {
+      const [r, g, b] = channel(hex).map((c) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4));
+      const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      const v = Math.round(255 * (y <= 0.0031308 ? 12.92 * y : 1.055 * y ** (1 / 2.4) - 0.055));
+      return `rgb(${v},${v},${v})`;
+    };
+    /** 模様の線と円に使う色（ink）と、地の色（paper）。 */
+    const paint = (fill, k) => ({
+      both: { ink: KINDS[k].color, paper: mix(KINDS[k].color, 0.86) },
+      mono: { ink: '#111', paper: '#fff' },
+      dark: { ink: '#fff', paper: '#26323d' },
+    })[fill];
+
+    const rect = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+    const circle = (cx, cy, r) => Array.from({ length: 60 }, (_, i) => [cx + r * Math.cos(i * Math.PI / 30), cy + r * Math.sin(i * Math.PI / 30)]);
+    const path = (points) => `M${points.map(([x, y]) => `${n(x)} ${n(y)}`).join('L')}Z`;
+    const box = (points) => {
+      const xs = points.map((p) => p[0]), ys = points.map((p) => p[1]);
+      return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+    };
+
+    /** ax + by = c の直線のうち、多角形の内側にある部分。辺との交点を並べて2つずつ組にする（へこんだ形でも、はみ出さない）。 */
+    function inside(points, a, b, c) {
+      const hits = [];
+      points.forEach((p, i) => {
+        const q = points[(i + 1) % points.length];
+        const dp = a * p[0] + b * p[1] - c, dq = a * q[0] + b * q[1] - c;
+        if ((dp < 0) === (dq < 0)) return;
+        const t = dp / (dp - dq);
+        hits.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
+      });
+      hits.sort((p, q) => (p[0] - q[0]) * b - (p[1] - q[1]) * a);
+      let d = '';
+      for (let i = 0; i + 1 < hits.length; i += 2) d += `M${n(hits[i][0])} ${n(hits[i][1])}L${n(hits[i + 1][0])} ${n(hits[i + 1][1])}`;
+      return d;
+    }
+    /** 円がまるごと多角形に入るか。 */
+    function holds(points, x, y, r) {
+      let within = false;
+      for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+        const [x1, y1] = points[i], [x2, y2] = points[j];
+        const t = Math.max(0, Math.min(1, ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / ((x2 - x1) ** 2 + (y2 - y1) ** 2 || 1)));
+        if (Math.hypot(x - x1 - t * (x2 - x1), y - y1 - t * (y2 - y1)) < r) return false;
+        if ((y1 > y) !== (y2 > y) && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1) within = !within;
+      }
+      return within;
+    }
+
+    let serial = 0;
+    /** 1つの区画を塗る。fill: color / gray / both / mono / dark */
+    function area(points, k, fill, { method, gap, line }, edge = 1) {
+      const d = path(points);
+      if (fill === 'color' || fill === 'gray') return `<path d="${d}" fill="${fill === 'gray' ? gray(KINDS[k].color) : KINDS[k].color}" stroke="#fff" stroke-width="1.5"/>`;
+      const { ink, paper } = paint(fill, k);
+      const outline = `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${edge}"/>`;
+      if (k < 2) return `<path d="${d}" fill="${k ? ink : paper}"/>${outline}`;
+      const { x0, x1, y0, y1 } = box(points);
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; // 狭い区画にも模様が入るよう、区画の中央にそろえる
+      const step = k === 2 ? gap * Math.SQRT2 : gap;
+
+      if (method === 'pattern') {
+        const id = `p${serial += 1}`, h = step / 2;
+        const tile = [, , `<path d="M0 ${step}L${step} 0M${-h} ${h}L${h} ${-h}M${h} ${step + h}L${step + h} ${h}" stroke="${ink}" stroke-width="${line}"/>`,
+          `<circle cx="${h}" cy="${h}" r="${line}" fill="${ink}"/>`,
+          `<path d="M${h} 0V${step}M0 ${h}H${step}" stroke="${ink}" stroke-width="${line}"/>`][k];
+        const shift = k === 2 ? 0 : h;
+        return `<pattern id="${id}" x="${n(cx - shift)}" y="${n(cy - shift)}" width="${step}" height="${step}" patternUnits="userSpaceOnUse">${tile}</pattern><path d="${d}" fill="${paper}"/><path d="${d}" fill="url(#${id})"/>${outline}`;
+      }
+      let marks = '';
+      const from = (size) => -Math.ceil(size / 2 / step), to = (size) => Math.ceil(size / 2 / step);
+      const w = x1 - x0, hgt = y1 - y0;
+      if (k === 2) for (let i = from(w + hgt); i <= to(w + hgt); i += 1) marks += inside(points, 1, 1, cx + cy + i * step);
+      if (k === 4) {
+        for (let i = from(w); i <= to(w); i += 1) marks += inside(points, 1, 0, cx + i * step);
+        for (let i = from(hgt); i <= to(hgt); i += 1) marks += inside(points, 0, 1, cy + i * step);
+      }
+      if (k === 3) {
+        for (let i = from(w); i <= to(w); i += 1) for (let j = from(hgt); j <= to(hgt); j += 1) {
+          const x = cx + i * step, y = cy + j * step;
+          if (holds(points, x, y, line)) marks += `<circle cx="${n(x)}" cy="${n(y)}" r="${line}"/>`;
+        }
+        marks = `<g fill="${ink}">${marks}</g>`;
+      } else marks = `<path d="${marks}" fill="none" stroke="${ink}" stroke-width="${line}"/>`;
+      return `<path d="${d}" fill="${paper}"/>${marks}${outline}`;
+    }
+
+    // ---------- 図 ----------
+    const text = (x, y, body, cls = '', anchor = 'middle') => `<text x="${n(x)}" y="${n(y)}" class="${cls}" text-anchor="${anchor}">${body}</text>`;
+    const svg = (w, h, label, body, { fixed = false, scale = 1 } = {}) =>
+      `<svg viewBox="0 0 ${w} ${h}" ${fixed ? `class="fixed" width="${w * scale}" height="${h * scale}"` : ''} role="img" aria-label="${label}">${body}</svg>`;
+    const legend = (fill, o) => `<ul class="legend">${KINDS.map((kind, k) => `<li><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">${area(rect(1, 1, 26, 26), k, fill, o)}</svg>${kind.name}</li>`).join('')}</ul>`;
+
+    const CHARTS = {
+      stacked: {
+        note: '3つの課への問い合わせ300件を、方法ごとに分けたものです。同じ分類が離れた場所に出るので、凡例と結び付ける手掛かりが要ります。',
+        label: `課ごとの問い合わせ方法。${DIVISIONS.map(([name, v]) => `${name}：${v.map((x, k) => `${KINDS[k].name}${x}件`).join('、')}`).join('。')}`,
+        draw(fill, o, size) {
+          let body = '';
+          DIVISIONS.forEach(([name, values], row) => {
+            const y = 24 + row * 54;
+            let x = 0;
+            let front = '';
+            values.forEach((v, k) => {
+              const w = v * 3;
+              body += area(rect(x + 0.5, y, w, 32), k, fill, o);
+              if (!row) front += text(x + w / 2, y - 7, KINDS[k].short);
+              front += text(x + w / 2, y + 21, v, 'num on');
+              x += w;
+            });
+            body += `${front}${text(0, y + 46, `${name}（100件）`, '', 'start')}`;
+          });
+          return svg(301, 184, this.label, body, size);
+        },
+      },
+      map: {
+        note: '架空の6地区を、最も多い問い合わせ方法で塗り分けたものです。隣り合う区画の境目と、離れた地区が同じ分類かどうかを見ます。',
+        label: `地区ごとに最も多い問い合わせ方法。${DISTRICTS.map(([name, k]) => `${name}：${KINDS[k].name}`).join('、')}`,
+        draw(fill, o, size) {
+          const shapes = DISTRICTS.map(([, k, points]) => area(points, k, fill, o, 1.8)).join('');
+          const names = DISTRICTS.map(([name, k, , [x, y]]) => text(x, y, name, 'num on') + text(x, y + 15, KINDS[k].short, 'on')).join('');
+          return svg(301, 198, this.label, shapes + names, size);
+        },
+      },
+      bar: {
+        note: '問い合わせ300件の合計です。棒ごとに名前と値を書けるので、色も模様も本当は要りません。4つとも同じように読めることを確かめてください。',
+        label: `問い合わせ方法ごとの件数。${KINDS.map((kind, k) => `${kind.name}${TOTALS[k]}件`).join('、')}`,
+        draw(fill, o, size) {
+          const body = TOTALS.map((v, k) => {
+            const x = 8 + k * 60, h = v * 1.7;
+            return area(rect(x, 160 - h, 44, h), k, fill, o) + text(x + 22, 153 - h, `${v}件`, 'num') + text(x + 22, 177, KINDS[k].name);
+          }).join('');
+          return svg(301, 184, this.label, `${body}<path d="M0 160H301" stroke="#1f1f1f"/>`, size);
+        },
+      },
+    };
+
+    const WIDTHS = [48, 32, 20, 12, 6];
+    const narrow = (fill, o) => {
+      let body = '';
+      [2, 3, 4].forEach((k, row) => {
+        let x = 44;
+        const y = 18 + row * 40;
+        body += text(0, y + 20, KINDS[k].mark, '', 'start');
+        WIDTHS.forEach((w) => {
+          body += area(rect(x, y, w, 30), k, fill, o);
+          if (!row) body += text(x + w / 2, 12, w);
+          x += w + 22;
+        });
+      });
+      return svg(260, 136, '幅48、32、20、12、6pxの区画に、斜線、点、格子を入れた見本', body, { fixed: true });
+    };
+    const swatches = (fill, o, scale = 1) => svg(301, 40, '無地、ベタ、斜線、点、格子の見本', KINDS.map((_, k) => area(rect(1 + k * 61, 1, 54, 38), k, fill, o)).join(''), { fixed: true, scale });
+    const shrink = (fill, o) => [[1, '100%'], [0.5, '50%'], [0.25, '25%']].map(([s, name]) => `<p>${name}</p>${swatches(fill, o, s)}`).join('');
+    const ground = (o) => svg(301, 64, '濃い地に白い線で描いた、無地、ベタ、斜線、点、格子の見本',
+      `<rect width="301" height="64" fill="#26323d"/>${KINDS.map((kind, k) => area(rect(7 + k * 59, 8, 50, 30), k, 'dark', o)).join('')}<g style="--c:#fff">${KINDS.map((kind, k) => `<text x="${32 + k * 59}" y="55" text-anchor="middle" style="fill:#fff">${kind.mark}</text>`).join('')}</g>`, { fixed: true });
+    /** 斜線と格子の円を重ねる。重なりを塗り直さず両方の線を見せると、別の模様に見える。 */
+    const overlap = (fill, o) => {
+      const open = (points, k) => area(points, k, fill, o).replace(/^<path[^>]*\/>/, '');
+      const pair = (x, front) => area(circle(x + 48, 52, 40), 2, fill, o) + front(circle(x + 92, 52, 40), 4);
+      const a = pair(0, (p, k) => open(p, k).replace(/<path d="[^"]*" fill="rgb[^"]*"\/>|<path d="[^"]*" fill="#fff"\/>/, ''));
+      const b = pair(150, (p, k) => area(p, k, fill, o));
+      return svg(301, 118, '斜線の円と格子の円の重なり。左は両方の線が見え、右は手前の面だけが見える', `${a}${b}${text(70, 112, '線が重なる')}${text(220, 112, '手前だけ見せる')}`, { fixed: true });
+    };
+
+    function lineChart() {
+      const series = [['電子申請', [30, 38, 45, 58, 66, 70], '', (x, y) => `<circle cx="${x}" cy="${y}" r="4" fill="#111"/>`],
+        ['窓口', [72, 70, 64, 60, 52, 48], '7 4', (x, y) => `<rect x="${x - 4}" y="${y - 4}" width="8" height="8" fill="#fff" stroke="#111" stroke-width="1.5"/>`],
+        ['郵送', [20, 19, 18, 16, 15, 12], '2 4', (x, y) => `<path d="M${x} ${y - 5}l5 9h-10z" fill="#111"/>`]];
+      const X = (i) => 20 + i * 44, Y = (v) => 168 - v * 1.9;
+      const body = series.map(([name, v, dash, dot]) => `<path d="M${v.map((a, i) => `${X(i)} ${n(Y(a))}`).join('L')}" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="${dash}"/>${v.map((a, i) => dot(X(i), n(Y(a)))).join('')}${text(X(5) + 10, Y(v[5]) + 4, `${name} ${v[5]}件`, 'num', 'start')}`).join('');
+      return svg(340, 196, `月ごとの問い合わせ件数。${series.map(([name, v]) => `${name}：${v.join('、')}件`).join('。')}`,
+        `<path d="M8 168H262" stroke="#767676"/>${[4, 5, 6, 7, 8, 9].map((m, i) => text(X(i), 186, `${m}月`)).join('')}${body}`);
+    }
+    const plainBars = () => svg(340, 168, CHARTS.bar.label, TOTALS.map((v, k) => `${text(0, 24 + k * 32, KINDS[k].name, '', 'start')}<rect x="64" y="${10 + k * 32}" width="${v * 2.6}" height="20" fill="#444"/>${text(70 + v * 2.6, 24 + k * 32, `${v}件`, 'num', 'start')}`).join(''));
+
+    // ---------- 表示 ----------
+    const card = (title, note, body) => `<figure class="card"><figcaption><h3>${title}</h3>${note ? `<p>${note}</p>` : ''}</figcaption>${body}</figure>`;
+    const METHOD = { lines: '実線と円', pattern: 'SVGのpattern' };
+    const mm = (px) => `${px}px（約${(px * 25.4 / 96).toFixed(1)}mm）`;
+
+    function render() {
+      const form = new FormData($('controls'));
+      const o = { method: form.get('method'), gap: Number(form.get('gap')), line: Number(form.get('line')) };
+      const chart = CHARTS[form.get('chart')];
+      serial = 0;
+      $('chartNote').textContent = chart.note;
+      $('fills').innerHTML = Object.entries(FILLS).map(([fill, [title, note]]) => card(title, note, chart.draw(fill, o) + (chart === CHARTS.bar ? '' : legend(fill, o)))).join('');
+      $('hard').innerHTML = card('狭い区画', '数字は区画の幅（px）。', narrow('mono', o))
+        + card('縮小', '縮めると線の太さと間隔も縮む。', shrink('mono', o))
+        + card('重なり', '線をそのまま重ねると、別の模様に見える。', overlap('mono', o))
+        + card('濃い地', '白い線で描く。インクを多く使い、細い線はつぶれやすい。', ground(o));
+      $('methods').innerHTML = Object.keys(METHOD).map((method) => card(METHOD[method], method === 'lines' ? '区画の内側だけに、線と円を1本ずつ描く。' : '小さな1枚を繰り返して塗る。書くのは簡単。', swatches('mono', { ...o, method }))).join('');
+      $('plain').innerHTML = card('折れ線', '線の種類、点の形、端の名前で分かれるので、面の模様は要らない。', lineChart()) + card('1つの系列の棒', '名前と値があれば、1色で足りる。', plainBars());
+
+      const condition = `間隔 ${mm(o.gap)}、線の太さ ${mm(o.line)}、図の描き方 ${METHOD[o.method]}。倍率100%のときの寸法。`;
+      $('sheet1').innerHTML = `<h3>図表の模様 印刷見本 1／2　白黒の模様</h3><p>${condition}データは架空。</p>${legend('mono', o)}
+        <div class="pair"><div><h4>課ごとの問い合わせ方法（件）</h4>${CHARTS.stacked.draw('mono', o, { fixed: true })}</div><div><h4>地区ごとに最も多い方法</h4>${CHARTS.map.draw('mono', o, { fixed: true })}</div></div>
+        <h4>同じ図を、色と模様で描いたもの</h4>${legend('both', o)}
+        <div class="pair"><div>${CHARTS.stacked.draw('both', o, { fixed: true })}</div><div>${CHARTS.map.draw('both', o, { fixed: true })}</div></div>
+        <h4>同じ図を、色だけで描いたもの（白黒で刷ると区別しにくい例）</h4>${legend('color', o)}
+        <div class="pair"><div>${CHARTS.stacked.draw('color', o, { fixed: true })}</div><div>${CHARTS.map.draw('color', o, { fixed: true })}</div></div>`;
+      $('sheet2').innerHTML = `<h3>図表の模様 印刷見本 2／2　描き方と条件</h3><p>${condition}</p>
+        <div class="pair">${Object.keys(METHOD).map((method) => `<div><h4>描き方：${METHOD[method]}</h4>${swatches('mono', { ...o, method })}<div style="height:8px"></div>${narrow('mono', { ...o, method })}</div>`).join('')}</div>
+        <div class="pair"><div><h4>縮小（100%、50%、25%）</h4>${[1, 0.5, 0.25].map((s) => `${swatches('mono', o, s)}<div style="height:6px"></div>`).join('')}</div><div><h4>濃い地</h4>${ground(o)}</div></div>
+        <div class="pair"><div><h4>重なり</h4>${overlap('mono', o)}</div><div><h4>模様の要らない例</h4>${lineChart()}</div></div>
+        <h4>確かめた結果（手書き用）</h4>
+        <table><tr><th>機器・用紙</th><td style="width:38%"></td><th>倍率・濃度</th><td style="width:24%"></td></tr>
+        <tr><th>見分けられなかった模様</th><td></td><th>コピー後の変化</th><td></td></tr></table>`;
+    }
+    $('controls').addEventListener('change', render);
+    $('print').addEventListener('click', () => window.print());
+    render();
+  </script>
+</body>
+</html>

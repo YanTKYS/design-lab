@@ -110,6 +110,10 @@ h2 {
   grid-row: span 2;
 }
 
+.entries--lab {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .entry {
   position: relative;
 }
@@ -226,9 +230,10 @@ h3 a:focus-visible::after {
     font-size: 17px;
   }
 
-  /* 5つの入口が早く見つかるよう、図版を左に小さく置く */
+  /* 6つの入口が早く見つかるよう、図版を左に小さく置く */
   .entries,
-  .entries--compare {
+  .entries--compare,
+  .entries--lab {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     padding-bottom: 24px;

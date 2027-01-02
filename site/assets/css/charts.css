@@ -227,3 +227,46 @@
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
+
+/* ---------- 印刷 ---------- */
+
+/* 棒・区画・凡例は背景色だけで描いているため、ブラウザの既定（背景のグラフィックなし）では消える。
+   図表の要素に限って色を残す。ページ全体の背景は、利用者の印刷設定に任せる。
+   背景色で描く図表の部品を増やしたら、ここにも足す（tests/e2e/chart-print.spec.mjs が漏れを検出する）。 */
+@media print {
+  .chart-columns__bar,
+  .chart-hbars__track,
+  .chart-stacked,
+  .ax-progress,
+  .cds-swatch,
+  .dads-swatch,
+  .usa-swatch,
+  .fui-statuses__icon,
+  .gvk-bar,
+  .ot-hbars__bar,
+  .hd-cols__bar,
+  .hd-mini,
+  .jd-cols__bar,
+  .jd-mini,
+  .kd-chart__stem,
+  .kd-chart__dot,
+  .kd-mini,
+  .ld-ticks,
+  .db-bar-area {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 1つの図表を、ページの境目で分けない */
+  .chart-columns,
+  .chart-hbars__item,
+  .chart-stacked,
+  .chart-donut,
+  .chart-line,
+  .hd-cols,
+  .jd-cols,
+  .kd-chart,
+  .db-chart-paper {
+    break-inside: avoid;
+  }
+}

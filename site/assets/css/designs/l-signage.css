@@ -374,3 +374,10 @@
   .ds-l-signage .ll-table tr.is-open td { border-top: 2px solid Highlight; border-bottom: 2px solid Highlight; }
   .ds-l-signage :is(.ld-kpi--pending, .ld-group--pending .ld-group__label, .ls-now) { border: 2px solid Highlight; }
 }
+
+/* 印刷：地色が刷られないと、淡い点灯の色は白い紙で読めず、消灯のほうが濃く見える。
+   目盛りとドット文字にだけ盤面の地色を敷き、背景のグラフィックの有無によらず同じ見え方にする */
+@media print {
+  .ds-l-signage .ld-ticks { padding: 2px; background: var(--ls-ground); }
+  .ds-l-signage .ld-kpi:not(.ld-kpi--pending) .l-dots { background: var(--ls-ground); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
