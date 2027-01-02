@@ -27,7 +27,7 @@ test('トップの件数が、登録されているデザイン・画面・題�
 
 test('トップと主要ページの相対リンク・読み込み先がそろっている', () => {
   const published = ['LICENSE', 'THIRD_PARTY_NOTICES.md']; // 公開の手順で site/ に足すファイル
-  for (const page of ['', 'compare/', 'utilities/', 'slides/', 'experiments/type-playground/', 'experiments/design-preference/', 'experiments/chart-hatching/']) {
+  for (const page of ['', 'compare/', 'utilities/', 'slides/', 'experiments/type-playground/', 'experiments/design-preference/', 'experiments/chart-hatching/', 'experiments/block-shadow/']) {
     const markup = read(`${page}index.html`).replace(/<script>[\s\S]*?<\/script>/g, '');
     for (const [, target] of markup.matchAll(/(?:href|src)="([^"#]+)"/g)) {
       if (/^(https?:|data:)/.test(target) || published.includes(target)) continue;

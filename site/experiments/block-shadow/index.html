@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20rx=%226%22%20fill=%22%23222%22/%3E%3Crect%20x=%226%22%20y=%228%22%20width=%229%22%20height=%2216%22%20fill=%22%23fff%22/%3E%3Crect%20x=%2217%22%20y=%228%22%20width=%229%22%20height=%2216%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%222%22/%3E%3C/svg%3E" type="image/svg+xml">
+  <title>花ブロックの光と影 — Design Lab</title>
+  <style>
+    :root {
+      --paper: #f6f3ea;
+      --ink: #1d3436;
+      --quiet: #526360;
+      --line: #cbcbbd;
+      --sun: #c54b20;
+      font: 15px/1.65 system-ui, "Hiragino Sans", "Yu Gothic", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; width: min(92%, 1320px); }
+    h1, h2, p, figure, fieldset { margin: 0; }
+    [hidden] { display: none !important; }
+    svg { display: block; max-width: 100%; }
+    :focus-visible, label:has(input:focus-visible) { outline: 3px solid #b93b0c; outline-offset: 4px; }
+    nav {
+      display: flex;
+      gap: 0 14px;
+      flex-wrap: wrap;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+    nav > * { padding: 2px 0; }
+    a { color: inherit; text-underline-offset: 3px; }
+    [aria-current] { font-weight: bold; }
+    main { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+    .intro { padding-block: 24px; }
+    .location { display: flex; gap: 12px; align-items: center; font-size: 12px; font-weight: 600; letter-spacing: .08em; }
+    h1 { font: 600 clamp(32px, 3.5vw, 54px)/1.35 "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif; letter-spacing: .08em; margin: 4px 0 6px; }
+    .intro p:last-child { color: var(--quiet); }
+    .diagram { display: flex; gap: 24px; align-items: center; }
+    .diagram svg { width: 238px; }
+    .facts { font-size: 13px; color: var(--quiet); }
+    .facts div { display: flex; gap: 14px; align-items: baseline; justify-content: space-between; }
+    .facts b { font: 500 22px/1.55 Georgia, serif; color: var(--ink); }
+    .controls, .compare, .caption, footer { grid-column: 1/-1; }
+    .controls {
+      display: grid;
+      grid-template-columns: auto auto auto minmax(250px, 1fr);
+      gap: 22px;
+      border-block: 1px solid var(--line);
+      padding: 16px 0 19px;
+    }
+    fieldset { border: 0; padding: 0; min-width: 0; }
+    legend, .time label { padding: 0; font-size: 13px; font-weight: bold; margin-bottom: 7px; }
+    .options { display: flex; gap: 4px; }
+    .options label {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 clamp(9px, 1vw, 16px);
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+    }
+    .options input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .options label:hover { border-color: var(--ink); }
+    .options label:has(:checked) { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+    .options small { font-size: 12px; }
+    .options svg { fill: currentColor; width: 16px; height: 16px; }
+    .time { min-width: 0; }
+    .time label { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px; }
+    output { font: 600 24px/1 ui-monospace, monospace; color: #ab3e19; }
+    #time { width: 100%; cursor: pointer; margin: 0; display: block; height: 26px; accent-color: var(--sun); }
+    .ticks { display: flex; justify-content: space-between; color: var(--quiet); font-size: 11px; line-height: 1.2; }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+    figcaption { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+    h2 { font-size: 18px; letter-spacing: .04em; }
+    .size { color: var(--quiet); font-size: 13px; }
+    .state { margin-left: auto; font-size: 13px; font-weight: 600; }
+    .state[data-state=lit] { color: #a43a16; }
+    .floor { width: 100%; background: #142c34; }
+    .caption { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 20px; padding: 12px 0 20px; font-size: 13px; color: var(--quiet); }
+    .caption span { display: inline-flex; gap: 7px; align-items: center; }
+    .caption span::before { content: ""; width: 12px; height: 12px; background: #193741; }
+    .caption span:first-child::before { background: #ffe3a0; border: 1px solid #c28b45; }
+    .caption p { margin-left: auto; }
+    footer { border-top: 1px solid var(--line); padding: 18px 0 38px; font-size: 14px; }
+    footer p { margin-top: 6px; color: var(--quiet); }
+    summary { font-weight: bold; cursor: pointer; }
+    @media (max-width: 1110px) {
+      .controls { grid-template-columns: auto auto auto; gap: 14px; }
+      .time { grid-column: 1/-1; }
+      .diagram { gap: 10px; }
+      .diagram svg { width: 194px; }
+      .intro p:last-child { font-size: 14px; }
+    }
+    @media (max-width: 850px) {
+      body { width: 94%; }
+      main { grid-template-columns: minmax(0, 1fr); }
+      nav { gap: 0 6px; font-size: 11px; }
+      .wide { display: none; }
+      .intro { padding: 18px 0 12px; }
+      .diagram { justify-content: space-between; gap: 4px; margin-bottom: 12px; }
+      .diagram svg { width: min(55%, 216px); }
+      .facts b { font-size: 18px; }
+      .facts div { gap: 6px; }
+      .controls { grid-template-columns: 3fr 2fr; padding-block: 12px; }
+      .seasons { grid-column: 1/-1; }
+      .options label { padding: 0 5px; gap: 4px; }
+      .compare { margin-top: 15px; gap: 14px; }
+      .caption p { margin-left: 0; }
+    }
+    @media (max-width: 650px) {
+      .compare { grid-template-columns: minmax(0, 1fr); }
+      .location { font-size: 11px; letter-spacing: .02em; gap: 6px; }
+      h1 { font-size: 28px; }
+      h2 { font-size: 16px; }
+      .options label { font-size: 13px; }
+      .options svg { width: 12px; }
+      .controls { gap: 9px; }
+      legend { margin-bottom: 4px; }
+      figcaption { margin-bottom: 5px; }
+      .facts { font-size: 11px; }
+    }
+    @media (forced-colors: active) {
+      .options label:has(:checked) { border: 3px solid Highlight; }
+      .floor, .diagram svg { forced-color-adjust: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Design Lab 内の移動" id="site" hidden>
+    <a href="../../">←<span class="wide"> Design Lab</span> トップ</a>
+    <a href="../../compare/">業務<span class="wide">画面</span></a>
+    <a href="../../utilities/">ユーティリティ</a>
+    <a href="../../slides/">スライド</a>
+    <a href="../../experiments/type-playground/">書体<span class="wide">と文様</span></a>
+    <a href="../../experiments/design-preference/"><span class="wide">デザインの</span>好み</a>
+    <a href="../../experiments/chart-hatching/">図表<span class="wide">の模様</span></a>
+    <span aria-current="page"><span class="wide">花ブロックの</span>光と影</span>
+  </nav>
+  <main>
+    <div class="intro">
+      <p class="location">
+        <svg width="38" height="24" viewBox="0 0 38 24" aria-hidden="true">
+          <path fill="#c54b20" d="M5 15a14 14 0 0 1 28 0Z"/>
+          <path stroke="currentColor" stroke-width="1.5" d="M0 18h38M7 22h24"/>
+        </svg>
+        那覇付近　北緯26.21° 東経127.68°　JST
+      </p>
+      <h1>花ブロックの光と影</h1>
+      <p>時刻を動かし、壁の厚みで変わる床の光を見比べてください。</p>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 236 112" role="img" aria-label="左は上から見た太陽と壁の向き、右は壁に垂直な断面。壁の内側に床があります。">
+        <g stroke="#89928a" fill="none">
+          <circle cx="48" cy="60" r="39"/>
+          <path d="M9 60h78M48 21v78" stroke-dasharray="2 3"/>
+        </g>
+        <g fill="currentColor" text-anchor="middle" font-size="12"><text x="48" y="15">北</text></g>
+        <g id="plan">
+          <rect x="23" y="60" width="50" height="22" fill="#d4dbd3"/>
+          <path stroke="currentColor" stroke-width="5" d="M20 60h56"/>
+        </g>
+        <g id="bearing">
+          <path stroke="#bc461e" stroke-width="1.8" d="M48 27v26m-4-5 4 6 4-6" fill="none"/>
+          <circle cx="48" cy="21" r="6" fill="#c54b20"/>
+        </g>
+        <path stroke="currentColor" stroke-width="3" d="M160 10v25m0 22v31h72" fill="none"/>
+        <path id="section" stroke="#c54b20" stroke-width="2" fill="none"/>
+        <circle id="disk" r="7" fill="#c54b20"/>
+        <g font-size="12" fill="currentColor"><text x="170" y="23">壁</text><text x="191" y="105">床</text></g>
+      </svg>
+      <div class="facts">
+        <div>太陽高度 <b id="alt"></b></div>
+        <div>方位角 <b id="az"></b></div>
+      </div>
+    </div>
+    <form class="controls" autocomplete="off">
+      <fieldset class="seasons">
+        <legend>季節（2026年）</legend>
+        <div class="options">
+          <label><input type="radio" name="date" value="03-20">春分 <small>3/20</small></label>
+          <label><input type="radio" name="date" value="06-21">夏至 <small>6/21</small></label>
+          <label><input type="radio" name="date" value="12-22" checked>冬至 <small>12/22</small></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>開口の形</legend>
+        <div class="options">
+          <label><input type="radio" name="shape" value="circle" checked><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/></svg>円</label>
+          <label><input type="radio" name="shape" value="cross"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 0h6v5h5v6h-5v5H5v-5H0V5h5Z"/></svg>十字</label>
+          <label><input type="radio" name="shape" value="square"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14"/></svg>四角</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>壁の外向き</legend>
+        <div class="options">
+          <label><input type="radio" name="face" value="180" checked>南向き</label>
+          <label><input type="radio" name="face" value="270">西向き</label>
+        </div>
+      </fieldset>
+      <div class="time">
+        <label for="time">時刻（JST）<output id="clock" for="time"></output></label>
+        <input type="range" id="time" min="0" max="1439" value="820" step="1">
+        <div class="ticks" aria-hidden="true"><span>0時</span><span>6時</span><span>12時</span><span>18時</span><span>24時</span></div>
+      </div>
+    </form>
+    <div class="compare">
+      <figure>
+        <figcaption><h2>厚みなし</h2><span class="size">0 mm</span><span class="state" role="status"></span></figcaption>
+        <svg class="floor" viewBox="-1800 0 3600 2100" role="img"></svg>
+      </figure>
+      <figure>
+        <figcaption><h2>厚みあり</h2><span class="size">100 mm</span><span class="state" role="status"></span></figcaption>
+        <svg class="floor" viewBox="-1800 0 3600 2100" role="img"></svg>
+      </figure>
+    </div>
+    <div class="caption">
+      <span>直射光</span><span>影</span><p>床を真上から見た図。上端が壁。幅3.6 m × 奥行き2.1 m。</p>
+    </div>
+    <footer>
+      <details>
+        <summary>光の読み方と実験の条件</summary>
+        <p>沖縄の花ブロックに着想を得た仮想の壁です。高さ1.6 m、幅2.56 m、32 cm角のブロックを横8列・縦5段に並べました。穴は直径または一辺23 cm、十字の腕の幅は10 cmです。厚みは外側に加えます。</p>
+        <p>壁の向きは屋外側の面が向く方位です。方位角は北0°から東90°へ時計回り。模式図の円は平面、右の断面は壁に沿う方向の成分を省いた光の傾きです。太陽の中心が地平線より上で壁の外側にあるときだけ、開口を通る直射光を描きます。</p>
+        <p>「壁で遮光」は穴の途中で全ての光が壁に当たる状態、「表示範囲外」は光が通ってもこの床の範囲に落ちない状態です。夏至の西向きで14時から夕方へ動かすと、違いを観察できます。</p>
+        <p>直射光だけの理想モデルです。大気差・反射・散乱・半影や壁の上と脇からの光は含みません。建築設計、日射遮蔽性能や省エネの評価には使えません。</p>
+      </details>
+    </footer>
+  </main>
+  <script id="model">
+    'use strict';
+    const rad = Math.PI / 180;
+    const R = 115; // 開口の半径・半幅（mm）
+    const arm = 50;
+    const halfWidth = 1800;
+    const depth = 2100;
+
+    // 太陽の視黄経と均時差の近似。JSTの135°子午線と観測地のずれを分で補正する。
+    function sunPosition(date, minute) {
+      const lat = 26.21 * rad;
+      const lon = 127.68;
+      const time = Date.parse('2026-' + date + 'T00:00:00+09:00') + minute * 60000;
+      const t = (time - Date.UTC(2000, 0, 1, 12)) / 86400000 / 36525;
+      const L = (280.46646 + 36000.76983 * t + 0.0003032 * t * t) * rad;
+      const M = (357.52911 + 35999.05029 * t - 0.0001537 * t * t) * rad;
+      const e = 0.016708634 - 0.000042037 * t - 0.0000001267 * t * t;
+      const omega = (125.04 - 1934.136 * t) * rad;
+      const center = (1.914602 - 0.004817 * t) * Math.sin(M)
+        + (0.019993 - 0.000101 * t) * Math.sin(2 * M) + 0.000289 * Math.sin(3 * M);
+      const lambda = L + (center - 0.00569 - 0.00478 * Math.sin(omega)) * rad;
+      const tilt = (23.439291 - 0.0130042 * t + 0.00256 * Math.cos(omega)) * rad;
+      const dec = Math.asin(Math.sin(tilt) * Math.sin(lambda));
+      const y = Math.tan(tilt / 2) ** 2;
+      const equation = 4 / rad * (y * Math.sin(2 * L) - 2 * e * Math.sin(M)
+        + 4 * e * y * Math.sin(M) * Math.cos(2 * L)
+        - 0.5 * y * y * Math.sin(4 * L) - 1.25 * e * e * Math.sin(2 * M));
+      const hour = (minute + 4 * (lon - 135) + equation - 720) * rad / 4;
+      const east = -Math.cos(dec) * Math.sin(hour);
+      const north = Math.cos(lat) * Math.sin(dec) - Math.sin(lat) * Math.cos(dec) * Math.cos(hour);
+      const up = Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(hour);
+      return {
+        alt: Math.atan2(up, Math.hypot(east, north)) / rad,
+        az: (Math.atan2(east, north) / rad + 360) % 360,
+      };
+    }
+
+    // 凸多角形を ax + by <= c の側に切り取る。SVGには床の境界内だけを渡す。
+    function clip(poly, a, b, c) {
+      const out = [];
+      let prev = poly.at(-1);
+      for (const point of poly) {
+        const d = a * prev[0] + b * prev[1] - c;
+        const next = a * point[0] + b * point[1] - c;
+        if ((d > 0) !== (next > 0)) {
+          const t = d / (d - next);
+          out.push(prev.map((v, i) => v + t * (point[i] - v)));
+        }
+        if (next <= 0) out.push(point);
+        prev = point;
+      }
+      return out;
+    }
+
+    function hasArea(poly) {
+      if (poly.length < 3) return false;
+      const [x, y] = poly[0];
+      return poly.some(([u, v], i) => i > 0 &&
+        Math.abs((u - x) * (poly[i - 1][1] - y) - (v - y) * (poly[i - 1][0] - x)) > 1e-8);
+    }
+
+    // 直径が同じ2円の交点から共通部分の円弧だけを標本化。薄いレンズも残す。
+    function lens(dx, dz) {
+      const d = Math.hypot(dx, dz);
+      if (d >= 2 * R) return [];
+      const angle = Math.atan2(-dz, -dx);
+      const span = Math.acos(d / (2 * R));
+      const points = [];
+      for (const side of [0, 1]) {
+        for (let i = 0; i < 48; i++) {
+          const theta = angle + side * Math.PI + (i / 24 - 1) * span;
+          points.push([R * Math.cos(theta) - side * dx, R * Math.sin(theta) - side * dz]);
+        }
+      }
+      return [points];
+    }
+
+    // 内面の点 (x,z) が外面では (x+dx,z+dz)。十字は水平・垂直の長方形の和。
+    function aperture(shape, dx, dz) {
+      if (Math.abs(dx) >= 2 * R || Math.abs(dz) >= 2 * R) return [];
+      if (shape === 'circle') return lens(dx, dz);
+      const parts = shape === 'square' ? [[R, R]] : [[R, arm], [arm, R]];
+      const regions = [];
+      for (const start of parts) {
+        for (const end of parts) {
+          const left = Math.max(-start[0], -end[0] - dx);
+          const right = Math.min(start[0], end[0] - dx);
+          const bottom = Math.max(-start[1], -end[1] - dz);
+          const top = Math.min(start[1], end[1] - dz);
+          if (left >= right || bottom >= top) continue;
+          let poly = [[left, bottom], [right, bottom], [right, top], [left, top]];
+          if (start !== end) {
+            // 腕を移る線分は中央の正方形と交わる必要がある。両端が各腕にあるので
+            // x,z 各軸での重なりは既知。線分の法線方向でも重なる範囲を残す。
+            const bound = arm * (Math.abs(dx) + Math.abs(dz));
+            poly = clip(clip(poly, dz, -dx, bound), -dz, dx, bound);
+          }
+          if (hasArea(poly)) regions.push(poly);
+        }
+      }
+      return regions;
+    }
+
+    // 内面を y=0、室内側を +y、室内から壁を見て右を +x、上を +z とする。
+    function projection({ alt, az }, face, shape, thickness) {
+      if (alt <= 0) return { state: 'night' };
+      const delta = (az - face) * rad;
+      const normal = Math.cos(delta);
+      if (normal <= 1e-10 || alt >= 90) return { state: 'back' };
+      const slope = Math.tan(alt * rad);
+      const dx = thickness * Math.sin(delta) / normal;
+      const dz = thickness * slope / normal;
+      const holes = aperture(shape, dx, dz);
+      if (!holes.length) return { state: 'blocked' };
+
+      // 最下点の水平移動が壁端から床の対角までを超えれば、全て範囲外。
+      if ((160 - R) > slope * Math.hypot(halfWidth + 1280, depth)) return { state: 'outside' };
+      const sideways = -Math.sin(delta) / slope;
+      const inward = normal / slope;
+      const patches = [];
+      for (let row = 0; row < 5; row++) {
+        const cz = row * 320 + 160;
+        for (let col = 0; col < 8; col++) {
+          const cx = col * 320 - 1120;
+          for (const hole of holes) {
+            const projected = hole.map(([x, z]) => [cx + x + (cz + z) * sideways, (cz + z) * inward]);
+            const strip = clip(clip(projected, 1, 0, halfWidth), -1, 0, halfWidth);
+            const floor = clip(strip, 0, 1, depth); // 下端の穴も z > 0 なので y は常に正
+            if (hasArea(floor)) patches.push(floor);
+          }
+        }
+      }
+      return patches.length ? { state: 'lit', patches } : { state: 'outside' };
+    }
+  </script>
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id);
+    $('site').hidden = location.protocol === 'file:' || !/\/experiments\/block-shadow\/(index\.html)?$/.test(location.pathname);
+    const floors = document.querySelectorAll('.floor');
+    const states = {
+      lit: '直射光あり',
+      night: '太陽が地平線以下',
+      back: '外面に日射なし',
+      blocked: '壁で遮光',
+      outside: '表示範囲外',
+    };
+    const notes = {
+      night: '太陽が昇るまで光は届きません',
+      back: '壁の外側に太陽がありません',
+      blocked: '穴の途中で光が遮られます',
+      outside: '光はこの床の外に落ちています',
+    };
+
+    // 目地は600 mm間隔。十字の重なる領域は同じ巻き方向のパスとして一度だけ塗る。
+    floors.forEach((floor, i) => {
+      floor.innerHTML = `
+        <defs>
+          <radialGradient id="shade${i}" cx="53%" cy="15%" r="92%">
+            <stop stop-color="#35535a"/><stop offset="1" stop-color="#102731"/>
+          </radialGradient>
+          <linearGradient id="light${i}" x1="0" y1="0" x2="0" y2="2100" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#fff2bd"/><stop offset="1" stop-color="#ffd58d"/>
+          </linearGradient>
+          <pattern id="tiles${i}" width="600" height="600" patternUnits="userSpaceOnUse">
+            <path d="M0 600V0H600" stroke="#071a25" stroke-width="6" opacity=".45" fill="none"/>
+            <path d="M6 600V6H600" stroke="#fff" stroke-width="3" opacity=".12" fill="none"/>
+          </pattern>
+          <filter id="grain${i}" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency=".17" numOctaves="3" stitchTiles="stitch"/>
+            <feColorMatrix type="saturate" values="0"/>
+          </filter>
+        </defs>
+        <rect x="-1800" width="3600" height="2100" fill="url(#shade${i})"/>
+        <path class="light" fill="url(#light${i})"/>
+        <rect x="-1800" width="3600" height="2100" fill="url(#tiles${i})"/>
+        <rect x="-1800" width="3600" height="2100" filter="url(#grain${i})" opacity=".14"/>
+        <text x="0" y="1080" text-anchor="middle" font-size="124" fill="#fff7df"></text>`;
+    });
+
+    function drawFloor(floor, result, thickness) {
+      const { state, patches = [] } = result;
+      const status = floor.parentElement.querySelector('.state');
+      status.dataset.state = state;
+      status.textContent = states[state];
+      floor.setAttribute('aria-label', `壁厚${thickness} mmの床。${states[state]}`);
+      const path = patches.map(poly => 'M' + poly.map(([x, y]) => x.toFixed(3) + ',' + y.toFixed(3)).join(' ') + 'Z').join('');
+      floor.querySelector('.light').setAttribute('d', path);
+      floor.querySelector('text').textContent = notes[state] || '';
+    }
+
+    function diagram({ alt, az }, face) {
+      $('alt').textContent = alt.toFixed(1) + '°';
+      $('az').textContent = (Number(az.toFixed(1)) % 360).toFixed(1) + '°';
+      $('plan').setAttribute('transform', `rotate(${face} 48 60)`);
+      $('bearing').setAttribute('transform', `rotate(${az} 48 60)`);
+      $('bearing').style.display = alt > 0 ? '' : 'none';
+      const normal = Math.cos((az - face) * rad);
+      const incident = alt > 0 && normal > 1e-10;
+      $('disk').style.display = $('section').style.display = incident ? '' : 'none';
+      if (!incident) return;
+      const angle = Math.atan2(Math.tan(alt * rad), normal);
+      const x = 160 - 36 * Math.cos(angle);
+      const y = 46 - 36 * Math.sin(angle);
+      $('disk').setAttribute('cx', x);
+      $('disk').setAttribute('cy', y);
+      const distance = Math.min(70 / Math.cos(angle), 42 / Math.sin(angle));
+      $('section').setAttribute('d', `M${x},${y}L${160 + distance * Math.cos(angle)},${46 + distance * Math.sin(angle)}`);
+    }
+
+    function update() {
+      const form = document.querySelector('form').elements;
+      const minute = Number($('time').value);
+      const time = [Math.floor(minute / 60), minute % 60].map(n => String(n).padStart(2, '0')).join(':');
+      $('clock').value = time;
+      $('time').setAttribute('aria-valuetext', time + ' JST');
+      const sun = sunPosition(form.date.value, minute);
+      const face = Number(form.face.value);
+      diagram(sun, face);
+      floors.forEach((floor, i) => drawFloor(floor, projection(sun, face, form.shape.value, i * 100), i * 100));
+    }
+    document.querySelector('form').addEventListener('input', update);
+    update();
+  </script>
+</body>
+</html>

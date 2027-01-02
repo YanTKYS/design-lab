@@ -7,11 +7,12 @@ const PAGES = [
   ['experiments/type-playground/', '沖縄の書体と文様を試す', '書体と文様'],
   ['experiments/design-preference/', 'デザインの好みを探る', 'デザインの好み'],
   ['experiments/chart-hatching/', '白黒でも読める図表を試す', '図表の模様'],
+  ['experiments/block-shadow/', '花ブロックの光と影', '花ブロックの光と影'],
 ];
 const siteNav = (page) => page.getByRole('navigation', { name: 'Design Lab 内の移動' });
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 
-test('トップ：6つの入口をキーボードでたどれ、図版が表示され、狭い幅でもはみ出さない', async ({ page }) => {
+test('トップ：7つの入口をキーボードでたどれ、図版が表示され、狭い幅でもはみ出さない', async ({ page }) => {
   await page.goto('');
   await expect(page).toHaveTitle(/^Design Lab/);
   for (const [path, name] of PAGES) {
@@ -115,7 +116,7 @@ test('比較と関係のないパラメータやハッシュだけなら、ト�
   }
 });
 
-for (const [name, path, ready] of [['デザインの好み', 'design-preference', '.pick'], ['図表の模様', 'chart-hatching', '#fills svg']]) {
+for (const [name, path, ready] of [['デザインの好み', 'design-preference', '.pick'], ['図表の模様', 'chart-hatching', '#fills svg'], ['光と影', 'block-shadow', '.floor .light']]) {
   test(`${name}：単体のHTMLとして開いたときは、行き先のない移動リンクを出さない`, async ({ page }) => {
     const file = new URL(`../../site/experiments/${path}/index.html`, import.meta.url);
     await page.goto(file.href);

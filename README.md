@@ -14,6 +14,7 @@
 | [沖縄の書体と文様を試す](https://yantkys.github.io/design-lab/experiments/type-playground/) | 試作した装飾書体に文様・背景・アイコンを合わせて題名を作り、PNGで保存する |
 | [デザインの好みを探る](https://yantkys.github.io/design-lab/experiments/design-preference/) | 見本の選択から、AIに渡す指示文（Markdown）と選択記録（JSON）を作る |
 | [白黒でも読める図表を試す](https://yantkys.github.io/design-lab/experiments/chart-hatching/) | 色と模様の塗り分けを、画面とA4の印刷見本で比べる |
+| [花ブロックの光と影](https://yantkys.github.io/design-lab/experiments/block-shadow/) | 那覇の季節と時刻を変え、開口を通って床に落ちる光を壁の厚み別に比べる |
 
 自治体と申請のデータは架空です。
 
@@ -52,6 +53,10 @@
 ### 白黒でも読める図表（実験）
 
 同じデータを4通りに塗り分け、白黒の印刷で区別できるかを比べられます。[分かったこと・印刷の改善・実機での確認手順](docs/chart-hatching.md)も参照してください。
+
+### 花ブロックの光と影（実験）
+
+円・十字・四角の穴を通る光を、厚みなしと100 mmの壁で見比べます。[単体HTML](site/experiments/block-shadow/index.html)を保存して開くこともできます。[研究記録](docs/block-shadow/README.md)に季節ごとの図、太陽位置と投影の検証、限界をまとめました。
 
 ## 業務画面の比較を使う
 

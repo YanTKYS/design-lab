@@ -111,7 +111,7 @@ h2 {
 }
 
 .entries--lab {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .entry {
@@ -201,6 +201,12 @@ h3 a:focus-visible::after {
   display: inline-block;
   padding: 4px 0;
   color: var(--fg);
+}
+
+@media (min-width: 761px) and (max-width: 1040px) {
+  .entries--lab {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 760px) {

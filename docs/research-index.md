@@ -30,6 +30,10 @@ GitHub Pages の公開対象は `site/` です。以下の「試作」はブラ�
 
 [白黒でも読める図表の実験](https://yantkys.github.io/design-lab/experiments/chart-hatching/)で、色と模様の塗り分けを比べられます。[研究記録](chart-hatching.md)に、模様が要る図と要らない図、描き方による印刷の違い、ダッシュボードの印刷の改善をまとめています。
 
+## 光と影
+
+[花ブロックの光と影](https://yantkys.github.io/design-lab/experiments/block-shadow/)では、太陽の位置と開口の形・厚みが床の光をどう変えるかを試せます。[研究記録](block-shadow/README.md)に、夏至の西壁を含む観察例と計算の検証をまとめました。
+
 ## 探索案と現在の採用状況
 
 | 探索案 | 比較サイトでの扱い | 設計資料・試作 |
