@@ -57,7 +57,7 @@ async function expectEmpty(page, index = 0) {
 test.describe('各デザインの入力フォーム', () => {
   for (const id of DESIGNS) {
     test(`${id}: 全項目をラベルから入力でき、確認→修正→完了まで進める`, async ({ page }) => {
-      await page.goto(`?design=${id}&screen=form`);
+      await page.goto(`compare/?design=${id}&screen=form`);
       const p = pane(page);
       await expect(p).toHaveAttribute('data-design', id);
       await expect(page.locator('#lab-screen')).toHaveValue('form');
@@ -103,7 +103,7 @@ test.describe('各デザインの入力フォーム', () => {
     });
 
     test(`${id}: 空のまま送信すると必須エラーを表示し、デザインごとの方法でフォーカスを移す`, async ({ page }) => {
-      await page.goto(`?design=${id}&screen=form`);
+      await page.goto(`compare/?design=${id}&screen=form`);
       const p = pane(page);
       await expect(invalid(page)).toHaveCount(0);
       await submitButton(page).click();
@@ -128,7 +128,7 @@ test.describe('各デザインの入力フォーム', () => {
     });
 
     test(`${id}: 形式エラー（ふりがな・メール・電話）と未同意を検出し、修正すると消える`, async ({ page }) => {
-      await page.goto(`?design=${id}&screen=form`);
+      await page.goto(`compare/?design=${id}&screen=form`);
       const p = pane(page);
       await fillAll(page, 0, { ...INPUT, kana: 'ヤマダ タロウ', email: 'taro#example.com', phone: '03-12' });
       await field(page, 'agree').uncheck();
@@ -152,7 +152,7 @@ test.describe('各デザインの入力フォーム', () => {
     });
 
     test(`${id}: Enter キーで送信でき、エラー後に修正して確認へ進める`, async ({ page }) => {
-      await page.goto(`?design=${id}&screen=form`);
+      await page.goto(`compare/?design=${id}&screen=form`);
       const p = pane(page);
       await field(page, 'name').focus();
       await page.keyboard.press('Enter');
@@ -165,7 +165,7 @@ test.describe('各デザインの入力フォーム', () => {
     });
 
     test(`${id}: 共有バーの入力例・エラーを再現・クリア`, async ({ page }) => {
-      await page.goto(`?design=${id}&screen=form`);
+      await page.goto(`compare/?design=${id}&screen=form`);
       await page.getByRole('button', { name: '入力例' }).click();
       await expect(field(page, 'name')).toHaveValue('桜井 はるか');
       await expect(field(page, 'agree')).toBeChecked();
@@ -189,7 +189,7 @@ test.describe('各デザインの入力フォーム', () => {
     });
 
     test(`${id}: キャンセルで一覧へ戻っても入力内容は保持される`, async ({ page }) => {
-      await page.goto(`?design=${id}&screen=form`);
+      await page.goto(`compare/?design=${id}&screen=form`);
       const p = pane(page);
       await fillAll(page);
       await p.locator('[data-action="nav"][data-target="applications"]').first().click();
@@ -203,7 +203,7 @@ test.describe('各デザインの入力フォーム', () => {
 
 test.describe('画面の切り替えと URL', () => {
   test('画面セレクターで切り替えても、デザイン・表示モード・幅・一覧の条件を維持する', async ({ page }) => {
-    await page.goto('?mode=compare&left=carbon&right=govuk&width=1280&q=%E9%81%93%E8%B7%AF&status=approved&sort=id&order=asc');
+    await page.goto('compare/?mode=compare&left=carbon&right=govuk&width=1280&q=%E9%81%93%E8%B7%AF&status=approved&sort=id&order=asc');
     await expect(pane(page, 0).locator('[data-bind="keyword"]')).toHaveValue('道路');
     await expect(page.locator('#lab-formbar')).toBeHidden();
 
@@ -235,7 +235,7 @@ test.describe('画面の切り替えと URL', () => {
   });
 
   test('URL から画面と比較状態を復元し、再読み込みしてもフォームの入力は持ち越さない', async ({ page }) => {
-    await page.goto('?screen=form&mode=compare&left=uswds&right=plain&width=1024');
+    await page.goto('compare/?screen=form&mode=compare&left=uswds&right=plain&width=1024');
     await expect(page.locator('#lab-screen')).toHaveValue('form');
     await expect(pane(page, 0)).toHaveAttribute('data-design', 'uswds');
     await expect(pane(page, 1)).toHaveAttribute('data-design', 'plain');
@@ -251,14 +251,14 @@ test.describe('画面の切り替えと URL', () => {
   });
 
   test('screen のない既存の URL は従来どおり一覧を表示する', async ({ page }) => {
-    await page.goto('?design=fluent&q=%E4%BF%9D%E8%82%B2&status=reviewing&sort=applicant&order=asc&detail=2026-01016');
+    await page.goto('compare/?design=fluent&q=%E4%BF%9D%E8%82%B2&status=reviewing&sort=applicant&order=asc&detail=2026-01016');
     await expect(page.locator('#lab-screen')).toHaveValue('list');
     await expect(pane(page).locator('[data-bind="keyword"]')).toHaveValue('保育');
     await expect(pane(page).locator('[data-modal]')).toBeVisible();
   });
 
   test('ブラウザの戻る・進む操作で画面が切り替わり、入力内容は残る', async ({ page }) => {
-    await page.goto('?design=govuk');
+    await page.goto('compare/?design=govuk');
     await pane(page).locator('[data-action="new"]').click();
     await field(page, 'name').fill('戻る確認');
     await page.goBack();
@@ -272,7 +272,7 @@ test.describe('画面の切り替えと URL', () => {
 
 test.describe('エラー・確認画面からの移動', () => {
   test('GOV.UK：エラーサマリーのリンクで該当の入力欄へ移動できる', async ({ page }) => {
-    await page.goto('?design=govuk&screen=form');
+    await page.goto('compare/?design=govuk&screen=form');
     await submitButton(page).click();
     const p = pane(page);
     await expect(p.locator('[data-focus="error-summary"]')).toBeFocused();
@@ -283,7 +283,7 @@ test.describe('エラー・確認画面からの移動', () => {
   });
 
   test('GOV.UK：確認画面の「変更」リンクで該当項目の編集へ戻り、入力値を維持する', async ({ page }) => {
-    await page.goto('?design=govuk&screen=form');
+    await page.goto('compare/?design=govuk&screen=form');
     await page.getByRole('button', { name: '入力例' }).click();
     await submitButton(page).click();
     const p = pane(page);
@@ -294,7 +294,7 @@ test.describe('エラー・確認画面からの移動', () => {
   });
 
   test('Fluent：MessageBar の「最初の項目へ」で最初のエラー項目へ移動できる', async ({ page }) => {
-    await page.goto('?design=fluent&screen=form');
+    await page.goto('compare/?design=fluent&screen=form');
     await field(page, 'name').fill('山田 太郎');
     await submitButton(page).click();
     await expect(field(page, 'kana')).toBeFocused();
@@ -304,7 +304,7 @@ test.describe('エラー・確認画面からの移動', () => {
   });
 
   test('フォーム画面では「設計上の特徴」がフォーム用の観点に切り替わる', async ({ page }) => {
-    await page.goto('?design=carbon');
+    await page.goto('compare/?design=carbon');
     await pane(page).locator('summary').click();
     const list = pane(page).locator('.pane__trait-list');
     await expect(list).toBeVisible(); // 開いて読める状態から切り替える（内容が DOM にあるだけでは「開いた」ことにならない）
@@ -318,7 +318,7 @@ test.describe('エラー・確認画面からの移動', () => {
   test('「設計上の特徴」を開いた直後に画面を切り替えても、開いたまま保つ', async ({ page }) => {
     // details の toggle イベントは開閉の後に非同期で届く。開く操作と画面切替を同じタスクで行い、
     // toggle が届く前に再描画しても閉じないことを確かめる（以前は CI で時々ここが閉じていた）。
-    await page.goto('?design=carbon');
+    await page.goto('compare/?design=carbon');
     await page.evaluate(() => {
       document.querySelector('.pane__traits summary').click();
       const screen = document.querySelector('#lab-screen');
@@ -333,7 +333,7 @@ test.describe('エラー・確認画面からの移動', () => {
 
 test.describe('左右比較とデザイン切り替え', () => {
   test('どちらで編集しても左右の入力値が同期する', async ({ page }) => {
-    await page.goto('?screen=form&mode=compare&left=dads&right=carbon');
+    await page.goto('compare/?screen=form&mode=compare&left=dads&right=carbon');
     await field(page, 'name', 0).fill('左で入力');
     await expect(field(page, 'name', 1)).toHaveValue('左で入力');
     await field(page, 'kana', 1).fill('みぎでにゅうりょく');
@@ -352,7 +352,7 @@ test.describe('左右比較とデザイン切り替え', () => {
   });
 
   test('入力エラーの状態と修正が左右で同期し、確認・編集への遷移も共通', async ({ page }) => {
-    await page.goto('?screen=form&mode=compare&left=govuk&right=fluent');
+    await page.goto('compare/?screen=form&mode=compare&left=govuk&right=fluent');
     await submitButton(page, 0).click();
     await expect(invalid(page, 0)).toHaveCount(7);
     await expect(invalid(page, 1)).toHaveCount(7);
@@ -383,7 +383,7 @@ test.describe('左右比較とデザイン切り替え', () => {
   });
 
   test('共有バーの操作は左右の両方に反映され、左右の入れ替えでも値を維持する', async ({ page }) => {
-    await page.goto('?screen=form&mode=compare&left=plain&right=uswds');
+    await page.goto('compare/?screen=form&mode=compare&left=plain&right=uswds');
     await page.getByRole('button', { name: 'エラーを再現' }).click();
     await expect(invalid(page, 0)).toHaveCount(7);
     await expect(invalid(page, 1)).toHaveCount(7);
@@ -401,7 +401,7 @@ test.describe('左右比較とデザイン切り替え', () => {
   });
 
   test('単独表示でデザインを切り替えても、入力値・エラー・確認ステップを維持する', async ({ page }) => {
-    await page.goto('?design=dads&screen=form');
+    await page.goto('compare/?design=dads&screen=form');
     const pick = (id) => page.locator(`.lab-wide-only input[name="design"][value="${id}"]`).check();
     await fillAll(page, 0, { ...INPUT, kana: 'ヤマダ タロウ' });
     await submitButton(page).click();
@@ -428,7 +428,7 @@ test.describe('左右比較とデザイン切り替え', () => {
   });
 
   test('左右のデザインを個別に切り替えても入力値が維持される', async ({ page }) => {
-    await page.goto('?screen=form&mode=compare&left=dads&right=carbon');
+    await page.goto('compare/?screen=form&mode=compare&left=dads&right=carbon');
     await fillAll(page, 1);
     for (const [side, id] of [['left', 'fluent'], ['right', 'govuk'], ['left', 'plain'], ['right', 'uswds']]) {
       await page.locator(`#lab-${side}`).selectOption(id);
@@ -441,7 +441,7 @@ test.describe('左右比較とデザイン切り替え', () => {
 
 test.describe('入力を妨げない（IME・フォーカス・キャレット）', () => {
   test('IME の変換中は状態を更新せず、確定すると反映する（フォーカスと変換中の文字を壊さない）', async ({ page }) => {
-    await page.goto('?screen=form&mode=compare&left=dads&right=plain');
+    await page.goto('compare/?screen=form&mode=compare&left=dads&right=plain');
     const client = await page.context().newCDPSession(page);
     const name = field(page, 'name', 0);
     await name.focus();
@@ -470,7 +470,7 @@ test.describe('入力を妨げない（IME・フォーカス・キャレット�
   });
 
   test('変換確定の Enter（keyCode 229 / 変換中）ではフォームを送信しない', async ({ page }) => {
-    await page.goto('?screen=form&design=dads');
+    await page.goto('compare/?screen=form&design=dads');
     await page.getByRole('button', { name: '入力例' }).click();
     const prevented = await field(page, 'name').evaluate((el) =>
       [{ isComposing: true, keyCode: 0 }, { isComposing: false, keyCode: 229 }, { isComposing: false, keyCode: 13 }].map((init) => {
@@ -484,7 +484,7 @@ test.describe('入力を妨げない（IME・フォーカス・キャレット�
   });
 
   test('textarea の途中に入力してもキャレットが移動せず、左右が同期する', async ({ page }) => {
-    await page.goto('?screen=form&mode=compare&left=carbon&right=fluent');
+    await page.goto('compare/?screen=form&mode=compare&left=carbon&right=fluent');
     const body = field(page, 'body', 0);
     await body.fill('先頭末尾');
     await body.focus();
@@ -497,7 +497,7 @@ test.describe('入力を妨げない（IME・フォーカス・キャレット�
 
   test('1 文字ずつ入力しても、入力中の欄のフォーカスが外れない（エラー表示中を含む）', async ({ page }) => {
     for (const id of DESIGNS) {
-      await page.goto(`?design=${id}&screen=form`);
+      await page.goto(`compare/?design=${id}&screen=form`);
       await submitButton(page).click();
       const email = field(page, 'email');
       await email.focus();
@@ -512,7 +512,7 @@ test.describe('入力を妨げない（IME・フォーカス・キャレット�
 test.describe('入力内容を URL・履歴・ストレージに残さない', () => {
   for (const id of DESIGNS) {
     test(`${id}: 入力・エラー・確認・完了を通じて URL に入力内容が含まれない`, async ({ page }) => {
-      await page.goto(`?design=${id}&screen=form`);
+      await page.goto(`compare/?design=${id}&screen=form`);
       const before = await page.evaluate(() => history.length);
       const secrets = [INPUT.name, INPUT.kana, INPUT.email, INPUT.phone, '二行目の内容', 'taro', 'yamada', encodeURIComponent(INPUT.name)];
       const check = async () => {
@@ -568,7 +568,7 @@ test.describe('主要な画面幅でフォームが破綻しない', () => {
       for (const mode of ['single', 'compare']) {
         for (const id of DESIGNS) {
           const right = DESIGNS[(DESIGNS.indexOf(id) + 1) % DESIGNS.length];
-          await page.goto(mode === 'single' ? `?screen=form&design=${id}` : `?screen=form&mode=compare&left=${id}&right=${right}`);
+          await page.goto(mode === 'single' ? `compare/?screen=form&design=${id}` : `compare/?screen=form&mode=compare&left=${id}&right=${right}`);
           const label = `${mode}/${id}`;
           await expect(field(page, 'name')).toBeVisible();
           await expectFits(`${label} 入力`);

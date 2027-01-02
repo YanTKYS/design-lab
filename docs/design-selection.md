@@ -82,7 +82,7 @@
   - Carbon は見送り：行の操作は分かりやすいが、日本語の列見出しが 1024px で折り返した
 - 好みの意見（判断材料にしない）：Carbon の黒いヘッダーは引き締まって見える
 - 残る論点：公式部品を使わない場合の実装範囲、スクリーンリーダーでの確認
-- 比較 URL：https://yantkys.github.io/design-lab/?mode=compare&left=carbon&right=astryx&width=1024
+- 比較 URL：https://yantkys.github.io/design-lab/compare/?mode=compare&left=carbon&right=astryx&width=1024
 ```
 
 ## 選ぶときの注意

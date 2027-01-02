@@ -9,7 +9,7 @@ const TOSHI = encodeURIComponent('都市計画課'); // 令和8年度に0件の�
 
 test('汀線：詳細は、広い枠では選んだ行の右の列に、狭い枠では選んだ行の直後に開く', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('?design=k-shoreline');
+  await page.goto('compare/?design=k-shoreline');
   const p = pane(page);
   await p.locator('[data-action="open-detail"][data-id="2026-01041"]').click();
   const title = p.locator('[data-focus="detail"]');
@@ -32,7 +32,7 @@ test('汀線：詳細は、広い枠では選んだ行の右の列に、狭い�
 for (const width of [1280, 375]) {
   test(`汀線 ${width}px：月別の0件の点は基準線に置き、件数の文字は点の真上`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(`?design=k-shoreline&screen=dashboard&dept=${TOSHI}`);
+    await page.goto(`compare/?design=k-shoreline&screen=dashboard&dept=${TOSHI}`);
     const chart = pane(page).locator('.kd-chart');
     const result = await chart.evaluate((el) => {
       const base = el.getBoundingClientRect().bottom - 30; // 基準線（.kd-chart::after は下から 30px）
@@ -53,7 +53,7 @@ for (const width of [1280, 375]) {
 }
 
 test('汀線：左右比較（汀線×汀線）でも、月別のグラフの ID は重ならず、各ペインは自分の clipPath を参照する', async ({ page }) => {
-  await page.goto('?mode=compare&left=k-shoreline&right=k-shoreline&screen=dashboard');
+  await page.goto('compare/?mode=compare&left=k-shoreline&right=k-shoreline&screen=dashboard');
   const ids = await page.evaluate(() => [...document.querySelectorAll('[id]')].map((el) => el.id));
   expect(ids.length).toBe(new Set(ids).size);
   for (const i of [0, 1]) {
@@ -68,7 +68,7 @@ test('汀線：左右比較（汀線×汀線）でも、月別のグラフの ID
 test('汀線 375px：表題の等高線は、表題・件数・集計条件・操作に重ならない', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   for (const q of ['', '&screen=form', '&screen=dashboard']) {
-    await page.goto(`?design=k-shoreline${q}`);
+    await page.goto(`compare/?design=k-shoreline${q}`);
     const hits = await pane(page).locator('.kl-hero').evaluate((hero) => {
       const art = hero.querySelector('.kl-hero__art').getBoundingClientRect();
       const hit = (r) => r.width > 0 && r.left < art.right && r.right > art.left && r.top < art.bottom && r.bottom > art.top;
@@ -82,7 +82,7 @@ test('汀線 375px：表題の等高線は、表題・件数・集計条件・�
 
 test('汀線 1024×768：下の方の行（40件目）で詳細を開いても、選んだ行と詳細が同時に見える', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 768 });
-  await page.goto('?design=k-shoreline');
+  await page.goto('compare/?design=k-shoreline');
   const p = pane(page);
   const open = p.locator('[data-action="open-detail"]').nth(39);
   const id = await open.getAttribute('data-id');
@@ -95,7 +95,7 @@ test('汀線 1024×768：下の方の行（40件目）で詳細を開いても�
 
 test('汀線 1280×650：表示の高さが低くても「詳細を閉じる」はいつも押せ、詳細の末尾は詳細の中で読める', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 650 });
-  await page.goto('?design=k-shoreline');
+  await page.goto('compare/?design=k-shoreline');
   const p = pane(page);
   const open = p.locator('[data-action="open-detail"]').nth(5);
   const id = await open.getAttribute('data-id');
@@ -113,7 +113,7 @@ test('汀線 1280×650：表示の高さが低くても「詳細を閉じる」�
 });
 
 test('汀線：月別の各月は「4月 6件」のように一度だけ読み上げる（点の上の数字は読み上げない）', async ({ page }) => {
-  await page.goto('?design=k-shoreline&screen=dashboard');
+  await page.goto('compare/?design=k-shoreline&screen=dashboard');
   const snapshot = await pane(page).locator('.kd-chart__points').ariaSnapshot();
   expect(snapshot).toContain('- listitem: 4月 6件');
   expect(snapshot).not.toMatch(/listitem: \d+ \d+月/);

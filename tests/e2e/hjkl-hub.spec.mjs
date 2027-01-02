@@ -25,7 +25,7 @@ test('比較ハブ：12画面への入口と、各案の 一覧 → 新規申請
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('4案×3画面の比較ハブ');
   await expect(page.getByText('比較サイトへ登録する前に作った独立した試作')).toBeVisible();
   await expect(page.getByText('12画面はそれぞれ独立した試作')).toBeVisible();
-  await expect(page.getByRole('link', { name: '← デザイン比較サイトへ戻る' })).toHaveAttribute('href', '../../');
+  await expect(page.getByRole('link', { name: '← デザイン比較サイトへ戻る' })).toHaveAttribute('href', '../../compare/');
 
   // 4×3 のリンクが、それぞれの案・画面の試作を指す
   const grid = page.locator('table.hb-grid');
@@ -57,7 +57,7 @@ test('比較ハブ：12画面への入口と、各案の 一覧 → 新規申請
       }
       // 各画面に「比較ハブ」と「比較サイト」を別のリンクとして置く
       await expect(page.getByRole('link', { name: '4案×3画面の比較ハブ' })).toHaveAttribute('href', '../hjkl/');
-      await expect(page.getByRole('link', { name: '比較サイトへ戻る' })).toHaveAttribute('href', '../../');
+      await expect(page.getByRole('link', { name: '比較サイトへ戻る' })).toHaveAttribute('href', '../../compare/');
       await settle(page);
     }
 

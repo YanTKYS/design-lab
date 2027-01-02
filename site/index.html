@@ -3,71 +3,101 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Design Lab — デザインシステム比較</title>
-    <meta
-      name="description"
-      content="申請一覧・新規申請・ダッシュボードを15デザインで比較できるサイト"
-    />
+    <script>
+      // 業務画面の比較は、以前このURLにあった。その共有URL（?design=… など）は、条件を保ったまま compare/ へ移す。
+      // 値の検証は移動先に任せ、比較と関係のないパラメータだけのときは移さない。
+      // 一覧は assets/js/state.js と comparison.js が読む名前と同じ（tests/unit/portal.test.mjs で照合）。
+      (() => {
+        const keys = ['screen', 'design', 'mode', 'left', 'right', 'width', 'q', 'status', 'sort', 'order', 'detail', 'period', 'dept', 'lperiod', 'ldept', 'ltype', 'lgroup'];
+        const params = new URLSearchParams(location.search);
+        if (!keys.some((key) => params.has(key))) return;
+        document.documentElement.hidden = true;
+        location.replace(`compare/${location.search}${location.hash}`);
+      })();
+    </script>
+    <title>Design Lab — デザインの比較・研究・実験</title>
+    <meta name="description" content="画面や資料のデザインを、同じ内容で見比べたり、自分で選んで試したりできる研究サイト" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/css/site.css" />
-    <link rel="stylesheet" href="assets/css/charts.css" />
-    <link rel="stylesheet" href="assets/css/designs/dads.css" />
-    <link rel="stylesheet" href="assets/css/designs/carbon.css" />
-    <link rel="stylesheet" href="assets/css/designs/fluent.css" />
-    <link rel="stylesheet" href="assets/css/designs/govuk.css" />
-    <link rel="stylesheet" href="assets/css/designs/uswds.css" />
-    <link rel="stylesheet" href="assets/css/designs/plain.css" />
-    <link rel="stylesheet" href="assets/css/designs/material3.css" />
-    <link rel="stylesheet" href="assets/css/designs/astryx.css" />
-    <link rel="stylesheet" href="assets/css/designs/okinawa-thread.css" />
-    <link rel="stylesheet" href="assets/css/designs/h-prime.css" />
-    <link rel="stylesheet" href="assets/css/designs/j-risograph.css" />
-    <link rel="stylesheet" href="assets/css/designs/k-shoreline.css" />
-    <link rel="stylesheet" href="assets/css/designs/l-signage.css" />
-    <link rel="stylesheet" href="assets/css/designs/mn-common.css" />
-    <link rel="stylesheet" href="assets/css/designs/m-courtyard.css" />
-    <link rel="stylesheet" href="assets/css/designs/n-stencil.css" />
-    <script type="module" src="assets/js/main.js"></script>
+    <link rel="stylesheet" href="assets/css/portal.css" />
   </head>
-  <body data-mode="single">
-    <a class="lab-skip" href="#lab-panes">サンプル画面へ移動</a>
-    <header class="lab-bar">
-      <div class="lab-bar__row">
-        <h1 class="lab-title">Design Lab<span class="lab-title__sub">デザインシステム比較</span></h1>
-        <form class="lab-controls" id="lab-controls" aria-label="比較の設定"></form>
-        <div class="lab-share">
-          <button type="button" class="lab-button" id="lab-copy">URLをコピー</button>
-          <span class="lab-share__status" id="lab-copy-status" role="status"></span>
-        </div>
-      </div>
-      <p class="lab-note">
-        <a href="utilities/">ユーティリティ比較へ →</a>
-        <a href="experiments/type-playground/">沖縄の書体と文様を試す →</a>
-        <span class="lab-wide-only">各デザインシステムの公開ドキュメントの考え方を参考にした比較用の独自実装です（公式コンポーネントの再現や準拠・適合を示すものではありません）。「糸の交点」「折本」「二色刷り」「汀線」「標示盤」「御庭」「型と彩」はこのサイト独自の案（仮称）で、公式のデザインシステムではありません。自治体・申請データはすべて架空です。</span>
-        <span class="lab-narrow-only">公開ドキュメントを参考にした比較用の独自実装（公式準拠ではありません）と、独自の案「糸の交点」「折本」「二色刷り」「汀線」「標示盤」「御庭」「型と彩」です。データは架空です。</span>
-      </p>
-      <div class="lab-formbar" id="lab-formbar" hidden>
-        <div class="lab-field lab-tools" role="group" aria-label="入力データ">
-          <span class="lab-label">入力データ</span>
-          <button type="button" class="lab-button" data-shell="form-sample">入力例</button>
-          <button type="button" class="lab-button" data-shell="form-error">エラーを再現</button>
-          <button type="button" class="lab-button" data-shell="form-clear">クリア</button>
-        </div>
-        <p class="lab-note">
-          <span class="lab-wide-only">入力内容は送信・保存されず、URL・履歴にも含まれません。このページを開いている間だけ保持し、左右比較では共通の値を表示します。</span>
-          <span class="lab-narrow-only">入力内容は送信・保存されず、URLにも含まれません。</span>
-        </p>
-      </div>
-      <div class="lab-formbar" id="lab-dashbar" hidden>
-        <p class="lab-note">
-          <span class="lab-wide-only">集計は一覧と同じ架空データから計算します（基準日：2026年10月12日）。対象期間・担当課は左右で共通で、URL で共有されます。</span>
-          <span class="lab-narrow-only">一覧と同じ架空データから集計します。条件は左右共通です。</span>
-        </p>
-      </div>
+  <body>
+    <header class="top">
+      <h1>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h9v18H2z" /><path d="M14 4h7v16h-7z" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+        Design Lab
+      </h1>
+      <p>画面や資料のデザインを、同じ内容で見比べたり、自分で選んで試したりできる研究サイトです。</p>
     </header>
-    <main class="lab-panes" id="lab-panes" tabindex="-1">
-      <noscript><p class="lab-noscript">このサイトの表示には JavaScript が必要です。</p></noscript>
+
+    <main>
+      <section aria-labelledby="compare">
+        <div class="head">
+          <h2 id="compare">デザイン比較</h2>
+          <p>内容をそろえて、作りの違いを見る</p>
+        </div>
+        <ul class="entries entries--compare">
+          <li class="entry">
+            <img src="assets/img/portal/compare.webp" width="1440" height="987" alt="" />
+            <div>
+              <h3><a href="compare/">業務画面の比較</a></h3>
+              <p>架空の申請管理システムを操作し、一覧・入力フォーム・ダッシュボードの違いを確かめる。</p>
+              <p class="count">15デザイン・3画面</p>
+            </div>
+          </li>
+          <li class="entry">
+            <img class="split" src="assets/img/portal/utilities.webp" width="800" height="450" alt="" />
+            <div>
+              <h3><a href="utilities/">ユーティリティ比較</a></h3>
+              <p>変換・編集・作図の道具を、左右に並べて試す。</p>
+              <p class="count">5デザイン・4題材</p>
+            </div>
+          </li>
+          <li class="entry">
+            <img src="assets/img/portal/slides.webp" width="800" height="450" alt="" />
+            <div>
+              <h3><a href="slides/">スライド比較</a></h3>
+              <p>同じ原稿の資料を、表紙からまとめまで見比べる。</p>
+              <p class="count">7案・6場面</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="lab">
+        <div class="head">
+          <h2 id="lab">デザイン実験室</h2>
+          <p>自分で選び、組み合わせて試す</p>
+        </div>
+        <ul class="entries">
+          <li class="entry">
+            <img src="assets/img/portal/type-playground.webp" width="1120" height="630" alt="" />
+            <div>
+              <h3><a href="experiments/type-playground/">沖縄の書体と文様を試す</a></h3>
+              <p>試作した書体に文様とアイコンを合わせて題名を作る。</p>
+              <p class="count">PNGで保存</p>
+            </div>
+          </li>
+          <li class="entry">
+            <img src="assets/img/portal/design-preference.webp" width="1120" height="630" alt="" />
+            <div>
+              <h3><a href="experiments/design-preference/">デザインの好みを探る</a></h3>
+              <p>見本を選んでいき、AIに渡すデザインの指示文を作る。</p>
+              <p class="count">Markdown・JSONで出力</p>
+            </div>
+          </li>
+        </ul>
+      </section>
     </main>
-    <div class="visually-hidden" id="lab-live" aria-live="polite"></div>
+
+    <footer class="foot">
+      <ul>
+        <li><a href="https://github.com/YanTKYS/design-lab">GitHub</a></li>
+        <li><a href="https://github.com/YanTKYS/design-lab/blob/main/docs/research-index.md">研究資産の索引</a></li>
+        <li><a href="https://github.com/YanTKYS/design-skills">design-skills（AI向けSkill）</a></li>
+        <li><a href="LICENSE">LICENSE</a></li>
+        <li><a href="THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES</a></li>
+      </ul>
+      <p>公開資料を参考にした独自実装と独自の案です。公式のデザインシステムへの準拠を示すものではありません。自治体名やデータは架空です。</p>
+    </footer>
   </body>
 </html>

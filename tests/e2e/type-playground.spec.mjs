@@ -23,7 +23,7 @@ test('入口から開けて、外部へ通信せず、どの見本も書体を�
   const hosts = new Set();
   page.on('request', (req) => hosts.add(new URL(req.url()).origin));
   await page.goto('');
-  await page.getByRole('link', { name: '沖縄の書体と文様を試す →' }).click();
+  await page.getByRole('link', { name: '沖縄の書体と文様を試す' }).click();
   await expect(page.locator('#save')).toBeEnabled();
   const samples = page.locator('#samples button');
   await expect(samples).toHaveCount(5);

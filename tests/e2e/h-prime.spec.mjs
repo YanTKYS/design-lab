@@ -9,7 +9,7 @@ const visibleRows = (p) => p.locator('.hp-panels:not([hidden]) [data-id]');
 const pageText = (p) => p.locator('.hp-pager__now');
 
 test('折本：8件ずつの見開き送り、条件変更で1見開き目へ、共有 URL の詳細はその見開きを開く', async ({ page }) => {
-  await page.goto('?design=h-prime');
+  await page.goto('compare/?design=h-prime');
   const p = pane(page);
   const pages = Math.ceil(TOTAL / 8);
   await expect(p.locator('.pane__root [data-id]')).toHaveCount(TOTAL); // 全件は画面の中にあり、見えるのは現在の見開きだけ
@@ -39,7 +39,7 @@ test('折本：8件ずつの見開き送り、条件変更で1見開き目へ、
   await expect(visibleRows(p)).toHaveCount(8);
 
   // 共有 URL で後ろの見開きの申請の詳細を開くと、その見開きを表示し、閉じると元の面へフォーカスが戻る
-  await page.goto('?design=h-prime&detail=2026-00770');
+  await page.goto('compare/?design=h-prime&detail=2026-00770');
   await expect(p.locator('[data-focus="detail"]')).toBeVisible();
   await expect(pageText(p)).toContainText(`${pages}・${pages}見開き`);
   await p.locator('.hp-detail [data-action="close-detail"]').click();
@@ -48,7 +48,7 @@ test('折本：8件ずつの見開き送り、条件変更で1見開き目へ、
 
 test('折本 375px：見開きを送ると、新しい見開きの先頭（9件目）の受付番号が見える位置にフォーカスが移る', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('?design=h-prime');
+  await page.goto('compare/?design=h-prime');
   const p = pane(page);
   const next = p.getByRole('button', { name: '← 次の8件' });
   await next.scrollIntoViewIfNeeded(); // 縦に積んだ8件の下にある

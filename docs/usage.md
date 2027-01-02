@@ -2,11 +2,13 @@
 
 [README に戻る](../README.md)
 
-比較画面の操作、共有 URL、集計値の読み方を説明します。デザインごとの特徴は[デザイン比較ガイド](comparison-guide.md)を参照してください。
+[公開サイト](https://yantkys.github.io/design-lab/)のトップから、各ページを開けます。ページの上部にある移動リンクで、トップやほかの主要ページへ移れます。
+
+この資料では、[業務画面の比較](https://yantkys.github.io/design-lab/compare/)を中心に、操作、共有 URL、集計値の読み方を説明します。デザインごとの特徴は[デザイン比較ガイド](comparison-guide.md)を参照してください。
 
 ## ユーティリティを比較する
 
-上部の「ユーティリティ比較へ」から[専用ページ](https://yantkys.github.io/design-lab/utilities/)を開き、「題材」を選びます。申請管理と同じ単独表示・左右比較・入れ替え・表示幅・URLコピーを使えます。狭い端末で両案を見たいときは表示幅を375pxにして比較枠を横にスクロールします。
+[ユーティリティ比較](https://yantkys.github.io/design-lab/utilities/)を開き、「題材」を選びます。申請管理と同じ単独表示・左右比較・入れ替え・表示幅・URLコピーを使えます。狭い端末で両案を見たいときは表示幅を375pxにして比較枠を横にスクロールします。
 
 - 「ツール集」で機能を探し、各作業から「ツール集」で戻れます。「題材をリセット」は表示中の題材を左右まとめて初期化します。ツール集内の小機能は検索条件と入力欄を共用します。
 - 共有URLは `utilities/?screen=markdown&mode=compare&left=carbon&right=k-shoreline&width=375` のようになります。`screen` は `tools` / `pdf` / `markdown` / `canvas`、ツール集の小機能は `tool=count` / `unique` / `upper` です。
@@ -63,7 +65,9 @@
 | `period`, `dept` | ダッシュボードの集計条件（対象期間 `fy` / `h1` / `q2` / `m3`、担当課） | `period=q2&dept=市民課` |
 | `lperiod`, `ldept`, `ltype`, `lgroup` | 一覧へ引き継いだ絞り込み（期間・担当課・申請種別・`pending` / `done`） | `lperiod=q2&lgroup=pending` |
 
-例：`?design=material3`、`?screen=form&design=astryx`、`?screen=dashboard&mode=compare&left=astryx&right=dads&period=q2`。公開サイトの URL の末尾に付けて利用できます。
+例：`?design=material3`、`?screen=form&design=astryx`、`?screen=dashboard&mode=compare&left=astryx&right=dads&period=q2`。`https://yantkys.github.io/design-lab/compare/` の末尾に付けて利用できます。
+
+**以前の共有 URL**：業務画面の比較は、以前サイトのトップ（`/design-lab/`）にありました。上の表のパラメータが1つでも付いた URL をトップで開くと、条件を保ったまま `compare/` へ移ります。`/design-lab/index.html?…` も同じです。表にないパラメータだけの URL では、トップページを表示します。
 
 ## ダッシュボードの集計
 

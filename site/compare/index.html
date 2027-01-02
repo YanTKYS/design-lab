@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>業務画面の比較 — Design Lab</title>
+    <meta
+      name="description"
+      content="申請一覧・新規申請・ダッシュボードを15デザインで比較できるページ"
+    />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/css/site.css" />
+    <link rel="stylesheet" href="../assets/css/charts.css" />
+    <link rel="stylesheet" href="../assets/css/designs/dads.css" />
+    <link rel="stylesheet" href="../assets/css/designs/carbon.css" />
+    <link rel="stylesheet" href="../assets/css/designs/fluent.css" />
+    <link rel="stylesheet" href="../assets/css/designs/govuk.css" />
+    <link rel="stylesheet" href="../assets/css/designs/uswds.css" />
+    <link rel="stylesheet" href="../assets/css/designs/plain.css" />
+    <link rel="stylesheet" href="../assets/css/designs/material3.css" />
+    <link rel="stylesheet" href="../assets/css/designs/astryx.css" />
+    <link rel="stylesheet" href="../assets/css/designs/okinawa-thread.css" />
+    <link rel="stylesheet" href="../assets/css/designs/h-prime.css" />
+    <link rel="stylesheet" href="../assets/css/designs/j-risograph.css" />
+    <link rel="stylesheet" href="../assets/css/designs/k-shoreline.css" />
+    <link rel="stylesheet" href="../assets/css/designs/l-signage.css" />
+    <link rel="stylesheet" href="../assets/css/designs/mn-common.css" />
+    <link rel="stylesheet" href="../assets/css/designs/m-courtyard.css" />
+    <link rel="stylesheet" href="../assets/css/designs/n-stencil.css" />
+    <script type="module" src="../assets/js/main.js"></script>
+  </head>
+  <body data-mode="single">
+    <a class="lab-skip" href="#lab-panes">サンプル画面へ移動</a>
+    <header class="lab-bar">
+      <div class="lab-bar__row">
+        <h1 class="lab-title"><span class="lab-title__site">Design Lab</span> 業務画面の比較</h1>
+        <form class="lab-controls" id="lab-controls" aria-label="比較の設定"></form>
+        <div class="lab-share">
+          <button type="button" class="lab-button" id="lab-copy">URLをコピー</button>
+          <span class="lab-share__status" id="lab-copy-status" role="status"></span>
+        </div>
+      </div>
+      <div class="lab-about">
+        <nav class="lab-nav" aria-label="Design Lab 内の移動">
+          <a href="../">←<span class="lab-wide-only"> Design Lab</span> トップ</a>
+          <span aria-current="page">業務画面</span>
+          <a href="../utilities/">ユーティリティ</a>
+          <a href="../slides/">スライド</a>
+          <a href="../experiments/type-playground/">書体と文様</a>
+          <a href="../experiments/design-preference/"><span class="lab-wide-only">デザインの</span>好み</a>
+        </nav>
+        <p class="lab-note">
+          <span class="lab-wide-only">公開ドキュメントの考え方を参考にした独自実装で、公式コンポーネントの再現や準拠・適合を示すものではありません。「糸の交点」「折本」「二色刷り」「汀線」「標示盤」「御庭」「型と彩」はこのサイト独自の案（仮称）です。自治体・申請データはすべて架空です。</span>
+          <span class="lab-narrow-only">公開ドキュメントを参考にした比較用の独自実装（公式準拠ではありません）と、独自の案「糸の交点」「折本」「二色刷り」「汀線」「標示盤」「御庭」「型と彩」です。データは架空です。</span>
+        </p>
+      </div>
+      <div class="lab-formbar" id="lab-formbar" hidden>
+        <div class="lab-field lab-tools" role="group" aria-label="入力データ">
+          <span class="lab-label">入力データ</span>
+          <button type="button" class="lab-button" data-shell="form-sample">入力例</button>
+          <button type="button" class="lab-button" data-shell="form-error">エラーを再現</button>
+          <button type="button" class="lab-button" data-shell="form-clear">クリア</button>
+        </div>
+        <p class="lab-note">
+          <span class="lab-wide-only">入力内容は送信・保存されず、URL・履歴にも含まれません。このページを開いている間だけ保持し、左右比較では共通の値を表示します。</span>
+          <span class="lab-narrow-only">入力内容は送信・保存されず、URLにも含まれません。</span>
+        </p>
+      </div>
+      <div class="lab-formbar" id="lab-dashbar" hidden>
+        <p class="lab-note">
+          <span class="lab-wide-only">集計は一覧と同じ架空データから計算します（基準日：2026年10月12日）。対象期間・担当課は左右で共通で、URL で共有されます。</span>
+          <span class="lab-narrow-only">一覧と同じ架空データから集計します。条件は左右共通です。</span>
+        </p>
+      </div>
+    </header>
+    <main class="lab-panes" id="lab-panes" tabindex="-1">
+      <noscript><p class="lab-noscript">このサイトの表示には JavaScript が必要です。</p></noscript>
+    </main>
+    <div class="visually-hidden" id="lab-live" aria-live="polite"></div>
+  </body>
+</html>

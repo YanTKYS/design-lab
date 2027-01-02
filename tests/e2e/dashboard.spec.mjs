@@ -47,12 +47,12 @@ const CONDITIONS = [
   { period: 'm3', dept: '市民課' },
 ];
 
-const urlOf = (c, design) => `?screen=dashboard&design=${design}${c.period !== 'fy' ? `&period=${c.period}` : ''}${c.dept ? `&dept=${encodeURIComponent(c.dept)}` : ''}`;
+const urlOf = (c, design) => `compare/?screen=dashboard&design=${design}${c.period !== 'fy' ? `&period=${c.period}` : ''}${c.dept ? `&dept=${encodeURIComponent(c.dept)}` : ''}`;
 
 test.describe('各デザインのダッシュボード', () => {
   for (const id of DESIGNS) {
     test(`${id}: 表示・集計値が一覧データの集計と一致し、条件の切り替えで連動して更新される`, async ({ page }) => {
-      await page.goto(`?screen=dashboard&design=${id}`);
+      await page.goto(`compare/?screen=dashboard&design=${id}`);
       const p = pane(page);
       await expect(p).toHaveAttribute('data-design', id);
       await expect(page.locator('#lab-screen')).toHaveValue('dashboard');
@@ -156,7 +156,7 @@ test.describe('各デザインのダッシュボード', () => {
     });
 
     test(`${id}: グラフの値が文字でも確認でき、グラフ・表が名前を持つ`, async ({ page }) => {
-      await page.goto(`?screen=dashboard&design=${id}`);
+      await page.goto(`compare/?screen=dashboard&design=${id}`);
       const p = pane(page);
       const a = aggregate(APPLICATIONS, { period: 'fy' });
       // 月別・状態・種別の各値が、見える文字として存在する
@@ -193,7 +193,7 @@ for (const c of CONDITIONS) {
 }
 
 test('画面の切り替え：一覧・フォームの状態を初期化せず、条件の変更は他の画面に影響しない', async ({ page }) => {
-  await page.goto('?design=carbon');
+  await page.goto('compare/?design=carbon');
   await pane(page).locator('[data-bind="keyword"]').fill('道路');
   await expect.poll(() => query(page).get('q')).toBe('道路');
   await page.locator('#lab-screen').selectOption('form');
@@ -221,7 +221,7 @@ test('画面の切り替え：一覧・フォームの状態を初期化せず�
 });
 
 test('ナビゲーションの「ダッシュボード」から移動でき、ブラウザの戻る・進むに対応する', async ({ page }) => {
-  await page.goto('?design=dads');
+  await page.goto('compare/?design=dads');
   await pane(page).locator('[data-action="nav"][data-target="dashboard"]').first().click();
   await expect(pane(page).locator('[data-focus="heading"]')).toHaveText('申請処理ダッシュボード');
   await expect(page.locator('#lab-screen')).toHaveValue('dashboard');
@@ -237,7 +237,7 @@ test('ナビゲーションの「ダッシュボード」から移動でき、�
 });
 
 test('URL から画面・条件を復元し、再読み込みしても維持する', async ({ page }) => {
-  await page.goto('?screen=dashboard&mode=compare&left=uswds&right=govuk&width=1280&period=h1&dept=%E4%BD%8F%E5%AE%85%E6%94%BF%E7%AD%96%E8%AA%B2');
+  await page.goto('compare/?screen=dashboard&mode=compare&left=uswds&right=govuk&width=1280&period=h1&dept=%E4%BD%8F%E5%AE%85%E6%94%BF%E7%AD%96%E8%AA%B2');
   const c = { period: 'h1', dept: '住宅政策課' };
   const check = async () => {
     await expect(page.locator('#lab-screen')).toHaveValue('dashboard');
@@ -259,7 +259,7 @@ test('URL から画面・条件を復元し、再読み込みしても維持す�
 });
 
 test('左右比較：集計条件は共通で、どちらで変えても両方が同じ結果に更新される', async ({ page }) => {
-  await page.goto('?screen=dashboard&mode=compare&left=dads&right=fluent');
+  await page.goto('compare/?screen=dashboard&mode=compare&left=dads&right=fluent');
   for (const c of CONDITIONS) {
     // 左と右を交互に操作する
     await setCondition(page, 'period', c.period, 0);
@@ -294,7 +294,7 @@ test('デザインの切り替え・入れ替えでも集計条件と結果が�
 });
 
 test('キーボードだけで集計条件を変更できる', async ({ page }) => {
-  await page.goto('?screen=dashboard&design=carbon');
+  await page.goto('compare/?screen=dashboard&design=carbon');
   const period = pane(page).locator('[data-bind="period"]');
   await period.focus();
   await page.keyboard.press('ArrowDown');
@@ -309,7 +309,7 @@ test('キーボードだけで集計条件を変更できる', async ({ page }) 
 });
 
 test('ダッシュボード用の「設計上の特徴」に切り替わる', async ({ page }) => {
-  await page.goto('?screen=dashboard&design=fluent');
+  await page.goto('compare/?screen=dashboard&design=fluent');
   await pane(page).locator('summary').click();
   const list = pane(page).locator('.pane__trait-list');
   for (const label of ['KPIの表現', '情報密度', 'グラフ・可視化', 'フィルターの配置', '情報の階層']) await expect(list).toContainText(label);
@@ -326,7 +326,7 @@ test.describe('主要な画面幅でダッシュボードが破綻しない', ()
         for (const id of DESIGNS) {
           const right = DESIGNS[(DESIGNS.indexOf(id) + 1) % DESIGNS.length];
           const params = mode === 'single' ? `design=${id}` : `mode=compare&left=${id}&right=${right}`;
-          await page.goto(`?screen=dashboard&${params}&period=q2`);
+          await page.goto(`compare/?screen=dashboard&${params}&period=q2`);
           const panes = mode === 'single' ? [0] : [0, 1];
           for (const i of panes) {
             await expect(kpi(page, 'total', i)).toHaveText(String(a.total));

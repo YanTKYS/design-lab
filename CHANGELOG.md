@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- トップページを、比較3種と実験2種への入口に変更。業務画面の比較は[`compare/`](https://yantkys.github.io/design-lab/compare/)へ移し、以前の共有URLは条件を保って移動する。主要な5ページに、トップやほかのページへの移動リンクを追加。[Issue #134](https://github.com/YanTKYS/design-lab/issues/134)
+
 - プレイグラウンドの書体2点を、ひらがな・カタカナの両方と記号13字に対応した版（0.004）に差し替え。[検証の記録](docs/type-study/kana-plus/README.md)を収録。[Issue #130](https://github.com/YanTKYS/design-lab/issues/130)
 
 - 試作した装飾書体を沖縄の文様・背景・アイコンと組み合わせて題名を作り、PNGで保存できる[プレイグラウンド](https://yantkys.github.io/design-lab/experiments/type-playground/)を追加。[検証の記録](docs/type-study/playground/README.md)を収録。[Issue #128](https://github.com/YanTKYS/design-lab/issues/128)
