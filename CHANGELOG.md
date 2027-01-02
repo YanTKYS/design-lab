@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 色と模様の塗り分けを画面とA4の印刷見本で比べる[図表の実験](https://yantkys.github.io/design-lab/experiments/chart-hatching/)を追加。[研究記録](docs/chart-hatching.md)を収録。[Issue #138](https://github.com/YanTKYS/design-lab/issues/138)
+- 修正：ダッシュボードを印刷すると、1ページで切れたり、棒・区画・凡例が消えたりする問題。画面の表示は変更していない。[Issue #138](https://github.com/YanTKYS/design-lab/issues/138)
+
 - 「デザインの好みを探る」の favicon を共通のものにそろえ、公開ページの設定漏れを `npm test` で検出するようにした。作業時の規則を [AGENTS.md](AGENTS.md) に記載。[Issue #136](https://github.com/YanTKYS/design-lab/issues/136)
 
 - トップページを、比較3種と実験2種への入口に変更。業務画面の比較は[`compare/`](https://yantkys.github.io/design-lab/compare/)へ移し、以前の共有URLは条件を保って移動する。主要な5ページに、トップやほかのページへの移動リンクを追加。[Issue #134](https://github.com/YanTKYS/design-lab/issues/134)

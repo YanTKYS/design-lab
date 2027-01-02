@@ -501,3 +501,31 @@ body[data-mode='compare'] .pane__summary {
     gap: 2px;
   }
 }
+
+/* ---------- 印刷 ---------- */
+
+/* 画面では枠の中をスクロールするため、そのまま印刷すると1ページ分で切れる。印刷のときだけ、中身を最後まで流す */
+@media print {
+  html,
+  body {
+    height: auto;
+  }
+
+  .lab-panes {
+    overflow: visible;
+  }
+
+  .lab-panes .pane,
+  body[data-mode='compare'] .lab-panes[data-width='auto'] .pane {
+    min-width: 0;
+  }
+
+  .pane__frame {
+    contain: none;
+  }
+
+  .pane__scroll {
+    position: static;
+    overflow: visible;
+  }
+}

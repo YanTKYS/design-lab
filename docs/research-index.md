@@ -26,6 +26,10 @@ GitHub Pages の公開対象は `site/` です。以下の「試作」はブラ�
 
 試用で分かった不便を受けて、2書体に[両方のかなと基本の記号](type-study/kana-plus/README.md)をそろえ、プレイグラウンドにも反映しました。
 
+## 図表
+
+[白黒でも読める図表の実験](https://yantkys.github.io/design-lab/experiments/chart-hatching/)で、色と模様の塗り分けを比べられます。[研究記録](chart-hatching.md)に、模様が要る図と要らない図、描き方による印刷の違い、ダッシュボードの印刷の改善をまとめています。
+
 ## 探索案と現在の採用状況
 
 | 探索案 | 比較サイトでの扱い | 設計資料・試作 |

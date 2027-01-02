@@ -13,6 +13,7 @@
 | **デザイン実験室** | |
 | [沖縄の書体と文様を試す](https://yantkys.github.io/design-lab/experiments/type-playground/) | 試作した装飾書体に文様・背景・アイコンを合わせて題名を作り、PNGで保存する |
 | [デザインの好みを探る](https://yantkys.github.io/design-lab/experiments/design-preference/) | 見本の選択から、AIに渡す指示文（Markdown）と選択記録（JSON）を作る |
+| [白黒でも読める図表を試す](https://yantkys.github.io/design-lab/experiments/chart-hatching/) | 色と模様の塗り分けを、画面とA4の印刷見本で比べる |
 
 自治体と申請のデータは架空です。
 
@@ -47,6 +48,10 @@
 ### デザインの好みを探る（実験）
 
 余白や角丸など5項目を選ぶと、別の画面をAIに依頼するときの指示文ができます。[使い方・限界・検証手順](docs/design-preference.md)も参照してください。
+
+### 白黒でも読める図表（実験）
+
+同じデータを4通りに塗り分け、白黒の印刷で区別できるかを比べられます。[分かったこと・印刷の改善・実機での確認手順](docs/chart-hatching.md)も参照してください。
 
 ## 業務画面の比較を使う
 
@@ -86,7 +91,7 @@ npm test     # 別のターミナルでユニットテストを実行
 - このリポジトリの**自作と確認できている部分**は [MIT License](LICENSE)（Copyright (c) 2026 YanTKYS）です。利用・改変・再配布・販売ができます。著作権表示と許諾文（`LICENSE` の全文）を残してください。無保証です。対象は次のとおりです。
   - 比較サイトの実装（`site/`。自作の `site/assets/img/k-shore.svg` と `site/experiments/mn/` の `courtyard.svg`・`flower.svg`、トップページの図版 `site/assets/img/portal/` を含む。下の対象外を除く。図版に写っている CC0 の素材は CC0 のまま）
   - 文書（`README.md`・`CHANGELOG.md`・`docs/` と `examples/` の Markdown）・テスト・設定、`examples/` の HTML・CSS・JavaScript
-  - 自作と確認できた画像：`docs/portal/`、`docs/slides/images/`、`docs/slides/independent/` の3点（`comparison.png`・`background-check.png`・`replacement-background.png`）、`docs/type-study/` の `images/`・`kana/images/`・`kana82/images/`・`kana-plus/images/`・`playground/images/`。design-skills で MIT として配布しているものと同じ4つの SVG（`thread-pattern.svg`・`k-shore.svg`・`courtyard.svg`・`flower.svg`。`site/` と `examples/` にある）。画面に写っている CC0 の素材は CC0 のまま
+  - 自作と確認できた画像：`docs/portal/`、`docs/chart-hatching/`、`docs/slides/images/`、`docs/slides/independent/` の3点（`comparison.png`・`background-check.png`・`replacement-background.png`）、`docs/type-study/` の `images/`・`kana/images/`・`kana82/images/`・`kana-plus/images/`・`playground/images/`。design-skills で MIT として配布しているものと同じ4つの SVG（`thread-pattern.svg`・`k-shore.svg`・`courtyard.svg`・`flower.svg`。`site/` と `examples/` にある）。画面に写っている CC0 の素材は CC0 のまま
 - **今回の許諾の対象外**（権利の確認がすんでいないもの、または外部の権利者の条件のままのもの）：
   - `site/slides/decks/` に組み込んだ沖縄文様集と沖縄・糸満アイコンの素材（CC0 1.0 のまま。[素材ID](docs/slides/README.md#素材と利用条件)）と、書き出した HTML に入る Marp 由来の CSS とスクリプト（[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）。
   - 山並みのスライドの背景（沖縄文様集の `ridges`。CC0 1.0 のまま。[参照元](docs/slides/practical.md#利用条件)）：`site/experiments/marp-slides/` の `background.png` と、画像を埋め込んだ山並みの原稿・HTML、`docs/slides/independent/yamanami-marp/` の原稿。同じフォルダーの `templates/` の HTML に入る Marp 由来の CSS とスクリプトも、上と同じ扱いです。
