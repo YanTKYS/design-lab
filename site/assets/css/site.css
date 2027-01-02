@@ -484,7 +484,7 @@ body[data-mode='compare'] .pane__summary {
   }
 
   .lab-nav {
-    gap: 0 10px;
+    gap: 0 6px;
     font-size: 11px;
   }
 
