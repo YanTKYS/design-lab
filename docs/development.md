@@ -29,6 +29,17 @@ Linux でブラウザのシステム依存も必要な場合は、CI と同じ `
 
 CI のテスト手順は [`.github/workflows/test.yml`](../.github/workflows/test.yml) が正本です。ブラウザテストは GitHub Pages と同じサブパスで動かし、相対参照の破損を検出します。
 
+### 公開ページの favicon
+
+`site/` に HTML を追加するときは、`<head>` に共通の favicon を設定します。正本は [`site/assets/favicon.svg`](../site/assets/favicon.svg) です。
+
+- **通常のページ**：`<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">` のように、そのページからの相対パスで参照します。
+- **1ファイルで完結させるページ**：正本の SVG を `data:image/svg+xml,…` で埋め込みます（`#` は `%23` などに符号化）。正本を変えたときは、埋め込んだ側も更新します。
+
+`npm test` が `site/` の HTML をすべて探して確かめるので、対象の一覧を更新する必要はありません。設定漏れ、空の指定、参照切れ、正本と違うアイコンがあると、ファイル名と理由を示して失敗します。
+
+例外は、markdownutil で書き出した Marp のスライド（`site/slides/decks/` と `site/experiments/marp-slides/templates/`）だけです。書き出し直すたびに置き換わる生成物で、手を加えると元の原稿と一致しなくなるためです。同じフォルダーでも、書き出しの目印と同名の `.md` がないページは検査します。
+
 ## GitHub Pages の公開
 
 `main` ブランチへのマージ（push）で `.github/workflows/pages.yml` がテストを実行し、成功すれば `site/` をそのまま公開します（ビルド不要）。
